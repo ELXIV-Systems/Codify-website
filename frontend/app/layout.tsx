@@ -5,10 +5,10 @@ import "./globals.css";
 
 const poppins = localFont({
   src: [
-    { path: "../../public/fonts/Poppins-Thin.ttf",   weight: "100", style: "normal" },
-    { path: "../../public/fonts/Poppins-Medium.ttf", weight: "500", style: "normal" },
-    { path: "../../public/fonts/Poppins-Bold.ttf",   weight: "700", style: "normal" },
-    { path: "../../public/fonts/Poppins-Black.ttf",  weight: "900", style: "normal" },
+    { path: "../public/fonts/Poppins-Thin.ttf",   weight: "100", style: "normal" },
+    { path: "../public/fonts/Poppins-Medium.ttf", weight: "500", style: "normal" },
+    { path: "../public/fonts/Poppins-Bold.ttf",   weight: "700", style: "normal" },
+    { path: "../public/fonts/Poppins-Black.ttf",  weight: "900", style: "normal" },
   ],
   variable: "--font-poppins",
   display: "swap",
@@ -16,10 +16,10 @@ const poppins = localFont({
 
 const aribau = localFont({
   src: [
-    { path: "../../public/fonts/AribauRoundedTrial-Thin.otf",   weight: "100", style: "normal" },
-    { path: "../../public/fonts/AribauRoundedTrial-Medium.otf", weight: "500", style: "normal" },
-    { path: "../../public/fonts/AribauRoundedTrial-Bold.otf",   weight: "700", style: "normal" },
-    { path: "../../public/fonts/AribauRoundedTrial-Black.otf",  weight: "900", style: "normal" },
+    { path: "../public/fonts/AribauRoundedTrial-Thin.otf",   weight: "100", style: "normal" },
+    { path: "../public/fonts/AribauRoundedTrial-Medium.otf", weight: "500", style: "normal" },
+    { path: "../public/fonts/AribauRoundedTrial-Bold.otf",   weight: "700", style: "normal" },
+    { path: "../public/fonts/AribauRoundedTrial-Black.otf",  weight: "900", style: "normal" },
   ],
   variable: "--font-aribau",
   display: "swap",
