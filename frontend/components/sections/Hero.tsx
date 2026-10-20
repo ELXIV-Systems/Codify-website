@@ -32,7 +32,7 @@ export default function Hero() {
 
       <div className="relative z-20 mt-auto flex flex-col gap-8 px-5 pb-10 md:flex-row md:items-end md:justify-between md:px-12 md:pb-14">
         <div className="max-w-2xl">
-          <h1 className="text-5xl font-bold uppercase leading-[1.1] tracking-[0.12em] md:text-7xl">
+          <h1 className="text-4xl font-bold uppercase leading-[1.1] tracking-[0.12em] md:text-7xl">
             Netify
             <br />
             Academy
