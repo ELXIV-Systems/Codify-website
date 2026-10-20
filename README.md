@@ -1,4 +1,4 @@
 
 # Netify
 
-![Netify Screenshot](public/netify.png)
+![Netify Screenshot](frontend/public/images/netify.png)
