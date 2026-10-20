@@ -1,13 +1,13 @@
 import Image from "next/image";
 import Navbar from "../layout/Navbar";
-import StatCard from "../ui/StateCard";
+import StatCard from "../ui/StatCard";
 
 export default function Hero() {
     return (
         <section className="relative isolate flex flex-col min-h-screen w-full bg-black text-white">
             <Image
             src="/images/hero-bg.jpg"
-            alt="Netify Acanemy Computer Lab"
+            alt="Netify Academy Computer Lab"
             fill
             priority
             sizes="100vw"
@@ -16,7 +16,7 @@ export default function Hero() {
 
             <div 
             aria-hidden
-            className="absolute inset-0 -z-10 bg-gradient-to-b from-black/10 to-black/90"
+            className="absolute inset-0 -z-10 bg-black/50"
             />
 
             <header className="flex items-start justify-between gap-4 px-5 pt-6 md:px-12 md:pt-10">
@@ -33,7 +33,7 @@ export default function Hero() {
             
             <div className="mt-auto flex flex-col gap-8 px-5 pb-10 md:flex-row md:items-end md:justify-between md:px-12 md:pb-14">
                 <div className="max-w-2xl">
-                    <h1 className="text-5xl font-bold uppercase leading-[1.1] tracking-[0.12em]             md:text-7xl">
+                    <h1 className="text-5xl font-bold uppercase leading-[1.1] tracking-[0.12em] md:text-7xl">
                         Netify
                         <br />
                         Academy
