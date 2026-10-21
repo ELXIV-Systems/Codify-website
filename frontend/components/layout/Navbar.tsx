@@ -13,25 +13,22 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = React.useState(false);
   const [activeLink, setActiveLink] = React.useState<string | null>(null);
   const [isBlinking, setIsBlinking] = React.useState(false);
-  const [isNavActive, setIsNavActive] = React.useState(false);
 
   const handleMenuClick = () => {
     setIsOpen((prev) => !prev);
     setIsBlinking(true);
-    setIsNavActive(true);
 
     window.setTimeout(() => {
       setIsBlinking(false);
     }, 180);
     window.setTimeout(() => {
-    setIsNavActive(false);
   }, 180);
   };
 
   return (
     <nav
       aria-label="Main"
-      className={`${isNavActive ? "border-2 border-[#C40461]/50" : ""} relative flex items-center gap-5 rounded-full border border-white/20 bg-linear-to-r from-[#C40461]/20 via-[#FFCC00]/20 to-[#C40461]/20 px-6 py-3 text-sm text-white shadow-lg backdrop-blur-[2px] transition-all duration-100 hover:border-2 hover:border-[#C40461]/50 md:gap-8 md:px-8 md:text-base`}
+      className="relative flex items-center gap-5 rounded-full border border-white/20 bg-linear-to-r from-[#C40461]/20 via-[#FFCC00]/20 to-[#C40461]/20 px-4 py-1 text-sm text-white shadow-lg backdrop-blur-[2px] transition-all duration-100 md:gap-8 md:px-8 md:py-2 md:text-base"
     >
       <button
         type="button"

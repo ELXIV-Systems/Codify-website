@@ -30,21 +30,22 @@ export default function Hero() {
         />
       </header>
 
-      <div className="relative z-20 mt-auto flex flex-col landscape:flex-row gap-8 px-5 pb-10 md:flex-row md:items-end md:justify-between md:px-12 md:pb-14">
+      <div className="relative z-20 mt-auto flex flex-col items-center landscape:flex-row gap-8 px-5 pb-10 md:flex-row md:items-end md:justify-between md:px-12 md:pb-14">
         <div className="max-w-2xl">
-          <h1 className="text-4xl font-bold uppercase leading-[1.1] tracking-[0.12em] md:text-7xl text-[#FFCC00]">
+          <h1 className="text-4xl md:text-5xl lg:text-7xl text-[#FFCC00] font-bold uppercase leading-[1.1] tracking-[0.12em] ">
             Netify
             <br />
-            <span className="text-white/90">Academy</span>
+            <span className="text-white/90">
+            Academy</span>
           </h1>
-          <p className="mt-5 max-w-xl text-base leading-relaxed md:text-lg">
+          <p className="mt-2 md:mt-4 lg:mt-6 max-w-xl text-1 leading-relaxed md:text-5 ">
             Discover a world of knowledge with engaging courses, expert
             instruction, and hands-on projects designed to help you master new
             skills at your own pace.
           </p>
         </div>
 
-        <StatCard value="35+" label="Top mentors on our platform" />
+          <StatCard value="35+" label="Top mentors on our platform" />
       </div>
     </section>
   );
