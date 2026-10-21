@@ -4,7 +4,7 @@ import StatCard from "../ui/StatCard";
 
 export default function Hero() {
   return (
-    <section className="relative flex min-h-screen w-full flex-col overflow-hidden bg-black text-white">
+    <section className="relative flex min-h-screen w-full flex-col overflow-hidden bg-black text-white/90">
       <div className="absolute inset-0 z-0">
         <Image
           src="/images/hero-bg.jpg"
@@ -23,19 +23,19 @@ export default function Hero() {
         <Image
           src="/images/netify-logo.png"
           alt="Netify Academy Logo"
-          width={180}
-          height={56}
+          width={100}
+          height={42}
           priority
-          className="h-auto w-32 shrink-0 md:w-44"
+          className="h-auto w-20 shrink-0 md:w-30"
         />
       </header>
 
       <div className="relative z-20 mt-auto flex flex-col landscape:flex-row gap-8 px-5 pb-10 md:flex-row md:items-end md:justify-between md:px-12 md:pb-14">
         <div className="max-w-2xl">
-          <h1 className="text-4xl font-bold uppercase leading-[1.1] tracking-[0.12em] md:text-7xl">
+          <h1 className="text-4xl font-bold uppercase leading-[1.1] tracking-[0.12em] md:text-7xl text-[#FFCC00]">
             Netify
             <br />
-            Academy
+            <span className="text-white/90">Academy</span>
           </h1>
           <p className="mt-5 max-w-xl text-base leading-relaxed md:text-lg">
             Discover a world of knowledge with engaging courses, expert
