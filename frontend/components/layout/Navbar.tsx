@@ -21,8 +21,7 @@ export default function Navbar() {
     window.setTimeout(() => {
       setIsBlinking(false);
     }, 180);
-    window.setTimeout(() => {
-  }, 180);
+    window.setTimeout(() => {}, 180);
   };
 
   return (
@@ -62,7 +61,28 @@ export default function Navbar() {
         } absolute left-0 top-full mt-3 w-48 flex-col gap-3 rounded-2xl border border-white/20 bg-linear-to-r from-[#C40461]/20 via-[#FFCC00]/20 to-[#C40461]/20 p-4 shadow-xl backdrop-blur-xl landscape:static landscape:flex landscape:flex-row landscape:w-auto landscape:mt-0 landscape:border-0 landscape:bg-none landscape:p-0 landscape:shadow-none landscape:backdrop-blur-none md:static md:mt-0 md:flex md:w-auto md:flex-row md:items-center md:gap-8 md:border-0 md:bg-transparent md:bg-none md:p-0 md:shadow-none md:backdrop-blur-none`}
       >
         {links.map((link) => (
-           <Link key={link.href} href={link.href} onClick={() => { setIsOpen(false); setActiveLink(link.href); window.setTimeout(() => { setActiveLink(null); }, 180); }} onTouchStart={() => setActiveLink(link.href)} onTouchEnd={() => { window.setTimeout(() => { setActiveLink(null); }, 180); }} className={`whitespace-nowrap transition-colors duration-100 ${ activeLink === link.href ? "text-[#FFCC00]" : "text-white/90 hover:text-[#FFCC00]/90 focus:text-[#FFCC00]/90" }`} > {link.label} </Link> ))}
+          <Link
+            key={link.href}
+            href={link.href}
+            onClick={() => {
+              setIsOpen(false);
+              setActiveLink(link.href);
+              window.setTimeout(() => {
+                setActiveLink(null);
+              }, 180);
+            }}
+            onTouchStart={() => setActiveLink(link.href)}
+            onTouchEnd={() => {
+              window.setTimeout(() => {
+                setActiveLink(null);
+              }, 180);
+            }}
+            className={`whitespace-nowrap transition-colors duration-100 ${activeLink === link.href ? "text-[#FFCC00]" : "text-white/90 hover:text-[#FFCC00]/90 focus:text-[#FFCC00]/90"}`}
+          >
+            {" "}
+            {link.label}{" "}
+          </Link>
+        ))}
       </div>
     </nav>
   );
