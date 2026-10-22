@@ -16,7 +16,10 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-aribau);
   --font-heading: var(--font-poppins);
+  --breakpoint-wide: 112.5rem;
+  --breakpoint-xs: 31.25rem;
 }
+
 
 @layer base {
   h1,

@@ -48,7 +48,7 @@ export default function Navbar() {
   return (
     <nav
       aria-label="Main"
-      className="relative flex items-center gap-5 rounded-full border border-white/20 bg-linear-to-r from-[#C40461]/20 via-[#FFCC00]/20 to-[#C40461]/20 px-4 py-1 text-sm text-white shadow-lg backdrop-blur-[2px] transition-all duration-100 md:gap-8 md:px-8 md:py-2 md:text-base"
+      className="relative flex items-center gap-5 rounded-full border border-white/20 bg-linear-to-r from-[#C40461]/20 via-[#FFCC00]/20 to-[#C40461]/20 px-4 py-1 text-sm text-white shadow-lg backdrop-blur-[2px] transition-all duration-100 md:gap-8 md:px-8 md:py-2 md:text-base wide:gap-12 wide:px-10 wide:py-3 wide:text-3xl "
     >
       <button
         type="button"
@@ -78,8 +78,8 @@ export default function Navbar() {
       <div
         id="main-menu"
         className={`${
-          isOpen ? "flex" : "hidden min-[500px]:flex"
-        } absolute left-0 top-full mt-3 w-48 flex-col gap-3 rounded-2xl border border-white/20 bg-linear-to-r from-[#C40461]/20 via-[#FFCC00]/20 to-[#C40461]/20 min-[500px]:bg-none p-4 shadow-xl backdrop-blur-xl landscape:static landscape:flex landscape:flex-row landscape:w-auto landscape:mt-0 landscape:border-0 landscape:bg-none landscape:p-0 landscape:shadow-none landscape:backdrop-blur-none min-[500px]:static min-[500px]:mt-0 min-[500px]:flex min-[500px]:w-auto min-[500px]:flex-row min-[500px]:items-center min-[500px]:gap-8 min-[500px]:border-0 min-[500px]:bg-transparent min-[500px]:p-0 min-[500px]:shadow-none min-[500px]:backdrop-blur-none`}
+          isOpen ? "flex" : "hidden xs:flex"
+        } absolute left-0 top-full mt-3 w-48 flex-col gap-3 rounded-2xl border border-white/20 bg-linear-to-r from-[#C40461]/20 via-[#FFCC00]/20 to-[#C40461]/20 p-4 shadow-xl backdrop-blur-xl landscape:static landscape:flex landscape:flex-row landscape:w-auto landscape:mt-0 landscape:border-0 landscape:bg-none landscape:p-0 landscape:shadow-none landscape:backdrop-blur-none xs:static xs:mt-0 xs:flex xs:w-auto xs:flex-row xs:items-center xs:gap-8 xs:border-0 xs:bg-transparent xs:p-0 xs:shadow-none xs:backdrop-blur-none`}
       >
         {links.map((link) => (
           <Link
