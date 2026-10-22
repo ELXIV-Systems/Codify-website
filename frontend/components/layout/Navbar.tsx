@@ -59,17 +59,17 @@ export default function Navbar() {
         className="flex cursor-pointer flex-col gap-1.5 rounded focus-visible:outline-2 focus-visible:outline-[#FFCC00]/50 min-[500px]:hidden landscape:hidden"
       >
         <span
-          className={`h-0.5 w-5 transition-colors duration-100 ${
+          className={`h-[1.5px] w-4 transition-colors duration-100 ${
             isBlinking ? "bg-[#FFCC00]" : "bg-white"
           }`}
         />
         <span
-          className={`h-0.5 w-5 transition-colors duration-100 ${
+          className={`h-[1.5px] w-4 transition-colors duration-100 ${
             isBlinking ? "bg-[#FFCC00]" : "bg-white"
           }`}
         />
         <span
-          className={`h-0.5 w-5 transition-colors duration-100 ${
+          className={`h-[1.5px] w-4 transition-colors duration-100 ${
             isBlinking ? "bg-[#FFCC00]" : "bg-white"
           }`}
         />

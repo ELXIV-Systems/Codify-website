@@ -29,9 +29,7 @@ export default function Hero() {
           className="h-auto w-20 shrink-0 md:w-30"
         />
       </header>
-
-      {/* <div className="relative z-20 mt-auto flex flex-col items-center landscape:flex-row gap-8 px-5 pb-10 md:flex-row md:items-end md:justify-between md:px-12 md:pb-14"> */}
-        <div className="relative z-20 mt-auto flex flex-col items-center gap-8 landscape:flex-row landscape:justify-between px-5 pb-10 md:flex-row md:items-end md:justify-between md:px-12 md:pb-14 min-[1800px]:mx-auto min-[1800px]:w-full min-[1800px]:max-w-[1700px] min-[1800px]:px-16 min-[1800px]:pb-20">
+      <div className="relative z-20 mt-auto flex flex-col items-center gap-8 landscape:flex-row landscape:justify-between px-5 pb-10 md:flex-row md:items-end md:justify-between md:px-12 md:pb-14 min-[1800px]:mx-auto min-[1800px]:w-full min-[1800px]:max-w-[1700px] min-[1800px]:px-24 min-[1800px]:pb-24">
         <div className="max-w-2xl">
           <h1 className="text-4xl md:text-5xl lg:text-7xl text-[#FFCC00] font-bold uppercase leading-[1.1] tracking-[0.12em] ">
             Netify
