@@ -48,7 +48,7 @@ export default function Navbar() {
   return (
     <nav
       aria-label="Main"
-      className="relative flex items-center gap-5 rounded-full border border-white/20 bg-linear-to-r from-[#C40461]/20 via-[#FFCC00]/20 to-[#C40461]/20 px-4 py-1 text-sm text-white shadow-lg backdrop-blur-[2px] transition-all duration-100 md:gap-8 md:px-8 md:py-2 md:text-base wide:gap-12 wide:px-10 wide:py-3 wide:text-3xl "
+      className="relative flex items-center gap-5 rounded-full border border-white/20 bg-linear-to-r from-[#C40461]/20 via-[#FFCC00]/20 to-[#C40461]/20 px-4 py-1 text-sm text-white shadow-lg backdrop-blur-[2px] transition-all duration-100 md:gap-8 md:px-8 md:py-2 md:text-base wide:gap-12 wide:px-10 wide:py-3 wide:text-xl "
     >
       <button
         type="button"
@@ -98,7 +98,7 @@ export default function Navbar() {
                 setActiveLink(null);
               }, 180);
             }}
-            className={`whitespace-nowrap transition-colors duration-100 ${activeLink === link.href ? "text-[#FFCC00]" : "text-white/90 hover:text-[#FFCC00]/90 focus:text-[#FFCC00]/90"}`}
+            className={`whitespace-nowrap transition-colors duration-100 ${activeLink === link.href ? "text-[#FFCC00]/90" : "text-white/90 hover:text-[#FFCC00]/90 focus:text-[#FFCC00]/90"}`}
           >
             {" "}
             {link.label}{" "}
