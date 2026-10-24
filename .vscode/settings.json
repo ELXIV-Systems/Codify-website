@@ -1,0 +1,9 @@
+{
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "Myhtica.tailwind-formatter"
+  },
+  "[javascriptreact]": {
+    "editor.defaultFormatter": "Myhtica.tailwind-formatter"
+  },
+  "editor.formatOnSave": true
+}

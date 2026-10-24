@@ -1,9 +1,9 @@
-import Hero from "@/components/sections/Hero";
+import HeroV2 from "@/components/sections/HeroV2";
 
 export default function Home() {
   return (
     <main>
-      <Hero />
+      <HeroV2 />
     </main>
   )
 }

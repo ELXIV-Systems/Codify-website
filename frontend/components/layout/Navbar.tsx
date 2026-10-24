@@ -48,7 +48,16 @@ export default function Navbar() {
   return (
     <nav
       aria-label="Main"
-      className="relative flex items-center gap-5 rounded-full border border-white/20 bg-linear-to-r from-[#C40461]/20 via-[#FFCC00]/20 to-[#C40461]/20 px-4 py-1 text-sm text-white shadow-lg backdrop-blur-[2px] transition-all duration-100 md:gap-8 md:px-8 md:py-2 md:text-base wide:gap-12 wide:px-16 wide:py-3 wide:text-2xl "
+      className="
+        flex
+        px-4 py-1
+        text-sm text-white
+        bg-linear-to-r from-[#C40461]/20 via-[#FFCC00]/20 to-[#C40461]/20
+        rounded-full border border-white/20
+        shadow-lg transition-all
+        relative items-center gap-5 backdrop-blur-[2px] duration-100 wide:gap-12 wide:px-16 wide:py-3 wide:text-2xl
+        md:px-8 md:py-2 md:text-base md:gap-8
+      "
     >
       <button
         type="button"
@@ -56,30 +65,50 @@ export default function Navbar() {
         aria-label="Toggle navigation"
         aria-expanded={isOpen}
         aria-controls="main-menu"
-        className="flex cursor-pointer flex-col gap-1.5 rounded focus-visible:outline-2 focus-visible:outline-[#FFCC00]/50 min-[500px]:hidden landscape:hidden"
+        className="
+          flex flex-col
+          min-[500px]:hidden
+          cursor-pointer
+          gap-1.5 rounded focus-visible:outline-2 focus-visible:outline-[#FFCC00]/50 landscape:hidden
+        "
       >
         <span
-          className={`h-[1.5px] w-4 transition-colors duration-100 ${
-            isBlinking ? "bg-[#FFCC00]" : "bg-white"
-          }`}
+          className={`
+            h-[1.5px] w-4
+            transition-colors
+            duration-100
+            ${isBlinking ? "bg-[#FFCC00]" : "bg-white"}
+          `}
         />
         <span
-          className={`h-[1.5px] w-4 transition-colors duration-100 ${
-            isBlinking ? "bg-[#FFCC00]" : "bg-white"
-          }`}
+          className={`
+            h-[1.5px] w-4
+            transition-colors
+            duration-100
+            ${isBlinking ? "bg-[#FFCC00]" : "bg-white"}
+          `}
         />
         <span
-          className={`h-[1.5px] w-4 transition-colors duration-100 ${
-            isBlinking ? "bg-[#FFCC00]" : "bg-white"
-          }`}
+          className={`
+            h-[1.5px] w-4
+            transition-colors
+            duration-100
+            ${isBlinking ? "bg-[#FFCC00]" : "bg-white"}
+          `}
         />
       </button>
 
       <div
         id="main-menu"
-        className={`${
-          isOpen ? "flex" : "hidden xs:flex"
-        } absolute left-0 top-full mt-3 w-48 flex-col gap-3 rounded-2xl border border-white/20 p-4 shadow-xl backdrop-blur-xl landscape:static landscape:flex landscape:flex-row landscape:w-auto landscape:mt-0 landscape:border-0 landscape:bg-none landscape:p-0 landscape:shadow-none landscape:backdrop-blur-none xs:static xs:mt-0 xs:flex xs:w-auto xs:flex-row xs:items-center xs:gap-8 xs:border-0 xs:bg-transparent xs:p-0 xs:shadow-none xs:backdrop-blur-none`}
+        className={`
+          flex-col
+          w-48
+          mt-3 p-4
+          rounded-2xl border border-white/20
+          shadow-xl
+          absolute left-0 top-full gap-3 backdrop-blur-xl landscape:static landscape:flex landscape:flex-row landscape:w-auto landscape:mt-0 landscape:border-0 landscape:bg-none landscape:p-0 landscape:shadow-none landscape:backdrop-blur-none xs:static xs:mt-0 xs:flex xs:w-auto xs:flex-row xs:items-center xs:gap-8 xs:border-0 xs:bg-transparent xs:p-0 xs:shadow-none xs:backdrop-blur-none
+          ${isOpen ? "flex" : "hidden xs:flex"}
+        `}
       >
         {links.map((link) => (
           <Link
@@ -98,7 +127,12 @@ export default function Navbar() {
                 setActiveLink(null);
               }, 180);
             }}
-            className={`whitespace-nowrap transition-colors duration-100 ${activeLink === link.href ? "text-[#FFCC00]/90" : "text-white/90 hover:text-[#FFCC00]/90 focus:text-[#FFCC00]/90"}`}
+            className={`
+              whitespace-nowrap
+              transition-colors
+              duration-100
+              ${activeLink === link.href ? "text-[#FFCC00]/90" : "text-white/90 hover:text-[#FFCC00]/90 focus:text-[#FFCC00]/90"}
+            `}
           >
             {" "}
             {link.label}{" "}
