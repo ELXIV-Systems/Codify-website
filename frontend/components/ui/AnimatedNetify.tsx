@@ -19,6 +19,7 @@ export default function AnimatedNetify() {
     const letters = lettersRef.current;
 
     const ctx = gsap.context(() => {
+      // Calculate the dot position relative to the wrapper
       const getPosition = (letterIndex: number) => {
         const letter = letters[letterIndex];
 
@@ -43,51 +44,56 @@ export default function AnimatedNetify() {
         };
       };
 
-      const initialPosition = getPosition(5);
-      const finalPosition = getPosition(3);
+      // Define the initial and final dot positions
+      const initialPosition = getPosition(5); // Y
+      const finalPosition = getPosition(3); // Dotless i
 
+      // Set the initial state of the letters
       gsap.set(letters, {
         autoAlpha: 0,
         y: 14,
       });
 
+      // Set the initial state of the dot
       gsap.set(dot, {
         autoAlpha: 0,
         left: initialPosition.left,
-        top: -500,
+        top: -100,
         scaleX: 1,
         scaleY: 1,
         transformOrigin: "center bottom",
       });
 
+      // Create the main animation timeline
       const timeline = gsap.timeline({
         defaults: {
           overwrite: "auto",
         },
       });
 
-      // 1. ظهور نرم کلمه
+      // 1. Reveal the letters
       timeline.to(letters, {
         autoAlpha: 1,
         y: 0,
-        duration: 0.9,
-        stagger: 0.09,
+        duration: 0.65,
+        stagger: 0.035,
         ease: "power3.out",
       });
 
-      // 2. ورود نقطه و سقوط روی Y
+      // 2. Reveal the dot
       timeline.to(dot, {
         autoAlpha: 1,
-        duration: 0.02,
+        duration: 0.12,
       });
 
+      // 3. Drop the dot onto Y
       timeline.to(dot, {
         ...initialPosition,
         duration: 0.4,
         ease: "power3.in",
       });
 
-      // فشردگی ظریف هنگام برخورد
+      // 4. Squash the dot on landing
       timeline.to(dot, {
         scaleX: 1.16,
         scaleY: 0.82,
@@ -95,21 +101,23 @@ export default function AnimatedNetify() {
         ease: "power2.out",
       });
 
+      // Restore the dot's original shape
       timeline.to(dot, {
         scaleX: 1,
         scaleY: 1,
-        duration: 0.18,
+        duration: 0.12,
         ease: "power2.out",
       });
 
-      // 3. جهش روی E، N، F و T
+      // 5. Define the jumps in the required order
       const jumps = [
-        { index: 1, height:1, duration: 0.52 },
-        { index: 0, height: 0.7, duration: 0.48 },
-        { index: 4, height: 0.8, duration: 0.45 },
-        { index: 2, height: 0.4, duration: 0.4 },
+        { index: 1, height: 1, duration: 0.52 }, // E
+        { index: 0, height: 0.7, duration: 0.48 }, // N
+        { index: 2, height: 0.8, duration: 0.4 }, // T
+        { index: 4, height: 0.6, duration: 0.45 }, // F
       ];
 
+      // Animate the dot through each letter using a curved arc
       jumps.forEach(({ index, height, duration }) => {
         const target = getPosition(index);
         const jumpHeight = wrapper.getBoundingClientRect().height * height;
@@ -149,6 +157,7 @@ export default function AnimatedNetify() {
           },
         });
 
+        // Squash the dot on landing
         timeline.to(dot, {
           scaleX: 1.12,
           scaleY: 0.86,
@@ -156,6 +165,7 @@ export default function AnimatedNetify() {
           ease: "power1.out",
         });
 
+        // Restore the dot's original shape
         timeline.to(dot, {
           scaleX: 1,
           scaleY: 1,
@@ -164,26 +174,64 @@ export default function AnimatedNetify() {
         });
       });
 
-      // 4. بازگشت نقطه به جایگاه اصلی i
-      timeline.to(dot, {
-        left: finalPosition.left - 25,
-        top: finalPosition.top - wrapper.getBoundingClientRect().height * 0.3,
-        duration: 0.2,
-        ease: "power2.out",
-      });
-
-      timeline.to(dot, {
+      // 6. Jump along a curved arc to the dotless i
+      const finalTarget = {
+        left: finalPosition.left + 4,
         top: finalPosition.top,
-        duration: 0.22,
-        ease: "power2.in",
+      };
+
+      const finalJumpHeight = wrapper.getBoundingClientRect().height * 0.3;
+
+      const finalProgress = { value: 0 };
+      const finalStart = { left: 0, top: 0 };
+
+      timeline.to(finalProgress, {
+        value: 1,
+        duration: 0.42,
+        ease: "none",
+
+        onStart: () => {
+          finalStart.left = Number(gsap.getProperty(dot, "left"));
+          finalStart.top = Number(gsap.getProperty(dot, "top"));
+          finalProgress.value = 0;
+        },
+
+        onUpdate: () => {
+          const t = finalProgress.value;
+
+          const left =
+            finalStart.left + (finalTarget.left - finalStart.left) * t;
+
+          const top =
+            finalStart.top +
+            (finalTarget.top - finalStart.top) * t -
+            4 * finalJumpHeight * t * (1 - t);
+
+          gsap.set(dot, { left, top });
+        },
+
+        onComplete: () => {
+          gsap.set(dot, {
+            left: finalTarget.left,
+            top: finalTarget.top,
+          });
+        },
       });
 
-      // 5. پایان انیمیشن و سکون
+      // Squash the dot on the final landing
+      timeline.to(dot, {
+        scaleX: 1.12,
+        scaleY: 0.86,
+        duration: 0.06,
+        ease: "power1.out",
+      });
+
+      // Restore the dot's original shape
       timeline.to(dot, {
         scaleX: 1,
         scaleY: 1,
         duration: 0.1,
-        ease: "power2.out",
+        ease: "power1.out",
       });
     }, wrapper);
 
@@ -196,7 +244,7 @@ export default function AnimatedNetify() {
       aria-label="NETiFY"
       className="
         inline-flex
-        tracking-[0.2em] whitespace-nowrap font-heading font-semibold text-white text-[clamp(4rem,16vw,20rem)] leading-none
+        whitespace-nowrap font-heading font-bold text-white text-[clamp(4rem,16vw,16rem)] leading-none tracking-[0.04em]
         relative
       "
     >
@@ -215,6 +263,7 @@ export default function AnimatedNetify() {
         </span>
       ))}
 
+      {/* Animated yellow dot */}
       <span
         ref={dotRef}
         aria-hidden="true"
