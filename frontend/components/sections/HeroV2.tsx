@@ -1,8 +1,6 @@
 import Image from "next/image";
 import Navbar from "../layout/Navbar";
-import CardStack from "../ui/CardStack";
 import AnimatedNetify from "../ui/AnimatedNetify";
-import AnimatedText from "../ui/AnimatedText";
 
 export default function HeroV2() {
   return (
