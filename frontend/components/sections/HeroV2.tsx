@@ -64,9 +64,9 @@ export default function HeroV2() {
 
       <div
         className="
-          z-20
+          flex z-20
           px-5 pb-0
-          absolute inset-x-0 bottom-0 wide:px-24
+          justify-center absolute inset-x-0 bottom-0 wide:px-24 translate-y-[2em]
           md:px-12
         "
       >

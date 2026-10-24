@@ -54,7 +54,7 @@ export default function AnimatedNetify() {
       gsap.set(dot, {
         autoAlpha: 0,
         left: initialPosition.left,
-        top: -100,
+        top: -500,
         scaleX: 1,
         scaleY: 1,
         transformOrigin: "center bottom",
@@ -70,15 +70,15 @@ export default function AnimatedNetify() {
       timeline.to(letters, {
         autoAlpha: 1,
         y: 0,
-        duration: 0.65,
-        stagger: 0.035,
+        duration: 0.9,
+        stagger: 0.09,
         ease: "power3.out",
       });
 
       // 2. ورود نقطه و سقوط روی Y
       timeline.to(dot, {
         autoAlpha: 1,
-        duration: 0.12,
+        duration: 0.02,
       });
 
       timeline.to(dot, {
@@ -98,16 +98,16 @@ export default function AnimatedNetify() {
       timeline.to(dot, {
         scaleX: 1,
         scaleY: 1,
-        duration: 0.12,
+        duration: 0.18,
         ease: "power2.out",
       });
 
       // 3. جهش روی E، N، F و T
       const jumps = [
-        { index: 1, height: 0.8, duration: 0.42 },
-        { index: 0, height: 0.65, duration: 0.38 },
-        { index: 4, height: 0.55, duration: 0.35 },
-        { index: 2, height: 0.35, duration: 0.3 },
+        { index: 1, height:1, duration: 0.52 },
+        { index: 0, height: 0.7, duration: 0.48 },
+        { index: 4, height: 0.8, duration: 0.45 },
+        { index: 2, height: 0.4, duration: 0.4 },
       ];
 
       jumps.forEach(({ index, height, duration }) => {
@@ -166,7 +166,7 @@ export default function AnimatedNetify() {
 
       // 4. بازگشت نقطه به جایگاه اصلی i
       timeline.to(dot, {
-        left: finalPosition.left,
+        left: finalPosition.left - 25,
         top: finalPosition.top - wrapper.getBoundingClientRect().height * 0.3,
         duration: 0.2,
         ease: "power2.out",
@@ -196,7 +196,7 @@ export default function AnimatedNetify() {
       aria-label="NETiFY"
       className="
         inline-flex
-        whitespace-nowrap font-heading font-bold text-white text-[clamp(4rem,14vw,16rem)] leading-none tracking-tight
+        tracking-[0.2em] whitespace-nowrap font-heading font-semibold text-white text-[clamp(4rem,16vw,20rem)] leading-none
         relative
       "
     >
@@ -211,7 +211,7 @@ export default function AnimatedNetify() {
             inline-block
           "
         >
-          {letter}{" "}
+          {letter}
         </span>
       ))}
 
