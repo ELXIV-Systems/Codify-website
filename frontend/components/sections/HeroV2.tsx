@@ -2,6 +2,7 @@ import Image from "next/image";
 import Navbar from "../layout/Navbar";
 import AnimatedNetify from "../ui/AnimatedNetify";
 import AnimatedText from "../ui/AnimatedText";
+import CardStack from "../ui/CardStack";
 
 export default function HeroV2() {
   return (
@@ -62,13 +63,18 @@ export default function HeroV2() {
       </header>
       <div
         className="
-          z-20
+          z-20 flex flex-col
           px-5
-          absolute left-0 top-[48%] -translate-y-1/2 wide:px-24
+          absolute inset-x-0 top-[48%] -translate-y-1/2 items-center gap-8 landscape:flex-row landscape:items-center landscape:justify-between landscape:gap-6 wide:px-24
           md:px-12
         "
       >
         <AnimatedText />
+        <CardStack
+          className="
+            shrink-0
+          "
+        />
       </div>
       <div
         className="

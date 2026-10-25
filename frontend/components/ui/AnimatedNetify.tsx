@@ -175,7 +175,7 @@ export const DEFAULTS = {
   // فاصله حروف در حالت عمودی
   dotSize: 0.18, // Dot diameter in em.
   // قطر نقطه متناسب با اندازه فونت
-  dotColor: "#facc15", // Dot color.
+  dotColor: "#FFCC00E6", // Dot color.
   // رنگ نقطه زرد
 
   // ---- Automatic font size (fit) — تنظیم خودکار اندازه فونت ----
@@ -268,6 +268,8 @@ export const DEFAULTS = {
     // ارتفاع شروع سقوط بالای حرف Y
     duration: 0.45, // Duration of the first drop (seconds).
     // مدت‌زمان سقوط اولیه
+    angle: 48, // Degrees from vertical. 0 = straight down, 45–50 = diagonal.
+    // زاویه سقوط نسبت به محور عمودی. ۰ یعنی سقوط عمودی، ۴۵ تا ۵۰ یعنی خط مورب
   },
 
   // ---- Jumps, in order — پرش‌ها به ترتیب اجرا ----
@@ -411,7 +413,7 @@ const Y_INDEX = 5;
 // The font size here is only a placeholder used before JavaScript runs.
 // The real size is computed by the "fit" settings.
 const DEFAULT_CLASS =
-  "font-heading font-bold text-white leading-none text-[15.5vw]";
+  "font-heading font-bold text-white/90 leading-none text-[15.5vw]";
 
 type Snap = {
   t: number;
@@ -459,6 +461,9 @@ export default function AnimatedNetify({
     let lastFS = 0;
     let lastAvail = 0;
     let lastVH = 0;
+
+    gsap.ticker.fps(0);
+    gsap.ticker.lagSmoothing(0);
 
     const hideGhosts = () => {
       if (ghosts.length) gsap.set(ghosts, { autoAlpha: 0 });
@@ -571,7 +576,7 @@ export default function AnimatedNetify({
       // Landing position (top-left corner of the dot) for a letter.
       const getPos = (i: number) => {
         const el = letters[i];
-        const mt = metrics[i];
+        const mt = metrics[i]; 
 
         const centerX =
           cfg.landing.centerOnInk && mt.hasInk
@@ -625,6 +630,9 @@ export default function AnimatedNetify({
       ctx = gsap.context(() => {
         const Y = getPos(Y_INDEX);
         const startY = Math.max(Y.y - cfg.drop.height * dropScale * fs, minY);
+        const dropDy = Y.y - startY;
+        const dropAngleRad = (cfg.drop.angle * Math.PI) / 180;
+        const startX = Y.x + dropDy * Math.tan(dropAngleRad);
 
         /* ---------- Initial state ---------- */
         gsap.set(letters, {
@@ -632,11 +640,12 @@ export default function AnimatedNetify({
           y: cfg.reveal.offset * fs,
           scaleY: 1,
           transformOrigin: "50% 100%",
+          force3D: true,
         });
 
         const movers = [dot, ...ghosts];
         gsap.set(movers, {
-          x: Y.x,
+          x: startX,
           y: startY,
           autoAlpha: 0,
           scaleX: 1,
@@ -648,7 +657,9 @@ export default function AnimatedNetify({
           gsap.set(dot, { boxShadow: `0 0 0em 0em ${cfg.dotColor}` });
         }
 
-        const tl = gsap.timeline({ defaults: { overwrite: false } });
+        const tl = gsap.timeline({
+          defaults: { overwrite: false, force3D: true, lazy: false },
+        });
         tl.timeScale(cfg.speed);
 
         /* ---------- Helpers ---------- */
@@ -711,6 +722,7 @@ export default function AnimatedNetify({
         tl.to(
           dot,
           {
+            x: Y.x,
             y: Y.y,
             scaleX: m.fallScaleX,
             scaleY: m.fallScaleY,
@@ -822,33 +834,43 @@ export default function AnimatedNetify({
         if (ghosts.length && !instant) {
           const hist: Snap[] = [];
           const maxLag = cfg.trail.lagMs * ghosts.length;
+          const getX = gsap.quickGetter(dot, "x") as () => number;
+          const getY = gsap.quickGetter(dot, "y") as () => number;
+          const getSX = gsap.quickGetter(dot, "scaleX") as () => number;
+          const getSY = gsap.quickGetter(dot, "scaleY") as () => number;
+          const getO = gsap.quickGetter(dot, "opacity") as () => number;
+          const ghostSet = ghosts.map((g) => ({
+            x: gsap.quickSetter(g, "x", "px"),
+            y: gsap.quickSetter(g, "y", "px"),
+            sx: gsap.quickSetter(g, "scaleX"),
+            sy: gsap.quickSetter(g, "scaleY"),
+            a: gsap.quickSetter(g, "autoAlpha"),
+          }));
 
           tl.eventCallback("onUpdate", () => {
             const now = performance.now();
             hist.push({
               t: now,
-              x: Number(gsap.getProperty(dot, "x")),
-              y: Number(gsap.getProperty(dot, "y")),
-              sx: Number(gsap.getProperty(dot, "scaleX")),
-              sy: Number(gsap.getProperty(dot, "scaleY")),
-              o: Number(gsap.getProperty(dot, "opacity")),
+              x: getX(),
+              y: getY(),
+              sx: getSX(),
+              sy: getSY(),
+              o: getO(),
             });
             while (hist.length > 2 && now - hist[1].t > maxLag) hist.shift();
 
-            ghosts.forEach((g, k) => {
+            ghostSet.forEach((set, k) => {
               const target = now - cfg.trail.lagMs * (k + 1);
               let s = hist[0];
               for (const h of hist) {
                 if (h.t <= target) s = h;
                 else break;
               }
-              gsap.set(g, {
-                x: s.x,
-                y: s.y,
-                scaleX: s.sx,
-                scaleY: s.sy,
-                autoAlpha: s.o * cfg.trail.opacity * (1 - k / ghosts.length),
-              });
+              set.x(s.x);
+              set.y(s.y);
+              set.sx(s.sx);
+              set.sy(s.sy);
+              set.a(s.o * cfg.trail.opacity * (1 - k / ghosts.length));
             });
           });
         }
@@ -911,6 +933,7 @@ export default function AnimatedNetify({
       ro?.disconnect();
       window.removeEventListener("resize", schedule);
       ctx?.revert();
+      gsap.ticker.lagSmoothing(500, 33);
       wrapper.style.fontSize = "";
       wrapper.style.top = "";
       wrapper.style.columnGap = `${cfg.letterGap}em`;
