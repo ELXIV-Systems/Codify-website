@@ -1,10 +1,8 @@
-
 "use client";
 
 import { useLayoutEffect, useMemo, useRef } from "react";
 import type { CSSProperties } from "react";
 import gsap from "gsap";
-
 
 export type StackItem = { id?: string; value: string; label: string };
 
@@ -50,9 +48,13 @@ export const DEFAULTS = {
     labelSize: 1.2, // اندازهٔ فونت برچسب
     labelSizeByWidth: 0.12, // سقف اندازهٔ فونت برچسب، به‌صورت ضریبی از عرض کارت (از بیرون زدن کلمه‌های بلند جلوگیری می‌کند)
     labelTracking: 0.04, // فاصلهٔ بین حروف برچسب (em)
-    labelUppercase:true, // true = حروف بزرگ (فقط برای برچسب‌های کوتاه مناسب است)
+    labelUppercase: true, // true = حروف بزرگ (فقط برای برچسب‌های کوتاه مناسب است)
     labelColor: "rgba(255, 255, 255, 0.8)", // رنگ برچسب
     padding: 0.08, // فاصلهٔ داخلی کارت
+    ruleWidth: 0.8, // عرض خط تزئینی، ضریبی از ارتفاع کارت
+    ruleThickness: 2, // ضخامت خط تزئینی، بر حسب پیکسل
+    gap: 0.04, // فاصلهٔ خط و برچسب، ضریبی از ارتفاع کارت
+    accentColor: "#C40461", // رنگ خط تزئینی
   },
 
   // ---- ظاهر شیشه‌ای ----
@@ -510,7 +512,7 @@ export default function CardStack({
   const L = cfg.size.landscape;
   const P = cfg.size.portrait;
 
-    const css = `
+  const css = `
     .netify-card-stack{--cs-w:${L.width};--cs-h:${L.height};--cs-k:${c.scale};}
     @media (orientation: portrait){
       .netify-card-stack{--cs-w:${P.width};--cs-h:${P.height};--cs-k:${c.scalePortrait};}
