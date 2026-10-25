@@ -1,157 +1,3 @@
-// "use client";
-
-// import { useLayoutEffect, useMemo, useRef } from "react";
-// import gsap from "gsap";
-
-// /* ==========================================================================
-//    SETTINGS
-//    ---------------------------------------------------------------------------
-//    Distances and heights are in "em" (relative to the font size), so the whole
-//    animation scales together when the font size changes.
-//    Times are in seconds.
-//    Settings ending in "Portrait" apply to tall screens (phones). The values are
-//    blended smoothly between landscape and portrait based on screen aspect ratio
-//    (see "responsive" below), so there is no sudden jump at a breakpoint.
-//    ========================================================================== */
-// export const DEFAULTS = {
-//   // ---- Appearance ----
-//   letterGap: 0.3, // gap between letters in em (landscape); about half a letter
-//   letterGapPortrait: 0.4, // gap between letters in em (portrait)
-//   dotSize: 0.12, // dot diameter in em
-//   dotColor: "#facc15",
-
-//   // ---- Automatic font size (fit) ----
-//   // The font size is computed from the real width of the word so that it
-//   // always fits on screen.
-//   fit: {
-//     enabled: true,
-//     container: "viewport", // "viewport" = page width | "parent" = parent element width
-//     fill: 0.75, // share of the width used in landscape (about the size of the old desktop look)
-//     fillPortrait: 0.9, // share of the width used in portrait
-//     minPx: 24, // smallest allowed font size
-//     maxPx: 1400, // largest allowed font size (very large screens)
-//     maxHeightRatio: 0.4, // font size never exceeds this share of the screen height
-//   },
-
-//   // ---- Vertical position ----
-//   // Raise (positive) or lower (negative) the wordmark relative to where your
-//   // layout places it. Both values are added together.
-//   // Tip: remove fixed pixel offsets (like -mb-24) from your own markup and
-//   // control the position here instead; em values scale with the font size.
-//   position: {
-//     liftEm: 0, // landscape: raise by N em
-//     liftEmPortrait: 0, // portrait: raise by N em
-//     liftVh: 0, // landscape: raise by N% of the visible screen height
-//     liftVhPortrait: 0, // portrait: raise by N% of the visible screen height
-//   },
-
-//   // ---- Safety guards (keep everything on screen) ----
-//   safety: {
-//     keepInViewX: true, // shrink the font if the word is wider than the screen
-//     sideMarginPx: 8, // minimum space on the left and right edges
-//     keepInViewBottom: true, // lift the wordmark if its bottom goes below the first screen
-//     bottomMarginEm: 0.2, // minimum space between letter baseline and screen bottom (em)
-//     bottomMarginPx: 0, // extra fixed space at the bottom (px), added to the value above
-//     keepInViewTop: true, // limit jump and drop heights so the dot never leaves the top
-//     topMarginPx: 12, // minimum space at the top (set to your fixed header height if needed)
-//   },
-
-//   // ---- Landscape / portrait behavior ----
-//   responsive: {
-//     landscapeAspect: 1.2, // width / height above this = fully landscape
-//     portraitAspect: 0.8, // width / height below this = fully portrait
-//     portraitJumpScale: 2, // jump height multiplier in portrait (landscape = 1)
-//     portraitDropScale: 1.5, // first drop height multiplier in portrait
-//     scaleDuration: true, // higher jumps take slightly longer (more natural)
-//   },
-
-//   // ---- Global timing ----
-//   speed: 1, // 1 = normal, 0.5 = half speed (for testing), 2 = double speed
-//   startDelay: 0.15, // seconds before the animation starts
-
-//   // ---- Letter reveal ----
-//   reveal: {
-//     duration: 0.65,
-//     stagger: 0.035,
-//     offset: 0.12, // letters rise from N em below their final position
-//   },
-
-//   // ---- First drop onto Y ----
-//   drop: {
-//     height: 1.8, // start height above Y in em (landscape)
-//     duration: 0.45,
-//   },
-
-//   // ---- Jumps, in order ----
-//   // letter: target index -> N=0  E=1  T=2  ı=3  F=4  Y=5
-//   // height: apex height above the highest landing point in em (landscape)
-//   // duration: jump time in seconds (landscape)
-//   jumps: [
-//     { letter: 1, height: 1.3, duration: 0.52 }, // E
-//     { letter: 0, height: 0.9, duration: 0.46 }, // N
-//     { letter: 2, height: 0.8, duration: 0.4 }, // T
-//     { letter: 4, height: 0.6, duration: 0.36 }, // F
-//     { letter: 3, height: 0.45, duration: 0.55 }, // ı (final jump)
-//   ],
-
-//   // ---- Landing point ----
-//   landing: {
-//     gap: 0.04, // space between the dot and the top of capital letters (em)
-//     dotGap: 0.1, // space between the dot and the top of the dotless i stem (em)
-//     centerOnInk: true, // center on the visible glyph shape instead of the letter box
-//     // Manual fine tuning per letter (em), in order: N E T ı F Y
-//     // positive = right / down, negative = left / up
-//     offsetX: [0, 0, 0, 0, 0, 0],
-//     offsetY: [0, 0, 0, 0, 0, 0],
-//   },
-
-//   // ---- Motion feel (squash and stretch) ----
-//   motion: {
-//     anticipation: 0.04, // short pause in the squashed pose before a jump (0 = none)
-//     riseRatio: 0.45, // share of the jump time spent going up
-//     riseEase: "power3.out",
-//     fallEase: "power3.in",
-//     stretchX: 0.88, // stretch while rising
-//     stretchY: 1.18,
-//     fallScaleX: 0.94, // dot shape while falling
-//     fallScaleY: 1.1,
-//     landSquashX: 1.2, // squash on landing
-//     landSquashY: 0.78,
-//     landDuration: 0.06,
-//     recoverDuration: 0.4, // springy recovery of the final landing
-//     elasticity: 0.4, // lower = springier
-//   },
-
-//   // ---- Letter reaction to the landing ----
-//   letterReaction: {
-//     enabled: true,
-//     push: 0.05, // how far the letter is pressed down (em)
-//     squashY: 0.94, // how much the letter is squashed
-//     recover: 0.55, // springy recovery time of the letter
-//   },
-
-//   // ---- Motion trail ----
-//   trail: {
-//     enabled: true,
-//     count: 3, // number of ghost dots
-//     lagMs: 28, // time gap between ghosts in milliseconds
-//     opacity: 0.3, // opacity of the nearest ghost
-//   },
-
-//   // ---- Final glow ----
-//   glow: {
-//     enabled: true,
-//     size: 0.35, // glow size in em
-//     duration: 0.6,
-//   },
-
-//   // ---- Behavior ----
-//   respectReducedMotion: true, // show only the final state if the user prefers reduced motion
-//   rebuildOnResize: true, // recalculate on resize and rotation
-// };
-
-// /* ========================================================================== */
-
 "use client";
 import { useLayoutEffect, useMemo, useRef } from "react";
 import gsap from "gsap";
@@ -173,7 +19,7 @@ export const DEFAULTS = {
   // فاصله حروف در حالت افقی
   letterGapPortrait: 0.4, // Gap between letters in portrait (em).
   // فاصله حروف در حالت عمودی
-  dotSize: 0.18, // Dot diameter in em.
+  dotSize: 0.14, // Dot diameter in em.
   // قطر نقطه متناسب با اندازه فونت
   dotColor: "#FFCC00E6", // Dot color.
   // رنگ نقطه زرد
@@ -268,7 +114,7 @@ export const DEFAULTS = {
     // ارتفاع شروع سقوط بالای حرف Y
     duration: 0.45, // Duration of the first drop (seconds).
     // مدت‌زمان سقوط اولیه
-    angle: 48, // Degrees from vertical. 0 = straight down, 45–50 = diagonal.
+    angle: 45, // Degrees from vertical. 0 = straight down, 45–50 = diagonal.
     // زاویه سقوط نسبت به محور عمودی. ۰ یعنی سقوط عمودی، ۴۵ تا ۵۰ یعنی خط مورب
   },
 
@@ -363,7 +209,7 @@ export const DEFAULTS = {
   glow: {
     enabled: true, // Enable the final glow.
     // فعال‌سازی درخشش پایانی
-    size: 0.25, // Glow size in em.
+    size: 0.2, // Glow size in em.
     // اندازه درخشش برحسب em
     duration: 0.6, // Duration of the glow effect.
     // مدت‌زمان افکت درخشش
@@ -576,7 +422,7 @@ export default function AnimatedNetify({
       // Landing position (top-left corner of the dot) for a letter.
       const getPos = (i: number) => {
         const el = letters[i];
-        const mt = metrics[i]; 
+        const mt = metrics[i];
 
         const centerX =
           cfg.landing.centerOnInk && mt.hasInk
@@ -834,11 +680,11 @@ export default function AnimatedNetify({
         if (ghosts.length && !instant) {
           const hist: Snap[] = [];
           const maxLag = cfg.trail.lagMs * ghosts.length;
-          const getX = gsap.quickGetter(dot, "x") as () => number;
-          const getY = gsap.quickGetter(dot, "y") as () => number;
-          const getSX = gsap.quickGetter(dot, "scaleX") as () => number;
-          const getSY = gsap.quickGetter(dot, "scaleY") as () => number;
-          const getO = gsap.quickGetter(dot, "opacity") as () => number;
+          const getX = () => Number(gsap.getProperty(dot, "x"));
+          const getY = () => Number(gsap.getProperty(dot, "y"));
+          const getSX = () => Number(gsap.getProperty(dot, "scaleX"));
+          const getSY = () => Number(gsap.getProperty(dot, "scaleY"));
+          const getO = () => Number(gsap.getProperty(dot, "opacity"));
           const ghostSet = ghosts.map((g) => ({
             x: gsap.quickSetter(g, "x", "px"),
             y: gsap.quickSetter(g, "y", "px"),

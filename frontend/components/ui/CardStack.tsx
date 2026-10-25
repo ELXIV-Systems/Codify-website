@@ -1,132 +1,3 @@
-// "use client";
-
-// import { useLayoutEffect, useMemo, useRef } from "react";
-// import type { CSSProperties } from "react";
-// import gsap from "gsap";
-
-// /* ==========================================================================
-//    CONTENT
-//    ========================================================================== */
-// export type StackItem = { id?: string; value: string; label: string };
-
-// export const DEFAULT_ITEMS: StackItem[] = [
-//   { id: "students", value: "3130", label: "Total Students" },
-//   { id: "graduates", value: "1550", label: "Graduated Students" },
-//   { id: "alumni", value: "250+", label: "Working Graduates (Alumni)" },
-//   { id: "courses", value: "85+", label: "Courses Offered By Netify" },
-//   { id: "mentors", value: "35+", label: "Mentors" },
-// ];
-
-// /* ==========================================================================
-//    SETTINGS
-//    --------------------------------------------------------------------------
-//    Time is in seconds. Angles are in degrees.
-//    Values described as "x card height" scale with the card, so the animation
-//    keeps the same look at any card size.
-//    Sizes are CSS values: use "320px" for a fixed size, or clamp()/vw/vh/rem
-//    for responsive sizes.
-//    One full cycle = timing.hold + timing.duration.
-//    ========================================================================== */
-// export const DEFAULTS = {
-//   // ---- Card size ----
-//   size: {
-//     landscape: {
-//       width: "clamp(10rem, 15vw, 20rem)",
-//       height: "clamp(8rem, 20vh, 15rem)",
-//     },
-//     portrait: {
-//       width: "min(80vw, 20rem)",
-//       height: "clamp(9rem, 20vh, 13rem)",
-//     },
-//     radius: 24, // corner radius in px
-//   },
-
-//   // ---- Inside the card (ratios are "x card height" unless noted) ----
-//   content: {
-//     valueSize: 0.34, // value font size
-//     valueSizeByWidth: 0.2, // value font size limit as "x card width" (protects long numbers)
-//     valueFont: "var(--font-heading, var(--font-poppins))",
-//     valueWeight: 700,
-//     valueColor: "rgba(255, 255, 255, 0.92)",
-//     labelSize: 0.085, // label font size
-//     labelSizeByWidth: 0.12, // label font size limit as "x card width" (protects long words)
-//     labelTracking: 0.04, // letter spacing of the label in em
-//     labelUppercase: false, // true = small caps style (needs shorter labels)
-//     labelColor: "rgba(255, 255, 255, 0.65)",
-//     accentColor: "#FFCC00", // the thin rule between value and label
-//     ruleWidth: 0.2, // rule length
-//     ruleThickness: 2, // rule thickness in px
-//     gap: 0.06, // space above and below the rule
-//     padding: 0.08, // inner padding
-//   },
-
-//   // ---- Glass look ----
-//   // Only the front card shows text, so the glass can stay transparent
-//   // without text from the cards behind ever mixing with it.
-//   glass: {
-//     blur: 14, // backdrop blur in px (lower it if a phone drops frames)
-//     saturate: 1.2,
-//     tintTop: "rgba(42, 7, 22, 0.62)", // glass tint, top (raise alpha = less see-through)
-//     tintBottom: "rgba(12, 4, 8, 0.72)", // glass tint, bottom
-//     light: "rgba(196, 4, 97, 0.30)", // magenta light from the top-left corner
-//     borderColor: "rgba(255, 255, 255, 0.14)",
-//     highlight: "rgba(255, 255, 255, 0.16)", // thin bright line on the top edge
-//     shadow:
-//       "0 24px 48px -16px rgba(0, 0, 0, 0.8), 0 8px 16px -8px rgba(0, 0, 0, 0.6)",
-//   },
-
-//   // ---- The card behind the front card ----
-//   stack: {
-//     peekVisible: 0.12, // how much of the next card sticks out below the front card (x card height)
-//     peekScale: 0.93, // size of the cards behind (smaller = more depth)
-//     peekOverlap: 0.02, // how far the visible strip tucks under the front card (x card height)
-//     revealFrom: 0.96, // the next-next card grows from this scale when it appears behind
-//   },
-
-//   // ---- Timing ----
-//   timing: {
-//     hold: 4.5, // how long the front card rests
-//     duration: 1.5, // how long one swap takes
-//   },
-
-//   // ---- Motion of one swap ----
-//   motion: {
-//     ease: "power3.inOut", // try "sine.inOut" (softer) or "expo.inOut" (more dramatic)
-//     dip: 0.6, // incoming card swings this far below its path (x card height)
-//     rise: 0.6, // outgoing card swings this far above its path (x card height)
-//     lift: 0.3, // how far cards move toward / away from the viewer (x card height)
-//     tiltIncoming: -12, // rotation of the incoming card at mid-swap (negative = top leans toward viewer)
-//     tiltOutgoing: 12, // rotation of the outgoing card at mid-swap
-//     swapAt: 0.5, // moment the incoming card goes in front of the outgoing one (0-1)
-//     clipOpenFrom: 0.28, // incoming card unfolds from its strip between these two moments (0-1)
-//     clipOpenTo: 0.5,
-//     clipCloseFrom: 0.7, // outgoing card folds back into a strip after this moment
-//     contentFadeInFrom: 0.6, // text of incoming card starts appearing here
-//     contentFadeOutTo: 0.35, // text of outgoing card is gone by here
-//   },
-
-//   // ---- 3D camera ----
-//   perspective: 1400, // px, lower = stronger 3D
-//   perspectiveOrigin: "50% 50%",
-
-//   // ---- First appearance ----
-//   intro: {
-//     enabled: true,
-//     delay: 0.3,
-//     duration: 0.9,
-//     offset: 0.12, // cards rise from this far below (x card height)
-//     stagger: 0.25, // delay of the second card
-//   },
-
-//   // ---- Behavior ----
-//   behavior: {
-//     pauseOnHover: true, // mouse over the stack waits before the next swap
-//     pauseOffscreen: true, // no swaps while the stack is out of view
-//     clickToAdvance: false, // click the stack to swap immediately
-//     respectReducedMotion: true, // swaps become simple crossfades
-//     rebuildOnResize: true,
-//   },
-// };
 
 "use client";
 
@@ -134,9 +5,7 @@ import { useLayoutEffect, useMemo, useRef } from "react";
 import type { CSSProperties } from "react";
 import gsap from "gsap";
 
-/* ==========================================================================
-   محتوا
-   ========================================================================== */
+
 export type StackItem = { id?: string; value: string; label: string };
 
 export const DEFAULT_ITEMS: StackItem[] = [
@@ -148,9 +17,7 @@ export const DEFAULT_ITEMS: StackItem[] = [
 ];
 
 /* ==========================================================================
-   تنظیمات
-   --------------------------------------------------------------------------
-   زمان‌ها بر حسب ثانیه و زاویه‌ها بر حسب درجه هستند.
+     زمان‌ها بر حسب ثانیه و زاویه‌ها بر حسب درجه هستند.
    مقدارهایی که «ضریبی از ارتفاع کارت» توصیف شده‌اند، همراه با اندازهٔ کارت
    تغییر می‌کنند؛ پس ظاهر انیمیشن در هر اندازه‌ای یکسان می‌ماند.
    اندازه‌ها مقدار CSS هستند: برای اندازهٔ ثابت از "320px" و برای اندازهٔ
