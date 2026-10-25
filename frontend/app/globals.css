@@ -14,12 +14,11 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-aribau);
-  --font-heading: var(--font-poppins);
+  --font-sans: var(--font-poppins);
+  --font-heading: var(--font-aribau);
   --breakpoint-wide: 112.5rem;
   --breakpoint-xs: 31.25rem;
 }
-
 
 @layer base {
   h1,
@@ -44,3 +43,13 @@ body {
   color: var(--foreground);
 }
 
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-blink {
+  animation: blink 0.99s step-end infinite;
+}

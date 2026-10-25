@@ -60,7 +60,16 @@ export default function HeroV2() {
           "
         />
       </header>
-
+      <div
+        className="
+          z-20
+          px-5
+          absolute left-0 top-[48%] -translate-y-1/2 wide:px-24
+          md:px-12
+        "
+      >
+        <AnimatedText />
+      </div>
       <div
         className="
           flex z-20
