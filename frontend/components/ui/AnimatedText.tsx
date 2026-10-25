@@ -24,23 +24,24 @@ export default function AnimatedText() {
 
   return (
     <div
-      className=" 
+      className="
         text-white
       "
     >
       <p
         className="
-          text-yellow-400 text-xl
+          text-yellow-400 text-[20px]
           wide:text-3xl
           md:text-2xl
         "
       >
         {intro}
         <span
-          className="scale-y-150
+          className="
             ml-1
             text-white
             animate-blink
+            scale-y-150
             md:ml-2
           "
         >
@@ -51,7 +52,7 @@ export default function AnimatedText() {
       <p
         className="
           max-w-xl
-          text-2xl leading-tight
+          text-xl leading-tight
           wide:text-4xl wide:max-w-3xl
           md:max-w-2xl md:text-3xl
         "

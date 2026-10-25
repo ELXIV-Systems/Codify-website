@@ -4,6 +4,9 @@ import { useLayoutEffect, useMemo, useRef } from "react";
 import type { CSSProperties } from "react";
 import gsap from "gsap";
 
+/* ==========================================================================
+   محتوا
+   ========================================================================== */
 export type StackItem = { id?: string; value: string; label: string };
 
 export const DEFAULT_ITEMS: StackItem[] = [
@@ -15,7 +18,9 @@ export const DEFAULT_ITEMS: StackItem[] = [
 ];
 
 /* ==========================================================================
-     زمان‌ها بر حسب ثانیه و زاویه‌ها بر حسب درجه هستند.
+   تنظیمات
+   --------------------------------------------------------------------------
+   زمان‌ها بر حسب ثانیه و زاویه‌ها بر حسب درجه هستند.
    مقدارهایی که «ضریبی از ارتفاع کارت» توصیف شده‌اند، همراه با اندازهٔ کارت
    تغییر می‌کنند؛ پس ظاهر انیمیشن در هر اندازه‌ای یکسان می‌ماند.
    اندازه‌ها مقدار CSS هستند: برای اندازهٔ ثابت از "320px" و برای اندازهٔ
@@ -30,8 +35,8 @@ export const DEFAULTS = {
       height: "clamp(9rem, 24vh, 16rem)", // ارتفاع کارت در حالت افقی
     },
     portrait: {
-      width: "min(50vw, 20rem)", // عرض کارت در حالت عمودی (موبایل)
-      height: "clamp(6rem, 20vh, 13rem)", // ارتفاع کارت در حالت عمودی
+      width: "min(71.875vw, 28.75rem)", // عرض کارت در حالت عمودی (موبایل)
+      height: "clamp(4.59rem, 15.3vh, 9.945rem)", // ارتفاع کارت در حالت عمودی
     },
     radius: 24, // گردی گوشه‌های کارت (پیکسل)
   },
@@ -46,7 +51,7 @@ export const DEFAULTS = {
     valueWeight: 700, // ضخامت فونت عدد
     valueColor: "#FFCC00E6", // رنگ عدد
     labelSize: 1.2, // اندازهٔ فونت برچسب
-    labelSizeByWidth: 0.12, // سقف اندازهٔ فونت برچسب، به‌صورت ضریبی از عرض کارت (از بیرون زدن کلمه‌های بلند جلوگیری می‌کند)
+    labelSizeByWidth: 0.085, // سقف اندازهٔ فونت برچسب، به‌صورت ضریبی از عرض کارت (از بیرون زدن کلمه‌های بلند جلوگیری می‌کند)
     labelTracking: 0.04, // فاصلهٔ بین حروف برچسب (em)
     labelUppercase: true, // true = حروف بزرگ (فقط برای برچسب‌های کوتاه مناسب است)
     labelColor: "rgba(255, 255, 255, 0.8)", // رنگ برچسب
@@ -71,7 +76,7 @@ export const DEFAULTS = {
     shadow:
       "0 24px 48px -16px rgba(0, 0, 0, 0.8), 0 8px 16px -8px rgba(0, 0, 0, 0.6)", // سایهٔ کارت
     background:
-      "linear-gradient(to right in oklab, rgba(196, 4, 97, 0.2), rgba(255, 204, 0, 0.2), rgba(196, 4, 97, 0.2))",
+      "linear-gradient(to right in oklab, rgba(196, 4, 97, 0.2), rgba(255, 204, 0, 0.2), rgba(196, 4, 97, 0.2))", // پس‌زمینهٔ دلخواه (اگر خالی باشد از tintTop و tintBottom و light استفاده می‌شود)
   },
 
   // ---- کارت‌های پشت کارت جلو ----
@@ -102,6 +107,8 @@ export const DEFAULTS = {
     clipCloseFrom: 0.7, // شروع جمع شدن کارت خروجی به حالت نوار (۰ تا ۱)
     contentFadeInFrom: 0.0, // لحظهٔ شروع ظاهر شدن نوشتهٔ کارت ورودی
     contentFadeOutTo: 0.99, // لحظه‌ای که نوشتهٔ کارت خروجی کاملاً محو شده است
+    dipPortrait: 0.2, // میزان پایین رفتن کارت ورودی در حالت عمودی (موبایل)
+    risePortrait: 0.2, // میزان بالا رفتن کارت خروجی در حالت عمودی (موبایل)
   },
 
   // ---- دوربین سه‌بعدی ----
@@ -213,19 +220,29 @@ export default function CardStack({
       cfg.behavior.respectReducedMotion &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // With reduced motion the swap becomes a simple crossfade.
-    const M = reduce
-      ? {
-          ...cfg.motion,
-          dip: 0,
-          rise: 0,
-          lift: 0,
-          tiltIncoming: 0,
-          tiltOutgoing: 0,
-        }
-      : cfg.motion;
+    // Motion settings are read at the start of every swap, so rotating the
+    // phone applies the right (portrait / landscape) values without a reload.
+    const getMotion = () => {
+      const portrait = window.matchMedia("(orientation: portrait)").matches;
+      const base = {
+        ...cfg.motion,
+        dip: portrait ? cfg.motion.dipPortrait : cfg.motion.dip,
+        rise: portrait ? cfg.motion.risePortrait : cfg.motion.rise,
+      };
+      // With reduced motion the swap becomes a simple crossfade.
+      return reduce
+        ? {
+            ...base,
+            dip: 0,
+            rise: 0,
+            lift: 0,
+            tiltIncoming: 0,
+            tiltOutgoing: 0,
+          }
+        : base;
+    };
     const D = reduce ? Math.min(cfg.timing.duration, 0.6) : cfg.timing.duration;
-    const easeFn = gsap.parseEase(M.ease);
+    const easeFn = gsap.parseEase(cfg.motion.ease);
 
     let order = Array.from({ length: N }, (_, i) => i); // order[0] = front card
     let timer: gsap.core.Tween | undefined;
@@ -320,6 +337,7 @@ export default function CardStack({
       if (cancelled || N < 2 || transitioning) return;
       transitioning = true;
 
+      const M = getMotion();
       const A = order[1]; // incoming card (was peeking)
       const B = order[0]; // outgoing card (was in front)
       const C = N > 2 ? order[2] : -1; // card that becomes the new peeking card
@@ -510,8 +528,9 @@ export default function CardStack({
   const g = cfg.glass;
   const c = cfg.content;
   const L = cfg.size.landscape;
-  const P = cfg.size.portrait;
+  const P = cfg.size.portrait ?? L; // falls back to the landscape size if portrait is missing
 
+  // --cs-w / --cs-h: card size, --cs-k: overall font scale (switches with orientation)
   const css = `
     .netify-card-stack{--cs-w:${L.width};--cs-h:${L.height};--cs-k:${c.scale};}
     @media (orientation: portrait){
@@ -549,7 +568,9 @@ export default function CardStack({
 
   const ruleStyle: CSSProperties = {
     width: `calc(var(--cs-h) * ${c.ruleWidth})`,
+    maxWidth: "100%",
     height: `${c.ruleThickness}px`,
+    flexShrink: 0,
     margin: `calc(var(--cs-h) * ${c.gap}) 0`,
     background: c.accentColor,
     borderRadius: 999,
@@ -562,7 +583,6 @@ export default function CardStack({
     letterSpacing: `${c.labelTracking}em`,
     textTransform: c.labelUppercase ? "uppercase" : "none",
     color: c.labelColor,
-    marginTop: `calc(var(--cs-h) * ${c.gap * 2})`,
   };
 
   return (
@@ -619,6 +639,7 @@ export default function CardStack({
                 "
               >
                 <span style={valueStyle}>{item.value}</span>
+                <span aria-hidden="true" style={ruleStyle} />
                 <span
                   style={labelStyle}
                   className="
