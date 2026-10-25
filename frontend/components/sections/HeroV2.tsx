@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Navbar from "../layout/Navbar";
 import AnimatedNetify from "../ui/AnimatedNetify";
+import AnimatedText from "../ui/AnimatedText";
 
 export default function HeroV2() {
   return (
