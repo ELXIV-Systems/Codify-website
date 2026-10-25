@@ -55,8 +55,8 @@ export default function Navbar() {
         bg-linear-to-r from-[#C40461]/20 via-[#FFCC00]/20 to-[#C40461]/20
         rounded-full border border-white/20
         shadow-lg transition-all
-        relative items-center gap-5 backdrop-blur-[2px] duration-100 wide:gap-12 wide:px-16 wide:py-3 wide:text-2xl
-        md:px-8 md:py-2 md:text-base md:gap-8
+        relative items-center gap-5 backdrop-blur-[2px] duration-100 wide:gap-12 wide:px-16 wide:py-2 wide:text-2xl
+        md:px-12 md:py-2 md:text-lg md:gap-8
       "
     >
       <button

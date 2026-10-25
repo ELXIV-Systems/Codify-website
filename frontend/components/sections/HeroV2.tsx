@@ -53,9 +53,9 @@ export default function HeroV2() {
           width={4561}
           height={4597}
           className="
-            h-auto w-10
-            shrink-0 wide:w-22
-            md:w-14
+            h-auto w-8
+            shrink-0 wide:w-14
+            md:w-10
           "
         />
       </header>
