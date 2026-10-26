@@ -135,9 +135,9 @@ export const DEFAULTS = {
 
   // ---- Landing point — نقطه فرود ----
   landing: {
-    gap: 0.01, // Space between the dot and capital letters in em.
+    gap: 0.0, // Space between the dot and capital letters in em.
     // فاصله نقطه از بالای حروف بزرگ
-    dotGap: 0.1, // Space between the dot and the dotless i stem in em.
+    dotGap: -0.03, // Space between the dot and the dotless i stem in em.
     // فاصله نقطه از ساقه حرف ı
     centerOnInk: true, // Center on the visible glyph shape, not its box.
     // تنظیم مرکز نقطه بر اساس شکل واقعی حرف
@@ -145,7 +145,7 @@ export const DEFAULTS = {
     // تنظیم دستی موقعیت برای هر حرف به ترتیب N، E، T، ı، F، Y
     // Positive = right / down, negative = left / up.
     // مقدار مثبت یعنی راست یا پایین؛ منفی یعنی چپ یا بالا
-    offsetX: [0, 0, 0, 0, 0, 0], // Horizontal adjustment for each letter.
+    offsetX: [0, 0, 0, -0.08, 0, 0], // Horizontal adjustment for each letter.
     // اصلاح موقعیت افقی نقطه برای هر حرف
     offsetY: [0, 0, 0, 0, 0, 0], // Vertical adjustment for each letter.
     // اصلاح موقعیت عمودی نقطه برای هر حرف
@@ -808,7 +808,18 @@ export default function AnimatedNetify({
             will-change-transform
           "
         >
-          {letter}
+          {index === I_INDEX ? (
+            <span
+              className="
+                inline-block
+                h-[0.45em] w-[0.16em]
+                bg-current
+                rounded-[0.08em]
+              "
+            />
+          ) : (
+            letter
+          )}
         </span>
       ))}
 
