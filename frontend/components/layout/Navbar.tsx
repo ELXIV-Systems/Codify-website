@@ -104,6 +104,7 @@ export default function Navbar() {
           flex-col
           w-48
           mt-3 p-4
+          bg-linear-to-r from-[#C40461]/20 via-[#FFCC00]/20 to-[#C40461]/20
           rounded-2xl border border-white/20
           shadow-xl
           absolute left-0 top-full gap-3 backdrop-blur-xl landscape:static landscape:flex landscape:flex-row landscape:w-auto landscape:mt-0 landscape:border-0 landscape:bg-none landscape:p-0 landscape:shadow-none landscape:backdrop-blur-none xs:static xs:mt-0 xs:flex xs:w-auto xs:flex-row xs:items-center xs:gap-8 xs:border-0 xs:bg-transparent xs:p-0 xs:shadow-none xs:backdrop-blur-none
