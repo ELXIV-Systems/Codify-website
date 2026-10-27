@@ -1,139 +1,128 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import gsap from "gsap";
 
-/* ==========================================================================
-   SETTINGS — تنظیمات
-   ========================================================================== */
+/*بخش اول: تنظیمات صفحهٔ اسپلش لودینگ */
+
 const COLORS = {
-  yellow: "#FFCC00", // gradient start — شروع گرادیانت
-  pink: "#C40461", // gradient end — پایان گرادیانت
+  yellow: "#FFCC00",
+  pink: "#C40461",
   purple: "#6007B1",
   lilac: "#9D4EDD",
   white: "#FFFFFF",
   orange: "#FF9100",
 };
 
-const LETTERS = ["N", "E", "T", "ı", "F", "Y"] as const;
-const I_INDEX = 3;
+/** مسیر لوگو داخل پوشه‌ی public  →  public/netify-logo.png */
+const LOGO_SRC = "/images/netify-logo.png";
+
+/**
+ * مرز علامت (شبیه M) و اسم، به درصد عرض تصویر.
+ * عرض تصویر 4910px است؛ علامت تا px 1608 (≈32.7%) تمام می‌شود
+ * و اسم از px 1773 (≈36.1%) شروع می‌شود. وسط این فاصله را شروع افشا گرفتیم.
+ */
+const REVEAL_START = 33.5;
+/** لبه‌ی نرم افشا (درصد عرض تصویر)؛ هرچه بیشتر، حرکت نرم‌تر و محوتر */
+const REVEAL_FEATHER = 3;
+
+/** عرض لوگو (و نوار زیرش) */
+const LOGO_WIDTH = "clamp(240px, 70vw, 640px)";
+
+/** درصدی که نوار تا آمدن همه‌ی منابع روی آن منتظر می‌ماند */
+const WAIT_AT = 90;
 
 type Props = {
-  /** Called when the exit animation finishes — start the hero animation here. */
+  /** وقتی انیمیشن خروج تمام شد صدا زده می‌شود — انیمیشن hero را اینجا شروع کن. */
   onComplete?: () => void;
-  /** Minimum time (seconds) the loader stays visible. حداقل زمان نمایش */
+  /** حداقل زمان نمایش (ثانیه) */
   minDuration?: number;
 };
 
-export default function LoadingPage({ onComplete, minDuration = 2 }: Props) {
+function LoadingPage({ onComplete, minDuration = 2.4 }: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const wordRef = useRef<HTMLDivElement>(null);
-  const dotRef = useRef<HTMLSpanElement>(null);
-  const cardRef = useRef<HTMLDivElement>(null);
-  const barRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
+  const tipRef = useRef<HTMLSpanElement>(null);
   const counterRef = useRef<HTMLSpanElement>(null);
+  const onCompleteRef = useRef(onComplete);
   const [done, setDone] = useState(false);
+
+  // اگر والد تابع inline بدهد، افکت اصلی دوباره اجرا نشود
+  useEffect(() => {
+    onCompleteRef.current = onComplete;
+  }, [onComplete]);
 
   useEffect(() => {
     const root = rootRef.current;
-    const dot = dotRef.current;
-    const card = cardRef.current;
-    const bar = barRef.current;
+    const stage = stageRef.current;
+    const img = imgRef.current;
+    const tip = tipRef.current;
     const counter = counterRef.current;
-    const word = wordRef.current;
-    if (!root || !dot || !card || !bar || !counter || !word) return;
+    if (!root || !stage || !img || !tip || !counter) return;
 
-    const letters = Array.from(word.querySelectorAll("[data-letter]"));
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     const reduce = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
 
     const prog = { v: 0 };
     let minDone = false;
     let assetsDone = false;
     let exiting = false;
+    let cancelled = false;
 
+    /* یک متغیر برای نوار و یکی برای افشای اسم؛ بدون re-render ری‌اکت */
     const paint = () => {
-      bar.style.transform = `scaleX(${prog.v / 100})`;
+      root.style.setProperty("--p", prog.v.toFixed(3));
+      root.style.setProperty(
+        "--x",
+        (REVEAL_START + (prog.v / 100) * (100 - REVEAL_START)).toFixed(3),
+      );
       counter.textContent = String(Math.round(prog.v));
     };
+    paint();
 
     const ctx = gsap.context(() => {
-      gsap.set(dot, { xPercent: -50 });
+      /* ورود: فقط یک محو شدن ساده، تا تمرکز روی افشای اسم بماند */
+      gsap.from(stage, { autoAlpha: 0, duration: 0.5, ease: "power1.out" });
 
-      /* ---------- Intro ---------- */
-      gsap.from(letters, {
-        autoAlpha: 0,
-        y: "0.25em",
-        duration: 0.6,
-        stagger: 0.08,
-        ease: "power3.out",
-      });
-      gsap.from(card, {
-        autoAlpha: 0,
-        y: 24,
-        duration: 0.7,
-        delay: 0.3,
-        ease: "power3.out",
-      });
-
-      /* ---------- Bouncing dot (loop) ---------- */
+      /* درخشش خیلی ملایم سر نوار */
       if (!reduce) {
-        gsap
-          .timeline({ repeat: -1, defaults: { transformOrigin: "50% 100%" } })
-          .to(dot, {
-            y: "-0.7em",
-            scaleX: 0.88,
-            scaleY: 1.18,
-            duration: 0.38,
-            ease: "power3.out",
-          })
-          .to(dot, {
-            y: 0,
-            scaleX: 0.94,
-            scaleY: 1.1,
-            duration: 0.3,
-            ease: "power3.in",
-          })
-          .to(dot, {
-            scaleX: 1.2,
-            scaleY: 0.78,
-            duration: 0.06,
-            ease: "power2.out",
-          })
-          .to(dot, {
-            scaleX: 1,
-            scaleY: 1,
-            duration: 0.4,
-            ease: "elastic.out(1, 0.4)",
-          });
+        gsap.to(tip, {
+          scale: 1.25,
+          duration: 0.9,
+          ease: "sine.inOut",
+          yoyo: true,
+          repeat: -1,
+        });
       }
 
-      /* ---------- Exit ---------- */
+      /* خروج */
       const exit = () => {
-        if (exiting) return;
+        if (exiting || cancelled) return;
         exiting = true;
         gsap
           .timeline({
             onComplete: () => {
               document.body.style.overflow = prevOverflow;
               setDone(true);
-              onComplete?.();
+              onCompleteRef.current?.();
             },
           })
-          .to(dot, {
-            boxShadow: `0 0 0.35em 0.1em ${COLORS.yellow}`,
-            duration: 0.3,
-            ease: "sine.out",
-          })
-          .to([card, letters], {
+          .to(tip, {
+            scale: 2.2,
             autoAlpha: 0,
-            y: -20,
-            duration: 0.45,
-            stagger: 0.03,
-            ease: "power2.in",
+            duration: 0.4,
+            ease: "power2.out",
           })
+          .to(
+            stage,
+            { autoAlpha: 0, y: -24, duration: 0.45, ease: "power2.in" },
+            "-=0.15",
+          )
           .to(
             root,
             { yPercent: -100, duration: 0.9, ease: "power4.inOut" },
@@ -141,22 +130,25 @@ export default function LoadingPage({ onComplete, minDuration = 2 }: Props) {
           );
       };
 
-      /* ---------- Progress ---------- */
+      /* پر شدن نهایی تا ۱۰۰ */
       const tryFinish = () => {
-        if (!minDone || !assetsDone) return;
+        if (cancelled || !minDone || !assetsDone) return;
         gsap.to(prog, {
           v: 100,
-          duration: 0.5,
-          ease: "power2.out",
+          duration: 0.7,
+          ease: "power2.inOut",
           onUpdate: paint,
-          onComplete: () => gsap.delayedCall(0.25, exit),
+          onComplete: () => {
+            gsap.delayedCall(0.3, exit);
+          },
         });
       };
 
+      /* پیشروی نرم تا WAIT_AT در حداقل زمان */
       gsap.to(prog, {
-        v: 90,
+        v: WAIT_AT,
         duration: minDuration,
-        ease: "power1.out",
+        ease: "power1.inOut",
         onUpdate: paint,
         onComplete: () => {
           minDone = true;
@@ -164,13 +156,14 @@ export default function LoadingPage({ onComplete, minDuration = 2 }: Props) {
         },
       });
 
-      // Wait for fonts + full page load.
+      /* منتظر فونت‌ها، بارگذاری کامل صفحه و decode شدن لوگو */
       Promise.all([
         document.fonts.ready,
         new Promise<void>((res) => {
           if (document.readyState === "complete") res();
           else window.addEventListener("load", () => res(), { once: true });
         }),
+        img.decode ? img.decode().catch(() => undefined) : Promise.resolve(),
       ]).then(() => {
         assetsDone = true;
         tryFinish();
@@ -178,12 +171,15 @@ export default function LoadingPage({ onComplete, minDuration = 2 }: Props) {
     }, root);
 
     return () => {
+      cancelled = true;
       ctx.revert();
       document.body.style.overflow = prevOverflow;
     };
-  }, [minDuration, onComplete]);
+  }, [minDuration]);
 
   if (done) return null;
+
+  const rootVars = { "--p": 0, "--x": REVEAL_START } as CSSProperties;
 
   return (
     <div
@@ -191,6 +187,7 @@ export default function LoadingPage({ onComplete, minDuration = 2 }: Props) {
       role="status"
       aria-label="Loading"
       style={{
+        ...rootVars,
         background: `
           radial-gradient(60% 50% at 12% 95%, ${COLORS.purple}55 0%, transparent 70%),
           radial-gradient(50% 45% at 90% 8%, ${COLORS.pink}40 0%, transparent 70%),
@@ -202,124 +199,68 @@ export default function LoadingPage({ onComplete, minDuration = 2 }: Props) {
         fixed inset-0 items-center justify-center
       "
     >
-      {/* Wordmark — same look as the hero */}
       <div
-        ref={wordRef}
-        aria-hidden="true"
-        style={{ fontSize: "clamp(40px, 8vw, 120px)", columnGap: "0.3em" }}
-        className="
-          inline-flex
-          whitespace-nowrap font-heading font-bold leading-none text-white/90
-          relative
-        "
+        ref={stageRef}
+        style={{ width: LOGO_WIDTH }}
+        className="flex flex-col items-stretch"
       >
-        {LETTERS.map((l, i) => (
-          <span
-            key={i}
-            data-letter
-            className="
-              inline-block
-              relative
-            "
-          >
-            {i === I_INDEX ? (
-              <span
-                aria-hidden
-                style={{
-                  width: "0.13em",
-                  height: "0.46em",
-                  borderRadius: "0.05em",
-                  marginInline: "0.1em",
-                  background: "currentColor",
-                }}
-                className="
-                  inline-block
-                  align-baseline
-                "
-              />
-            ) : (
-              l
-            )}
-            {i === I_INDEX && (
-              <span
-                ref={dotRef}
-                style={{
-                  left: "50%",
-                  top: "0em",
-                  width: "0.14em",
-                  height: "0.14em",
-                  background: "#FFCC00E6",
-                }}
-                className="
-                  rounded-full
-                  absolute
-                "
-              />
-            )}
-          </span>
-        ))}
-      </div>
-
-      {/* Glass card with gradient — same style as menu / stat cards */}
-      <div
-        ref={cardRef}
-        style={{
-          background: `linear-gradient(135deg, ${COLORS.yellow}26 0%, ${COLORS.pink}4D 100%)`,
-          border: "1px solid rgba(255,255,255,0.18)",
-          backdropFilter: "blur(14px)",
-          WebkitBackdropFilter: "blur(14px)",
-          boxShadow: "0 8px 40px rgba(96,7,177,0.25)",
-        }}
-        className="
-          w-[min(88vw,360px)]
-          mt-14 px-8 py-6
-          text-center
-          rounded-3xl
-        "
-      >
+        {/* لوگو: علامت ثابت، اسم با ماسک نرم از چپ به راست آشکار می‌شود */}
         <div
-          style={{ color: COLORS.yellow }}
-          className="
-            font-heading text-5xl font-semibold
-          "
+          style={{
+            WebkitMaskImage: `linear-gradient(90deg, #000 calc(var(--x) * 1%), transparent calc(var(--x) * 1% + ${REVEAL_FEATHER}%))`,
+            maskImage: `linear-gradient(90deg, #000 calc(var(--x) * 1%), transparent calc(var(--x) * 1% + ${REVEAL_FEATHER}%))`,
+          }}
         >
-          <span ref={counterRef}>0</span>%
-        </div>
-
-        {/* Track + gradient bar (like the line under "250+") */}
-        <div
-          className="
-            overflow-hidden
-            h-[3px] w-full
-            mt-4
-            bg-white/15
-            rounded-full
-          "
-        >
-          <div
-            ref={barRef}
-            style={{
-              transform: "scaleX(0)",
-              background: `linear-gradient(90deg, ${COLORS.yellow}, ${COLORS.pink})`,
-            }}
-            className="
-              h-full w-full
-              rounded-full
-              origin-left
-            "
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            ref={imgRef}
+            src={LOGO_SRC}
+            alt=""
+            aria-hidden="true"
+            draggable={false}
+            className="block h-auto w-full select-none"
           />
         </div>
 
-        <p
-          className="
-            mt-4
-            text-xs font-medium tracking-[0.25em] text-white/80
-            uppercase
-          "
-        >
-          Loading
-        </p>
+        {/* نوار + درصد */}
+        <div className="mt-10 flex items-center gap-5">
+          <div className="relative h-[4px] flex-1 rounded-full bg-white/15">
+            <div
+              style={{
+                width: "calc(var(--p) * 1%)",
+                background: `linear-gradient(90deg, ${COLORS.purple}, ${COLORS.pink} 55%, ${COLORS.yellow})`,
+              }}
+              className="absolute left-0 top-0 h-full rounded-full"
+            />
+            {/* سر نوار: زرد درخشان */}
+            <span
+              ref={tipRef}
+              style={{
+                left: "calc(var(--p) * 1%)",
+                opacity: "calc(min(var(--p), 3) / 3)",
+                background: COLORS.yellow,
+                boxShadow: `0 0 10px 3px ${COLORS.yellow}, 0 0 26px 8px ${COLORS.yellow}88`,
+              }}
+              className="
+                absolute top-1/2 h-[8px] w-[8px]
+                -translate-x-1/2 -translate-y-1/2 rounded-full
+              "
+            />
+          </div>
+
+          <div
+            style={{ color: COLORS.yellow }}
+            className="
+              min-w-[3.6ch] text-right
+              font-heading text-2xl font-semibold tabular-nums leading-none
+            "
+          >
+            <span ref={counterRef}>0</span>%
+          </div>
+        </div>
       </div>
     </div>
   );
 }
+
+export default LoadingPage;
