@@ -1,228 +1,134 @@
 "use client";
 import { useLayoutEffect, useMemo, useRef } from "react";
 import gsap from "gsap";
-/* ==========================================================================
-   SETTINGS — تنظیمات انیمیشن
-   Distances and heights are in "em" (relative to the font size).
-   فاصله‌ها و ارتفاع‌ها برحسب em هستند و با اندازه فونت تغییر می‌کنند.
-   Times are in seconds.
-   زمان‌ها برحسب ثانیه هستند.
-   Settings ending in "Portrait" apply to tall screens (phones).
-   تنظیمات دارای Portrait مخصوص صفحه‌های عمودی، مانند موبایل هستند.
-   The values are blended smoothly between landscape and portrait.
-   مقادیر بین حالت افقی و عمودی به‌صورت تدریجی تغییر می‌کنند.
-   ========================================================================== */
 
 export const DEFAULTS = {
-  // ---- Appearance — ظاهر ----
-  letterGap: 0.3, // Gap between letters in landscape (em).
-  // فاصله حروف در حالت افقی
-  letterGapPortrait: 0.4, // Gap between letters in portrait (em).
-  // فاصله حروف در حالت عمودی
-  dotSize: 0.14, // Dot diameter in em.
-  // قطر نقطه متناسب با اندازه فونت
-  dotColor: "#FFCC00E6", // Dot color.
-  // رنگ نقطه زرد
+  // تنظیمات ظاهری
+  letterGap: 0.3, // فاصله حروف در حالت افقی
+  letterGapPortrait: 0.4, // فاصله حروف در حالت عمودی
+  dotSize: 0.14, // قطر نقطه متناسب با اندازه فونت
+  dotColor: "#FFCC00E6", // رنگ نقطه زرد
 
-  // ---- Automatic font size (fit) — تنظیم خودکار اندازه فونت ----
-  // The font size is computed from the real width of the word.
-  // اندازه فونت بر اساس عرض واقعی کلمه محاسبه می‌شود.
+  // تنظیمات اتوماتیک فونت
   fit: {
-    enabled: true, // Enable automatic font sizing.
-    // فعال‌سازی تنظیم خودکار اندازه فونت
-    container: "viewport", // "viewport" = page width | "parent" = parent width.
-    // مبنای محاسبه: عرض صفحه یا والد
-    fill: 0.75, // Width share used in landscape.
-    // درصد عرض صفحه در حالت افقی
-    fillPortrait: 0.9, // Width share used in portrait.
-    // درصد عرض صفحه در حالت عمودی
-    minPx: 24, // Smallest allowed font size.
-    // حداقل اندازه فونت برحسب پیکسل
-    maxPx: 1400, // Largest allowed font size.
-    // حداکثر اندازه فونت برحسب پیکسل
-    maxHeightRatio: 0.4, // Maximum font size relative to screen height.
-    // محدودیت اندازه فونت بر اساس ارتفاع صفحه
+    enabled: true, // فعال‌سازی تنظیم خودکار اندازه فونت
+    container: "viewport", // مبنای محاسبه: عرض صفحه یا والد
+    fill: 0.75, // درصد عرض صفحه در حالت افقی
+    fillPortrait: 0.9, // درصد عرض صفحه در حالت عمودی
+    minPx: 24, // حداقل اندازه فونت برحسب پیکسل
+    maxPx: 1400, // حداکثر اندازه فونت برحسب پیکسل
+    maxHeightRatio: 0.4, // محدودیت اندازه فونت بر اساس ارتفاع صفحه
   },
-  // ---- Vertical position — موقعیت عمودی ----
-  // Raise (positive) or lower (negative) the wordmark.
-  // مقدار مثبت کلمه را بالا و مقدار منفی آن را پایین می‌برد.
-  // Both values are added together.
-  // هر دو مقدار با هم جمع می‌شوند.
-  // Remove fixed pixel offsets from your own markup.
-  // بهتر است جابه‌جایی‌های ثابت پیکسلی را از JSX حذف کنی.
+  //موقعیت عمودی
   position: {
-    liftEm: 0, // Vertical shift in landscape (em).
-    // جابه‌جایی عمودی در حالت افقی
-    liftEmPortrait: 0, // Vertical shift in portrait (em).
-    // جابه‌جایی عمودی در حالت عمودی
-    liftVh: -2, // Vertical shift relative to screen height.
-    // جابه‌جایی بر اساس درصد ارتفاع صفحه
-    liftVhPortrait: 0, // Vertical shift relative to screen height in portrait.
-    // جابه‌جایی بر اساس ارتفاع صفحه در حالت عمودی
+    liftEm: 0, // جابه‌جایی عمودی در حالت افقی
+    liftEmPortrait: 0, // جابه‌جایی عمودی در حالت عمودی
+    liftVh: -2, // جابه‌جایی بر اساس درصد ارتفاع صفحه
+    liftVhPortrait: 0, // جابه‌جایی بر اساس ارتفاع صفحه در حالت عمودی
   },
 
-  // ---- Safety guards — محدودیت‌های ایمنی برای دیده‌شدن کامل ----
+  // محدودیت‌های دیداری
   safety: {
-    keepInViewX: true, // Shrink the font if the word exceeds screen width.
-    // کوچک‌کردن فونت در صورت بیرون‌زدن کلمه از عرض صفحه
-    sideMarginPx: 8, // Minimum margin on both sides.
-    // حداقل فاصله از لبه‌های چپ و راست
-    keepInViewBottom: true, // Keep the wordmark above the screen bottom.
-    // جلوگیری از خارج‌شدن کلمه از پایین صفحه
-    bottomMarginEm: 0, // Minimum bottom margin in em.
-    // حداقل فاصله از پایین صفحه برحسب em
-    bottomMarginPx: 0, // Additional fixed bottom margin.
-    // فاصله اضافی از پایین برحسب پیکسل
-    keepInViewTop: true, // Keep the dot inside the top of the screen.
-    // جلوگیری از خروج نقطه از بالای صفحه هنگام پرش
-    topMarginPx: 12, // Minimum top margin or header clearance.
-    // حداقل فاصله از بالا یا فضای لازم برای هدر
+    keepInViewX: true, // کوچک‌کردن فونت در صورت بیرون‌زدن کلمه از عرض صفحه
+    sideMarginPx: 8, // حداقل فاصله از لبه‌های چپ و راست
+    keepInViewBottom: true, // جلوگیری از خارج‌شدن کلمه از پایین صفحه
+    bottomMarginEm: 0, // حداقل فاصله از پایین صفحه برحسب em
+    bottomMarginPx: 0, // فاصله اضافی از پایین برحسب پیکسل
+    keepInViewTop: true, // جلوگیری از خروج نقطه از بالای صفحه هنگام پرش
+    topMarginPx: 12, // حداقل فاصله از بالا یا فضای لازم برای هدر
   },
 
-  // ---- Landscape / portrait behavior — رفتار در حالت افقی و عمودی ----
+  // رفتار حالت‌های افقی و عمودی
   responsive: {
-    landscapeAspect: 1.2, // Aspect ratio above which landscape is fully applied.
-    // نسبت عرض به ارتفاع برای حالت کاملاً افقی
-    portraitAspect: 0.8, // Aspect ratio below which portrait is fully applied.
-    // نسبت عرض به ارتفاع برای حالت کاملاً عمودی
-    portraitJumpScale: 2, // Jump height multiplier in portrait.
-    // ضریب افزایش ارتفاع پرش در حالت عمودی
-    portraitDropScale: 1.5, // Initial drop height multiplier in portrait.
-    // ضریب افزایش ارتفاع سقوط اولیه در حالت عمودی
-    scaleDuration: true, // Make higher jumps take slightly longer.
-    // طولانی‌ترشدن زمان پرش‌های بلندتر
+    landscapeAspect: 1.2, // نسبت عرض به ارتفاع برای حالت کاملاً افقی
+    portraitAspect: 0.8, // نسبت عرض به ارتفاع برای حالت کاملاً عمودی
+    portraitJumpScale: 2, // ضریب افزایش ارتفاع پرش در حالت عمودی
+    portraitDropScale: 1.5, // ضریب افزایش ارتفاع سقوط اولیه در حالت عمودی
+    scaleDuration: true, // طولانی‌ترشدن زمان پرش‌های بلندتر
   },
 
-  // ---- Global timing — زمان‌بندی کلی ----
-  speed: 1, // 1 = normal, 0.5 = half speed, 2 = double speed.
-  // سرعت کلی انیمیشن
-  startDelay: 0.15, // Delay before the animation starts (seconds).
-  // مکث قبل از شروع انیمیشن
-  // ---- Letter reveal — نمایش تدریجی حروف ----
+  // زمان بندی
+  speed: 1, //سرعت کلی انیمیشن
+  startDelay: 0.15, // مکث قبل از شروع انیمیشن
+
+  // نحوهٔ نمایش حروف
   reveal: {
-    duration: 0.65, // Duration of each letter's reveal.
-    // مدت‌زمان نمایش هر حرف
-    stagger: 0.099, // Delay between the start of each letter's animation.
-    // فاصله زمانی شروع انیمیشن حروف
-    offset: 0.12, // Initial vertical offset in em.
-    // فاصله عمودی اولیه حروف پیش از ظاهرشدن
+    duration: 0.65, // مدت‌زمان نمایش هر حرف
+    stagger: 0.099, // فاصله زمانی شروع انیمیشن حروف
+    offset: 0.12, // فاصله عمودی اولیه حروف پیش از ظاهرشدن
   },
 
-  // ---- First drop onto Y — اولین سقوط نقطه روی Y ----
+  // تنظیمات نشستن نقطه روی حرف وای
   drop: {
-    height: 20, // Initial drop height above Y in em.
-    // ارتفاع شروع سقوط بالای حرف Y
-    duration: 0.45, // Duration of the first drop (seconds).
-    // مدت‌زمان سقوط اولیه
-    angle: 45, // Degrees from vertical. 0 = straight down, 45–50 = diagonal.
-    // زاویه سقوط نسبت به محور عمودی. ۰ یعنی سقوط عمودی، ۴۵ تا ۵۰ یعنی خط مورب
+    height: 20, // ارتفاع سقوط نقطه
+    duration: 0.45, // مدت‌زمان سقوط اولیه
+    angle: 45, // زاویه سقوط
   },
 
-  // ---- Jumps, in order — پرش‌ها به ترتیب اجرا ----
-  // letter: target index -> N=0, E=1, T=2, ı=3, F=4, Y=5.
-  // letter: شماره حرف مقصد؛ اندیس هر حرف در آرایه
-  // height: apex height above the highest landing point in em.
-  // height: ارتفاع اوج پرش برحسب em
-  // duration: jump time in seconds.
-  // duration: مدت‌زمان پرش برحسب ثانیه
+  // پرش‌ها
   jumps: [
-    { letter: 1, height: 1.3, duration: 0.52 }, // E — پرش روی E
-    { letter: 0, height: 0.9, duration: 0.46 }, // N — پرش روی N
-    { letter: 2, height: 0.8, duration: 0.4 }, // T — پرش روی T
-    { letter: 4, height: 0.6, duration: 0.36 }, // F — پرش روی F
-    { letter: 3, height: 0.45, duration: 0.55 }, // ı — پرش نهایی روی ı
+    { letter: 1, height: 1.3, duration: 0.52 }, //E
+    { letter: 0, height: 0.9, duration: 0.46 }, // N
+    { letter: 2, height: 0.8, duration: 0.4 }, // T
+    { letter: 4, height: 0.6, duration: 0.36 }, // F
+    { letter: 3, height: 0.45, duration: 0.55 }, // i
   ],
 
-  // ---- Landing point — نقطه فرود ----
+  // تنظیمات فرود‌ها
   landing: {
-    gap: 0.0, // Space between the dot and capital letters in em.
-    // فاصله نقطه از بالای حروف بزرگ
-    dotGap: -0.03, // Space between the dot and the dotless i stem in em.
-    // فاصله نقطه از ساقه حرف ı
-    centerOnInk: true, // Center on the visible glyph shape, not its box.
-    // تنظیم مرکز نقطه بر اساس شکل واقعی حرف
-    // Manual fine tuning per letter, in order: N E T ı F Y.
-    // تنظیم دستی موقعیت برای هر حرف به ترتیب N، E، T، ı، F، Y
-    // Positive = right / down, negative = left / up.
-    // مقدار مثبت یعنی راست یا پایین؛ منفی یعنی چپ یا بالا
-    offsetX: [0, 0, 0, -0.07, 0, 0], // Horizontal adjustment for each letter.
-    // اصلاح موقعیت افقی نقطه برای هر حرف
-    offsetY: [0, 0, 0, 0, 0, 0], // Vertical adjustment for each letter.
-    // اصلاح موقعیت عمودی نقطه برای هر حرف
+    gap: 0.0, // فاصله نقطه از بالای حروف بزرگ
+    dotGap: -0.03, // ارتفاع نقطهٔ آی از پایه‌اش
+    centerOnInk: true, //تنظیم نقطه نظر به شکل حروف
+
+    // تنظیم دستی موقعیت نقطه
+    offsetX: [0, 0, 0, -0.07, 0, 0], // افقی
+    offsetY: [0, 0, 0, 0, 0, 0], //عمودی
   },
 
-  // ---- Motion feel — حس حرکت، فشردگی و کشیدگی نقطه ----
+  // انیمیشن نقطه
   motion: {
-    anticipation: 0.04, // Short pause in the squashed pose before a jump.
-    // مکث کوتاه در حالت فشرده پیش از پرش
-    riseRatio: 0.45, // Share of jump time spent rising.
-    // سهم زمانی حرکت صعودی از کل پرش
-    riseEase: "power3.out", // Easing used while rising.
-    // منحنی سرعت هنگام بالا رفتن
-    fallEase: "power3.in", // Easing used while falling.
-    // منحنی سرعت هنگام پایین‌آمدن
-    stretchX: 0.88, // Horizontal scale while rising.
-    // مقیاس افقی نقطه هنگام صعود
-    stretchY: 1.18, // Vertical scale while rising.
-    // مقیاس عمودی نقطه هنگام صعود
-    fallScaleX: 0.94, // Horizontal scale while falling.
-    // مقیاس افقی نقطه هنگام سقوط
-    fallScaleY: 1.1, // Vertical scale while falling.
-    // مقیاس عمودی نقطه هنگام سقوط
-    landSquashX: 1.2, // Horizontal squash on landing.
-    // پهن‌شدن نقطه هنگام فرود
-    landSquashY: 0.78, // Vertical squash on landing.
-    // کوتاه‌شدن نقطه هنگام فرود
-    landDuration: 0.06, // Duration of the landing squash.
-    // مدت‌زمان فشردگی هنگام فرود
-    recoverDuration: 0.4, // Springy recovery after the final landing.
-    // مدت‌زمان بازگشت فنری پس از فرود نهایی
-    elasticity: 0.4, // Controls the springiness of the recovery.
-    // میزان حالت فنری در بازگشت
+    anticipation: 0.04, // توقف (مکث) پیش از پریدن اولیه
+    riseRatio: 0.45, // سهم زمانی حرکت صعودی از کل پرش
+    riseEase: "power3.out", // منحنی سرعت هنگام بالا رفتن
+    fallEase: "power3.in", // منحنی سرعت هنگام پایین‌آمدن
+    stretchX: 0.88, // مقیاس افقی نقطه هنگام صعود
+    stretchY: 1.18, // مقیاس عمودی نقطه هنگام صعود
+    fallScaleX: 0.94, // مقیاس افقی نقطه هنگام سقوط
+    fallScaleY: 1.1, // مقیاس عمودی نقطه هنگام سقوط
+    landSquashX: 1.2, // پهن‌شدن نقطه هنگام فرود
+    landSquashY: 0.78, // کوتاه‌شدن نقطه هنگام فرود
+    landDuration: 0.06, // مدت‌زمان فشردگی هنگام فرود
+    recoverDuration: 0.4, // مدت‌زمان بازگشت جمپینگ پس از فرود نهایی
+    elasticity: 0.4, // میزان حالت جمپینگ در بازگشت
   },
 
-  // ---- Letter reaction — واکنش حروف به فرود نقطه ----
+  // عکس‌العمل حروف به فرود نقطه
   letterReaction: {
-    enabled: true, // Enable letter reactions.
-    // فعال‌سازی واکنش حروف
-    push: 0.05, // How far the letter is pressed down in em.
-    // میزان فشرده‌شدن حرف به سمت پایین
-    squashY: 0.94, // Vertical scale of the squashed letter.
-    // مقیاس عمودی حرف هنگام فشردگی
-    recover: 0.55, // Springy recovery time of the letter.
-    // مدت‌زمان بازگشت فنری حرف
+    enabled: true, //فعال سازی
+    push: 0.05, // میزان فشرده‌شدن حرف به سمت پایین
+    squashY: 0.94, // مقیاس عمودی حرف هنگام فشردگی
+    recover: 0.55, // مدت‌زمان بازگشت فنری حرف
   },
 
-  // ---- Motion trail — رد حرکتی نقطه ----
+  // دنبالهٔ حرکتی نقطه
   trail: {
-    enabled: true, // Enable the motion trail.
-    // فعال‌سازی رد حرکتی
-    count: 4, // Number of ghost dots.
-    // تعداد نقاط شبح‌مانند
-    lagMs: 28, // Time gap between ghost dots in milliseconds.
-    // فاصله زمانی بین نقاط شبح برحسب میلی‌ثانیه
-    opacity: 0.3, // Opacity of the nearest ghost.
-    // میزان شفافیت نزدیک‌ترین نقطه شبح
+    enabled: true, // فعال سازی
+    count: 4, // تعداد نقاط شبح‌مانند
+    lagMs: 28, // فاصله زمانی بین نقاط شبح برحسب میلی‌ثانیه
+    opacity: 0.3, // میزان شفافیت نزدیک‌ترین نقطه شبح
   },
 
-  // ---- Final glow — درخشش نهایی ----
+  // درخشش نهایی
   glow: {
-    enabled: true, // Enable the final glow.
-    // فعال‌سازی درخشش پایانی
-    size: 0.2, // Glow size in em.
-    // اندازه درخشش برحسب em
-    duration: 0.6, // Duration of the glow effect.
-    // مدت‌زمان افکت درخشش
+    enabled: true, // فعال سازی
+    size: 0.2, // اندازه درخشش
+    duration: 0.6, // مدت‌زمان درخشش
   },
 
-  // ---- Behavior — رفتار کلی انیمیشن ----
-  respectReducedMotion: true, // Show only the final state if reduced motion is preferred.
-  // نمایش حالت نهایی بدون انیمیشن برای کاربران حساس به حرکت
-  rebuildOnResize: true, // Recalculate the animation on resize and rotation.
-  // محاسبه مجدد انیمیشن هنگام تغییر اندازه یا چرخش صفحه
+  //رفتار‌های کلی انیمیشن
+  respectReducedMotion: true, // نمایش حالت نهایی بدون انیمیشن برای کاربران حساس به حرکت
+  rebuildOnResize: true, // محاسبه مجدد انیمیشن هنگام تغییر اندازه یا چرخش صفحه
 };
-
-/* ========================================================================== */
 
 export type NetifyConfig = typeof DEFAULTS;
 type DeepPartial<T> = {
@@ -256,8 +162,7 @@ const LETTERS = ["N", "E", "T", "ı", "F", "Y"] as const;
 const I_INDEX = 3;
 const Y_INDEX = 5;
 
-// The font size here is only a placeholder used before JavaScript runs.
-// The real size is computed by the "fit" settings.
+//محاسبهٔ اندازهٔ واقعی فونت
 const DEFAULT_CLASS =
   "font-heading font-bold text-white/90 leading-none text-[15.5vw]";
 
@@ -315,7 +220,6 @@ export default function AnimatedNetify({
       if (ghosts.length) gsap.set(ghosts, { autoAlpha: 0 });
     };
 
-    /* Width available for the word. */
     const getAvailable = () => {
       if (cfg.fit.container === "parent" && wrapper.parentElement) {
         const p = wrapper.parentElement;
@@ -329,7 +233,6 @@ export default function AnimatedNetify({
       return document.documentElement.clientWidth;
     };
 
-    /* 0 = fully landscape ... 1 = fully portrait (smooth blend in between). */
     const portraitFactor = () => {
       const r = cfg.responsive;
       const aspect = window.innerWidth / window.innerHeight;
@@ -340,7 +243,6 @@ export default function AnimatedNetify({
       );
     };
 
-    /* Compute and apply the font size. */
     const applyFit = (pf: number) => {
       if (!cfg.fit.enabled) return;
       // Measure the word width in em using a reference font size.
@@ -369,7 +271,6 @@ export default function AnimatedNetify({
       const P = cfg.position;
       const S = cfg.safety;
 
-      /* ---------- 1. Gap, font size, horizontal safety ---------- */
       wrapper.style.columnGap = `${lerp(cfg.letterGap, cfg.letterGapPortrait, pf)}em`;
       wrapper.style.top = "0px";
       applyFit(pf);
@@ -384,7 +285,6 @@ export default function AnimatedNetify({
         }
       }
 
-      /* ---------- 2. Measure glyphs (canvas) ---------- */
       const m = cfg.motion;
       const fs = parseFloat(getComputedStyle(wrapper).fontSize);
       const dotPx = dot.offsetWidth;
@@ -408,7 +308,6 @@ export default function AnimatedNetify({
         };
       });
 
-      // Baseline of a letter, relative to the wrapper (offset values ignore transforms).
       const baselineOf = (i: number) => {
         const el = letters[i];
         const mt = metrics[i];
@@ -419,7 +318,6 @@ export default function AnimatedNetify({
         );
       };
 
-      // Landing position (top-left corner of the dot) for a letter.
       const getPos = (i: number) => {
         const el = letters[i];
         const mt = metrics[i];
@@ -438,7 +336,6 @@ export default function AnimatedNetify({
         };
       };
 
-      /* ---------- 3. Vertical placement ---------- */
       const manualLift =
         lerp(P.liftEm, P.liftEmPortrait, pf) * fs +
         (lerp(P.liftVh, P.liftVhPortrait, pf) / 100) * window.innerHeight;
@@ -458,11 +355,9 @@ export default function AnimatedNetify({
       }
       wrapper.style.top = `${-(manualLift + autoLift)}px`;
 
-      // Highest allowed dot position (relative to the wrapper) so it stays on the page.
       const finalDocTop = wrapper.getBoundingClientRect().top + window.scrollY;
       const minY = S.keepInViewTop ? S.topMarginPx - finalDocTop : -Infinity;
 
-      /* ---------- 4. Responsive jump scales ---------- */
       const jumpScale = lerp(1, cfg.responsive.portraitJumpScale, pf);
       const dropScale = lerp(1, cfg.responsive.portraitDropScale, pf);
       const durScale = (s: number) =>
@@ -480,7 +375,6 @@ export default function AnimatedNetify({
         const dropAngleRad = (cfg.drop.angle * Math.PI) / 180;
         const startX = Y.x + dropDy * Math.tan(dropAngleRad);
 
-        /* ---------- Initial state ---------- */
         gsap.set(letters, {
           autoAlpha: 0,
           y: cfg.reveal.offset * fs,
@@ -508,7 +402,6 @@ export default function AnimatedNetify({
         });
         tl.timeScale(cfg.speed);
 
-        /* ---------- Helpers ---------- */
         const squash = (at: number) => {
           tl.to(
             dot,
@@ -547,7 +440,6 @@ export default function AnimatedNetify({
           );
         };
 
-        /* ---------- 1. Reveal letters ---------- */
         let t = cfg.startDelay;
         tl.to(
           letters,
@@ -562,7 +454,6 @@ export default function AnimatedNetify({
         );
         t += cfg.reveal.duration + cfg.reveal.stagger * (letters.length - 1);
 
-        /* ---------- 2. Dot appears and drops onto Y ---------- */
         const dropDur = cfg.drop.duration * durScale(dropScale);
         tl.to(dot, { autoAlpha: 1, duration: 0.1 }, t);
         tl.to(
@@ -582,7 +473,6 @@ export default function AnimatedNetify({
         reaction(Y_INDEX, t, 1.2);
         t += m.landDuration + m.anticipation;
 
-        /* ---------- 3. Jumps ---------- */
         let cur = Y;
         cfg.jumps.forEach((j, n) => {
           const to = getPos(j.letter);
@@ -597,10 +487,8 @@ export default function AnimatedNetify({
           const land = launch + duration;
           const isLast = n === cfg.jumps.length - 1;
 
-          // Horizontal movement (linear)
           tl.to(dot, { x: to.x, duration, ease: "none" }, launch);
 
-          // Rise with stretch
           tl.to(
             dot,
             {
@@ -613,7 +501,6 @@ export default function AnimatedNetify({
             launch,
           );
 
-          // Fall
           tl.to(
             dot,
             {
@@ -626,12 +513,10 @@ export default function AnimatedNetify({
             launch + up,
           );
 
-          // Landing
           squash(land);
           reaction(j.letter, land, j.letter === I_INDEX ? 0.5 : 1);
 
           if (isLast) {
-            // Springy recovery of the final landing
             tl.to(
               dot,
               {
@@ -643,7 +528,6 @@ export default function AnimatedNetify({
               land + m.landDuration,
             );
 
-            // Final glow
             if (cfg.glow.enabled) {
               const g = cfg.glow;
               tl.to(
@@ -671,7 +555,6 @@ export default function AnimatedNetify({
           t = land + m.landDuration + m.anticipation;
         });
 
-        /* ---------- Motion trail (controlled ghost dots) ---------- */
         tl.eventCallback("onComplete", () => {
           finished = true;
           hideGhosts();
@@ -721,7 +604,6 @@ export default function AnimatedNetify({
           });
         }
 
-        /* ---------- Instant mode (resize after finish / reduced motion) ---------- */
         if (instant) {
           tl.progress(1);
           finished = true;
@@ -734,8 +616,6 @@ export default function AnimatedNetify({
       cfg.respectReducedMotion &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    /* Rebuild only when something really changed, so the mobile address bar
-       showing or hiding does not restart the animation. */
     const check = () => {
       if (cancelled) return;
       const w = wrapper.offsetWidth;
@@ -758,7 +638,6 @@ export default function AnimatedNetify({
       timer = setTimeout(check, 150);
     };
 
-    // Wait for fonts, then measure.
     document.fonts.ready.then(() => {
       if (cancelled) return;
       requestAnimationFrame(() => {
@@ -823,7 +702,6 @@ export default function AnimatedNetify({
         </span>
       ))}
 
-      {/* Ghost dots for the motion trail (rendered before the main dot so it stays on top) */}
       {Array.from({ length: ghostCount }).map((_, i) => (
         <span
           key={`ghost-${i}`}
@@ -845,7 +723,6 @@ export default function AnimatedNetify({
         />
       ))}
 
-      {/* Main dot */}
       <span
         ref={dotRef}
         aria-hidden="true"
