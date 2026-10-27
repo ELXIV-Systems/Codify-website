@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import gsap from "gsap";
 
-/*بخش اول: تنظیمات صفحهٔ اسپلش لودینگ */
+//بخش اول: تنظیمات
 
 const COLORS = {
   yellow: "#FFCC00",
@@ -14,28 +14,17 @@ const COLORS = {
   orange: "#FF9100",
 };
 
-/** مسیر لوگو داخل پوشه‌ی public  →  public/netify-logo.png */
 const LOGO_SRC = "/images/netify-logo.png";
-
-/**
- * مرز علامت (شبیه M) و اسم، به درصد عرض تصویر.
- * عرض تصویر 4910px است؛ علامت تا px 1608 (≈32.7%) تمام می‌شود
- * و اسم از px 1773 (≈36.1%) شروع می‌شود. وسط این فاصله را شروع افشا گرفتیم.
- */
+// شروع نمایش اسم نتفای از روی عکس لوگو
 const REVEAL_START = 33.5;
-/** لبه‌ی نرم افشا (درصد عرض تصویر)؛ هرچه بیشتر، حرکت نرم‌تر و محوتر */
+//ضخامت محو شدگی لبهٔ نمایش
 const REVEAL_FEATHER = 3;
-
-/** عرض لوگو (و نوار زیرش) */
 const LOGO_WIDTH = "clamp(240px, 70vw, 640px)";
-
-/** درصدی که نوار تا آمدن همه‌ی منابع روی آن منتظر می‌ماند */
+//نقطهٔ انتظار اسپلش لودینگ تا وقتی که همه‌ چیز کامل لود می‌شود
 const WAIT_AT = 90;
 
 type Props = {
-  /** وقتی انیمیشن خروج تمام شد صدا زده می‌شود — انیمیشن hero را اینجا شروع کن. */
   onComplete?: () => void;
-  /** حداقل زمان نمایش (ثانیه) */
   minDuration?: number;
 };
 
@@ -48,7 +37,6 @@ function LoadingPage({ onComplete, minDuration = 2.4 }: Props) {
   const onCompleteRef = useRef(onComplete);
   const [done, setDone] = useState(false);
 
-  // اگر والد تابع inline بدهد، افکت اصلی دوباره اجرا نشود
   useEffect(() => {
     onCompleteRef.current = onComplete;
   }, [onComplete]);
@@ -74,7 +62,6 @@ function LoadingPage({ onComplete, minDuration = 2.4 }: Props) {
     let exiting = false;
     let cancelled = false;
 
-    /* یک متغیر برای نوار و یکی برای افشای اسم؛ بدون re-render ری‌اکت */
     const paint = () => {
       root.style.setProperty("--p", prog.v.toFixed(3));
       root.style.setProperty(
@@ -89,7 +76,7 @@ function LoadingPage({ onComplete, minDuration = 2.4 }: Props) {
       /* ورود: فقط یک محو شدن ساده، تا تمرکز روی افشای اسم بماند */
       gsap.from(stage, { autoAlpha: 0, duration: 0.5, ease: "power1.out" });
 
-      /* درخشش خیلی ملایم سر نوار */
+      /* درخشش بسیار ملایم سر نوار */
       if (!reduce) {
         gsap.to(tip, {
           scale: 1.25,
@@ -144,7 +131,7 @@ function LoadingPage({ onComplete, minDuration = 2.4 }: Props) {
         });
       };
 
-      /* پیشروی نرم تا WAIT_AT در حداقل زمان */
+      /* پیشروی آهسته و منظم تا رسیدن به WAIT_AT */
       gsap.to(prog, {
         v: WAIT_AT,
         duration: minDuration,
@@ -156,7 +143,7 @@ function LoadingPage({ onComplete, minDuration = 2.4 }: Props) {
         },
       });
 
-      /* منتظر فونت‌ها، بارگذاری کامل صفحه و decode شدن لوگو */
+      /* انتظار برای بارگزاری کامل */
       Promise.all([
         document.fonts.ready,
         new Promise<void>((res) => {
@@ -204,7 +191,7 @@ function LoadingPage({ onComplete, minDuration = 2.4 }: Props) {
         style={{ width: LOGO_WIDTH }}
         className="flex flex-col items-stretch"
       >
-        {/* لوگو: علامت ثابت، اسم با ماسک نرم از چپ به راست آشکار می‌شود */}
+        {/* لوگو: کم کم نشان داده می‌شود*/}
         <div
           style={{
             WebkitMaskImage: `linear-gradient(90deg, #000 calc(var(--x) * 1%), transparent calc(var(--x) * 1% + ${REVEAL_FEATHER}%))`,
