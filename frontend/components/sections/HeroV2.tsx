@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { useLayoutEffect, useRef } from "react";
+import gsap from "gsap";
 import Image from "next/image";
 import Navbar from "../layout/Navbar";
 import AnimatedNetify from "../ui/AnimatedNetify";
@@ -10,6 +12,22 @@ import LoadingPage from "../ui/LoadingPage";
 
 export default function HeroV2() {
   const [loaded, setLoaded] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+
+  useLayoutEffect(() => {
+    if (!loaded || !headerRef.current) return;
+
+    gsap.fromTo(
+      headerRef.current,
+      { y: -30, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.7,
+        ease: "power3.out",
+      },
+    );
+  }, [loaded]);
 
   return (
     <>
@@ -50,9 +68,11 @@ export default function HeroV2() {
           "
         />
         <header
+          ref={headerRef}
           className="
             z-20 flex
             px-5 pt-6
+            opacity-0
             relative items-start justify-between gap-4 ma:pt:10 wide:px-24 wide:pt-12
             md:px-12
           "
@@ -71,46 +91,39 @@ export default function HeroV2() {
           />
         </header>
 
-        {/*
-          حالت افقی: وسط صفحه (۴۸٪) و متن و کارت‌ها کنار هم.
-          موبایل عمودی: وارد جریان صفحه می‌شود و با mt-auto به پایین (درست بالای NETiFY) می‌چسبد.
-        */}
         <div
           className="
-            z-20 flex
+            z-20 flex flex-col
             px-5
-            absolute inset-x-0 top-[48%] -translate-y-1/2
-            flex-col items-start gap-8
-            portrait:relative portrait:top-auto portrait:translate-y-0 portrait:mt-auto
-            landscape:flex-row landscape:items-center landscape:justify-between landscape:gap-6
-            wide:px-24
+            absolute inset-x-0 top-[48%] -translate-y-1/2 items-start gap-8 portrait:relative portrait:top-auto portrait:translate-y-0 portrait:mt-auto landscape:flex-row landscape:items-center landscape:justify-between landscape:gap-6 wide:px-24
             md:px-12
           "
         >
           <AnimatedText />
-          <CardStack className="shrink-0 portrait:self-center" />
+          <CardStack
+            className="
+              shrink-0 portrait:self-center
+            "
+          />
         </div>
 
-        {/*
-          حالت افقی: چسبیده به پایین صفحه.
-          موبایل عمودی: زیر بلوک بالایی در جریان صفحه. فاصله از کارت‌ها با portrait:mt-* تنظیم می‌شود.
-        */}
         <div
           className="
             flex z-20
             px-5 pb-0
-            justify-center absolute inset-x-0 bottom-0 wide:px-24 translate-y-[2em]
-            portrait:relative portrait:bottom-auto portrait:mt-2
+            justify-center absolute inset-x-0 bottom-0 wide:px-24 translate-y-[2em] portrait:relative portrait:bottom-auto portrait:mt-2
             md:px-12
           "
         >
           {loaded ? (
             <AnimatedNetify />
           ) : (
-            /* جای خالی هم‌اندازه، تا در حالت عمودی بعد از لود چیدمان نپرد */
             <span
               aria-hidden
-              className="invisible font-heading font-bold leading-none text-[15.5vw]"
+              className="
+                font-heading font-bold leading-none text-[15.5vw]
+                invisible
+              "
             >
               NETiFY
             </span>

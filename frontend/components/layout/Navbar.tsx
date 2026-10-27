@@ -56,7 +56,7 @@ export default function Navbar() {
         rounded-full border border-white/20
         shadow-lg transition-all
         relative items-center gap-5 backdrop-blur-[2px] duration-100 wide:gap-12 wide:px-16 wide:py-2 wide:text-2xl
-        md:px-12 md:py-2 md:text-lg md:gap-8
+        md:px-12 md:py-[6px] md:text-lg md:gap-8
       "
     >
       <button
@@ -102,7 +102,7 @@ export default function Navbar() {
         id="main-menu"
         className={`
           flex-col
-          w-48
+          w-48 min-[500px]:bg-transparent min-[500px]:bg-none
           mt-3 p-4
           bg-linear-to-r from-[#C40461]/20 via-[#FFCC00]/20 to-[#C40461]/20
           rounded-2xl border border-white/20
