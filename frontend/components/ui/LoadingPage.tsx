@@ -23,6 +23,7 @@ const LOGO_WIDTH = "clamp(240px, 70vw, 640px)";
 //نقطهٔ انتظار اسپلش لودینگ تا وقتی که همه‌ چیز کامل لود می‌شود
 const WAIT_AT = 90;
 
+//تایپ پراپ‌ها (ورودی‌های کامپوننت)
 type Props = {
   onComplete?: () => void;
   minDuration?: number;
@@ -189,7 +190,10 @@ function LoadingPage({ onComplete, minDuration = 2.4 }: Props) {
       <div
         ref={stageRef}
         style={{ width: LOGO_WIDTH }}
-        className="flex flex-col items-stretch"
+        className="
+          flex flex-col
+          items-stretch
+        "
       >
         {/* لوگو: کم کم نشان داده می‌شود*/}
         <div
@@ -205,19 +209,41 @@ function LoadingPage({ onComplete, minDuration = 2.4 }: Props) {
             alt=""
             aria-hidden="true"
             draggable={false}
-            className="block h-auto w-full select-none"
+            className="
+              block
+              h-auto w-full
+              select-none
+            "
           />
         </div>
 
         {/* نوار + درصد */}
-        <div className="mt-10 flex items-center gap-5">
-          <div className="relative h-[4px] flex-1 rounded-full bg-white/15">
+        <div
+          className="
+            flex
+            mt-10
+            items-center gap-5
+          "
+        >
+          <div
+            className="
+              flex-1
+              h-[4px]
+              bg-white/15
+              rounded-full
+              relative
+            "
+          >
             <div
               style={{
                 width: "calc(var(--p) * 1%)",
                 background: `linear-gradient(90deg, ${COLORS.purple}, ${COLORS.pink} 55%, ${COLORS.yellow})`,
               }}
-              className="absolute left-0 top-0 h-full rounded-full"
+              className="
+                h-full
+                rounded-full
+                absolute left-0 top-0
+              "
             />
             {/* سر نوار: زرد درخشان */}
             <span
@@ -229,8 +255,9 @@ function LoadingPage({ onComplete, minDuration = 2.4 }: Props) {
                 boxShadow: `0 0 10px 3px ${COLORS.yellow}, 0 0 26px 8px ${COLORS.yellow}88`,
               }}
               className="
-                absolute top-1/2 h-[8px] w-[8px]
-                -translate-x-1/2 -translate-y-1/2 rounded-full
+                h-[8px] w-[8px]
+                rounded-full
+                absolute top-1/2 -translate-x-1/2 -translate-y-1/2
               "
             />
           </div>
@@ -238,8 +265,9 @@ function LoadingPage({ onComplete, minDuration = 2.4 }: Props) {
           <div
             style={{ color: COLORS.yellow }}
             className="
-              min-w-[3.6ch] text-right
-              font-heading text-2xl font-semibold tabular-nums leading-none
+              min-w-[3.6ch]
+              text-right font-heading text-2xl font-semibold leading-none
+              tabular-nums
             "
           >
             <span ref={counterRef}>0</span>%
