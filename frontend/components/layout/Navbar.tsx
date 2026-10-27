@@ -50,7 +50,7 @@ export default function Navbar() {
       aria-label="Main"
       className="
         flex
-        px-4 py-1
+        px-4 py-2
         text-sm text-white
         bg-linear-to-r from-[#C40461]/20 via-[#FFCC00]/20 to-[#C40461]/20
         rounded-full border border-white/20
