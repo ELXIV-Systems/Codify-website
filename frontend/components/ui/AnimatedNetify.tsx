@@ -145,7 +145,7 @@ export const DEFAULTS = {
     // تنظیم دستی موقعیت برای هر حرف به ترتیب N، E، T، ı، F، Y
     // Positive = right / down, negative = left / up.
     // مقدار مثبت یعنی راست یا پایین؛ منفی یعنی چپ یا بالا
-    offsetX: [0, 0, 0, -0.08, 0, 0], // Horizontal adjustment for each letter.
+    offsetX: [0, 0, 0, -0.075, 0, 0], // Horizontal adjustment for each letter.
     // اصلاح موقعیت افقی نقطه برای هر حرف
     offsetY: [0, 0, 0, 0, 0, 0], // Vertical adjustment for each letter.
     // اصلاح موقعیت عمودی نقطه برای هر حرف
