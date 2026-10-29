@@ -4,9 +4,6 @@ import { useLayoutEffect, useMemo, useRef } from "react";
 import type { CSSProperties } from "react";
 import gsap from "gsap";
 
-/* ==========================================================================
-   محتوا
-   ========================================================================== */
 export type StackItem = { id?: string; value: string; label: string };
 
 export const DEFAULT_ITEMS: StackItem[] = [
@@ -17,18 +14,9 @@ export const DEFAULT_ITEMS: StackItem[] = [
   { id: "mentors", value: "35+", label: "Mentors" },
 ];
 
-/* ==========================================================================
-   تنظیمات
-   --------------------------------------------------------------------------
-   زمان‌ها بر حسب ثانیه و زاویه‌ها بر حسب درجه هستند.
-   مقدارهایی که «ضریبی از ارتفاع کارت» توصیف شده‌اند، همراه با اندازهٔ کارت
-   تغییر می‌کنند؛ پس ظاهر انیمیشن در هر اندازه‌ای یکسان می‌ماند.
-   اندازه‌ها مقدار CSS هستند: برای اندازهٔ ثابت از "320px" و برای اندازهٔ
-   ریسپانسیو از clamp() یا vw / vh / rem استفاده کن.
-   زمان یک دور کامل = timing.hold + timing.duration
-   ========================================================================== */
+//تنظیمات
 export const DEFAULTS = {
-  // ---- اندازهٔ کارت ----
+  // اندازهٔ کارت
   size: {
     landscape: {
       width: "clamp(10rem, 15vw, 20rem)", // عرض کارت در حالت افقی
@@ -38,20 +26,20 @@ export const DEFAULTS = {
       width: "min(71.875vw, 28.75rem)", // عرض کارت در حالت عمودی (موبایل)
       height: "clamp(4.59rem, 15.3vh, 9.945rem)", // ارتفاع کارت در حالت عمودی
     },
-    radius: 24, // گردی گوشه‌های کارت (پیکسل)
+    radius: 24,
   },
 
-  // ---- داخل کارت (نسبت‌ها «ضریبی از ارتفاع کارت» هستند، مگر خلافش گفته شود) ----
+  // اندازه‌های داخل کارت
   content: {
     scale: 1, // ضریب کلی اندازهٔ فونت عدد و برچسب در حالت افقی (۱ = بدون تغییر)
     scalePortrait: 0.7, // ضریب کلی اندازهٔ فونت عدد و برچسب در حالت عمودی (موبایل)
     valueSize: 0.34, // اندازهٔ فونت عدد
-    valueSizeByWidth: 0.2, // سقف اندازهٔ فونت عدد، به‌صورت ضریبی از عرض کارت (از بیرون زدن عددهای بلند جلوگیری می‌کند)
+    valueSizeByWidth: 0.2, // حداکثر اندازهٔ فونت عدد
     valueFont: "var(--font-heading, var(--font-poppins))", // فونت عدد
     valueWeight: 700, // ضخامت فونت عدد
     valueColor: "#FFCC00E6", // رنگ عدد
     labelSize: 1.2, // اندازهٔ فونت برچسب
-    labelSizeByWidth: 0.085, // سقف اندازهٔ فونت برچسب، به‌صورت ضریبی از عرض کارت (از بیرون زدن کلمه‌های بلند جلوگیری می‌کند)
+    labelSizeByWidth: 0.085, // حداکثر فونت برچسب
     labelTracking: 0.04, // فاصلهٔ بین حروف برچسب (em)
     labelUppercase: true, // true = حروف بزرگ (فقط برای برچسب‌های کوتاه مناسب است)
     labelColor: "rgba(255, 255, 255, 0.9)", // رنگ برچسب
@@ -62,9 +50,7 @@ export const DEFAULTS = {
     accentColor: "#C40461", // رنگ خط تزئینی
   },
 
-  // ---- ظاهر شیشه‌ای ----
-  // فقط کارت جلو نوشته دارد؛ پس شیشه می‌تواند شفاف بماند، بدون اینکه
-  // نوشتهٔ کارت‌های پشتی با آن قاطی شود.
+  //  ظاهر شیشه‌ای
   glass: {
     blur: 2, // میزان تاری پشت شیشه (پیکسل). اگر گوشی فریم از دست داد، کمترش کن
     saturate: 1, // پررنگ‌تر شدن رنگ‌های پشت شیشه
@@ -79,21 +65,21 @@ export const DEFAULTS = {
       "linear-gradient(to right in oklab, rgba(196, 4, 97, 0.2), rgba(255, 204, 0, 0.2), rgba(196, 4, 97, 0.2))", // پس‌زمینهٔ دلخواه (اگر خالی باشد از tintTop و tintBottom و light استفاده می‌شود)
   },
 
-  // ---- کارت‌های پشت کارت جلو ----
+  //  کارت‌های پشت کارت جلو
   stack: {
     peekVisible: 0.3, // مقدار بیرون بودن لبهٔ کارت بعدی زیر کارت جلو (ضریبی از ارتفاع کارت)
-    peekScale: 0.93, // اندازهٔ کارت‌های پشتی (کوچک‌تر = عمق بیشتر)
+    peekScale: 0.95, // اندازهٔ کارت‌های پشتی (کوچک‌تر = عمق بیشتر)
     peekOverlap: 0.02, // میزان رفتن نوار لبه به زیر کارت جلو (ضریبی از ارتفاع کارت)
     revealFrom: 0.96, // کارت بعد از کارت پشتی با این اندازه شروع به بزرگ شدن می‌کند
   },
 
-  // ---- زمان‌بندی ----
+  //  زمان‌بندی
   timing: {
     hold: 3, // مدت ماندن کارت جلو
     duration: 2, // مدت یک جابه‌جایی
   },
 
-  // ---- حرکت یک جابه‌جایی ----
+  // حرکت یک جابه‌جایی
   motion: {
     ease: "power3.inOut", //  نرمی حرکت. "sine.inOut" نرم‌تر و "expo.inOut" نمایشی‌تر است
     dip: 0.6, // میزان پایین رفتن کارت ورودی در مسیرش (ضریبی از ارتفاع کارت)
@@ -102,7 +88,7 @@ export const DEFAULTS = {
     tiltIncoming: -12, // چرخش کارت ورودی در وسط حرکت (منفی = لبهٔ بالا به سمت بیننده)
     tiltOutgoing: 12, // چرخش کارت خروجی در وسط حرکت
     swapAt: 0.5, // لحظه‌ای که کارت ورودی جلوتر از کارت خروجی قرار می‌گیرد (۰ تا ۱)
-    clipOpenFrom: 0, // شروع باز شدن کارت ورودی از حالت نوار (۰ تا ۱)
+    clipOpenFrom: 0.01, // شروع باز شدن کارت ورودی از حالت نوار (۰ تا ۱)
     clipOpenTo: 0.18, // پایان باز شدن کارت ورودی از حالت نوار (۰ تا ۱)
     clipCloseFrom: 0.7, // شروع جمع شدن کارت خروجی به حالت نوار (۰ تا ۱)
     contentFadeInFrom: 0.0, // لحظهٔ شروع ظاهر شدن نوشتهٔ کارت ورودی
@@ -111,11 +97,11 @@ export const DEFAULTS = {
     risePortrait: 0.2, // میزان بالا رفتن کارت خروجی در حالت عمودی (موبایل)
   },
 
-  // ---- دوربین سه‌بعدی ----
+  //  دوربین سه‌بعدی
   perspective: 1400, // پیکسل. کمتر = سه‌بعدی‌تر
   perspectiveOrigin: "50% 50%", // نقطهٔ دید دوربین
 
-  // ---- ظاهر شدن اولیه ----
+  //  ظاهر شدن اولیه
   intro: {
     enabled: true, // روشن یا خاموش کردن انیمیشن ورود
     delay: 0.3, // تأخیر شروع
@@ -124,7 +110,7 @@ export const DEFAULTS = {
     stagger: 0.25, // تأخیر ورود کارت دوم
   },
 
-  // ---- رفتار ----
+  //  رفتار
   behavior: {
     pauseOnHover: true, // با قرار گرفتن ماوس روی کارت‌ها، جابه‌جایی بعدی منتظر می‌ماند
     pauseOffscreen: true, // وقتی کارت‌ها از دید خارج‌اند، جابه‌جایی انجام نمی‌شود
@@ -133,8 +119,6 @@ export const DEFAULTS = {
     rebuildOnResize: true, // با تغییر اندازهٔ صفحه، همه‌چیز دوباره محاسبه شود
   },
 };
-
-/* ========================================================================== */
 
 export type CardStackConfig = typeof DEFAULTS;
 type DeepPartial<T> = {
@@ -145,19 +129,30 @@ type DeepPartial<T> = {
       : T[K];
 };
 
+type PlainObject = Record<string, unknown>;
+
+const isPlainObject = (v: unknown): v is PlainObject =>
+  typeof v === "object" && v !== null && !Array.isArray(v);
+
 function merge<T>(base: T, extra?: DeepPartial<T>): T {
   if (!extra) return base;
-  const out: any = Array.isArray(base) ? [...(base as any)] : { ...base };
-  for (const key of Object.keys(extra) as (keyof T)[]) {
-    const b: any = (base as any)[key];
-    const e: any = (extra as any)[key];
+
+  const baseObj = base as unknown as PlainObject;
+  const extraObj = extra as unknown as PlainObject;
+  const out: PlainObject = Array.isArray(base)
+    ? ([...base] as unknown as PlainObject)
+    : { ...baseObj };
+
+  for (const key of Object.keys(extraObj)) {
+    const b = baseObj[key];
+    const e = extraObj[key];
     if (e === undefined) continue;
     out[key] =
-      b && typeof b === "object" && !Array.isArray(b) && typeof e === "object"
-        ? merge(b, e)
+      isPlainObject(b) && isPlainObject(e)
+        ? merge(b, e as DeepPartial<PlainObject>)
         : e;
   }
-  return out;
+  return out as unknown as T;
 }
 
 const clamp = (v: number, min: number, max: number) =>
@@ -244,7 +239,7 @@ export default function CardStack({
     const D = reduce ? Math.min(cfg.timing.duration, 0.6) : cfg.timing.duration;
     const easeFn = gsap.parseEase(cfg.motion.ease);
 
-    let order = Array.from({ length: N }, (_, i) => i); // order[0] = front card
+    const order = Array.from({ length: N }, (_, i) => i); // order[0] = front card
     let timer: gsap.core.Tween | undefined;
     let tween: gsap.core.Tween | undefined;
     let introTl: gsap.core.Timeline | undefined;
