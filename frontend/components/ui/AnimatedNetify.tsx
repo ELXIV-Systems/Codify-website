@@ -189,14 +189,20 @@ type Snap = {
 export default function AnimatedNetify({
   config,
   className = DEFAULT_CLASS,
+  onComplete,
 }: {
   config?: DeepPartial<NetifyConfig>;
   className?: string;
+  onComplete?: () => void;
 }) {
   const wrapperRef = useRef<HTMLSpanElement>(null);
   const lettersRef = useRef<(HTMLSpanElement | null)[]>([]);
   const dotRef = useRef<HTMLSpanElement>(null);
   const ghostsRef = useRef<(HTMLSpanElement | null)[]>([]);
+  const onCompleteRef = useRef(onComplete);
+  useLayoutEffect(() => {
+    onCompleteRef.current = onComplete;
+  });
 
   const configKey = JSON.stringify(config ?? {});
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -592,6 +598,7 @@ export default function AnimatedNetify({
         tl.eventCallback("onComplete", () => {
           finished = true;
           hideGhosts();
+          onCompleteRef.current?.();
         });
 
         if (ghosts.length && !instant) {
@@ -642,6 +649,7 @@ export default function AnimatedNetify({
           tl.progress(1);
           finished = true;
           hideGhosts();
+          onCompleteRef.current?.();
         }
       }, wrapper);
     };
