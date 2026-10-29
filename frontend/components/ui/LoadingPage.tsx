@@ -1,4 +1,4 @@
-"useClient";
+"use client";
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
@@ -32,11 +32,13 @@ export default function LoadingPage() {
           radial-gradient(40% 35% at 50% 55%, #FF8A0012 0%, transparent 70%),
           #0A0510`,
       }}
-      className="
-        flex flex-col
+      className={`
+        flex flex-col z-[100]
         min-h-screen
-        gap-6 items-center justify-center
-      "
+        transition-transform
+        inset-0 fixed duration-700 delay-500 ease-in-out gap-6 items-center justify-center
+        ${progress >= 100 ? "-translate-y-full" : ""}
+      `}
     >
       <Image
         width="4910"
@@ -52,8 +54,8 @@ export default function LoadingPage() {
         className="
           flex
           mt-1
-          items-center gap-2 wide:gep-4 wide:mt-3.5
-          md:mt-2 md:gep-3
+          items-center gap-2 wide:gap-4 wide:mt-3.5
+          md:mt-2 md:gap-3
         "
       >
         <div
