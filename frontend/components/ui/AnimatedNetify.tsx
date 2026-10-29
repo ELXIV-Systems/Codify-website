@@ -13,7 +13,7 @@ export const DEFAULTS = {
   fit: {
     enabled: true, // فعال‌سازی تنظیم خودکار اندازه فونت
     container: "viewport", // مبنای محاسبه: عرض صفحه یا والد
-    fill: 0.75, // درصد عرض صفحه در حالت افقی
+    fill: 0.7, // درصد عرض صفحه در حالت افقی
     fillPortrait: 0.9, // درصد عرض صفحه در حالت عمودی
     minPx: 24, // حداقل اندازه فونت برحسب پیکسل
     maxPx: 1400, // حداکثر اندازه فونت برحسب پیکسل
@@ -58,7 +58,7 @@ export const DEFAULTS = {
     offset: 0.12, // فاصله عمودی اولیه حروف پیش از ظاهرشدن
   },
 
-  // تنظیمات نشستن نقطه روی حرف وای
+  // تنظیمات سقوط نقطه روی حرف وای
   drop: {
     height: 20, // ارتفاع سقوط نقطه
     duration: 0.45, // مدت‌زمان سقوط اولیه
@@ -71,17 +71,17 @@ export const DEFAULTS = {
     { letter: 0, height: 0.9, duration: 0.46 }, // N
     { letter: 2, height: 0.8, duration: 0.4 }, // T
     { letter: 4, height: 0.6, duration: 0.36 }, // F
-    { letter: 3, height: 0.45, duration: 0.55 }, // i
+    { letter: 3, height: 0.49, duration: 0.55 }, // i
   ],
 
   // تنظیمات فرود‌ها
   landing: {
     gap: 0.0, // فاصله نقطه از بالای حروف بزرگ
-    dotGap: -0.03, // ارتفاع نقطهٔ آی از پایه‌اش
+    dotGap: 0, // ارتفاع نقطهٔ آی از پایه‌اش
     centerOnInk: true, //تنظیم نقطه نظر به شکل حروف
 
     // تنظیم دستی موقعیت نقطه
-    offsetX: [0, 0, 0, -0.07, 0, 0], // افقی
+    offsetX: [0, 0, 0, -0.075, 0, 0], // افقی
     offsetY: [0, 0, 0, 0, 0, 0], //عمودی
   },
 
@@ -691,7 +691,7 @@ export default function AnimatedNetify({
             <span
               className="
                 inline-block
-                h-[0.45em] w-[0.16em]
+                h-[0.49em] w-[0.16em]
                 bg-current
                 rounded-[0.08em]
               "

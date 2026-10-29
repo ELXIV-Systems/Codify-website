@@ -42,7 +42,7 @@ export default function LoadingPage({
           radial-gradient(60% 50% at 12% 95%, #6007B155 0%, transparent 70%),
           radial-gradient(50% 45% at 90% 8%, #C4046140 0%, transparent 70%),
           radial-gradient(40% 35% at 50% 55%, #FF8A0012 0%, transparent 70%),
-          #0A0510`,
+          #0F0B0A`,
       }}
       className={`
         flex flex-col z-100

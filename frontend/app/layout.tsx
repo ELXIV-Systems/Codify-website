@@ -87,6 +87,11 @@ export const metadata: Metadata = {
     "Discover a world of knowledge with engaging courses and expert instruction.",
 };
 
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html

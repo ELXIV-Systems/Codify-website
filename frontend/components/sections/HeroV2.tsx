@@ -36,7 +36,7 @@ export default function HeroV2() {
       <section
         className="
           flex flex-col overflow-hidden
-          min-h-screen w-full
+          min-h-svh w-full
           text-white/90
           bg-black
           relative
