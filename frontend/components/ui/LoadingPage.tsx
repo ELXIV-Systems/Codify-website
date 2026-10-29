@@ -16,7 +16,6 @@ export default function LoadingPage() {
 
   useEffect(() => {
     if (progress >= 100 || (progress >= 90 && !ready)) return;
-
     const time = setTimeout(
       () => setProgress((p) => p + 1),
       progress < 90 ? 30 : 15,
@@ -102,7 +101,7 @@ export default function LoadingPage() {
         </div>
         <span
           className="
-            text-md text-white/90
+            text-sm text-white/90
             wide:text-2xl
             md:text-xl
           "
