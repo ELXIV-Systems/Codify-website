@@ -437,6 +437,7 @@ export default function AnimatedNetify({
           gsap.set(dot, { boxShadow: `0 0 0em 0em ${cfg.dotColor}` });
         }
 
+        //ساختن تایم لاین
         const tl = gsap.timeline({
           defaults: { overwrite: false, force3D: true, lazy: false },
         });
@@ -480,6 +481,7 @@ export default function AnimatedNetify({
           );
         };
 
+        //نشانگر زمان
         let t = cfg.startDelay;
         tl.to(
           letters,
