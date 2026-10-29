@@ -77,11 +77,11 @@ export const DEFAULTS = {
   // تنظیمات فرود‌ها
   landing: {
     gap: 0.0, // فاصله نقطه از بالای حروف بزرگ
-    dotGap: 0, // ارتفاع نقطهٔ آی از پایه‌اش
+    dotGap: 0.1, // ارتفاع نقطهٔ آی از پایه‌اش
     centerOnInk: true, //تنظیم نقطه نظر به شکل حروف
 
     // تنظیم دستی موقعیت نقطه
-    offsetX: [0, 0, 0, -0.075, 0, 0], // افقی
+    offsetX: [0, 0, 0, 0, 0, 0], // افقی
     offsetY: [0, 0, 0, 0, 0, 0], //عمودی
   },
 
@@ -139,19 +139,30 @@ type DeepPartial<T> = {
       : T[K];
 };
 
+type PlainObject = Record<string, unknown>;
+
+const isPlainObject = (v: unknown): v is PlainObject =>
+  typeof v === "object" && v !== null && !Array.isArray(v);
+
 function merge<T>(base: T, extra?: DeepPartial<T>): T {
   if (!extra) return base;
-  const out: any = Array.isArray(base) ? [...(base as any)] : { ...base };
-  for (const key of Object.keys(extra) as (keyof T)[]) {
-    const b: any = (base as any)[key];
-    const e: any = (extra as any)[key];
+
+  const baseObj = base as unknown as PlainObject;
+  const extraObj = extra as unknown as PlainObject;
+  const out: PlainObject = Array.isArray(base)
+    ? ([...base] as unknown as PlainObject)
+    : { ...baseObj };
+
+  for (const key of Object.keys(extraObj)) {
+    const b = baseObj[key];
+    const e = extraObj[key];
     if (e === undefined) continue;
     out[key] =
-      b && typeof b === "object" && !Array.isArray(b) && typeof e === "object"
-        ? merge(b, e)
+      isPlainObject(b) && isPlainObject(e)
+        ? merge(b, e as DeepPartial<PlainObject>)
         : e;
   }
-  return out;
+  return out as unknown as T;
 }
 
 const clamp = (v: number, min: number, max: number) =>
@@ -287,7 +298,7 @@ export default function AnimatedNetify({
 
       const m = cfg.motion;
       const fs = parseFloat(getComputedStyle(wrapper).fontSize);
-      const dotPx = dot.offsetWidth;
+      const dotPx = parseFloat(getComputedStyle(dot).width) || dot.offsetWidth;
 
       const c2d = document.createElement("canvas").getContext("2d");
       const lcs = getComputedStyle(letters[0]);
@@ -321,21 +332,43 @@ export default function AnimatedNetify({
       const getPos = (i: number) => {
         const el = letters[i];
         const mt = metrics[i];
+        const wr = wrapper.getBoundingClientRect();
 
+        // مستقیم از روی پایهٔ واقعی حرف آی موقعیت گیری می‌کند
+        if (i === I_INDEX) {
+          const bar = (el.firstElementChild as HTMLElement) ?? el;
+          const br = bar.getBoundingClientRect();
+          return {
+            x:
+              br.left -
+              wr.left +
+              br.width / 2 -
+              dotPx / 2 +
+              (cfg.landing.offsetX[i] ?? 0) * fs,
+            y:
+              br.top -
+              wr.top -
+              cfg.landing.dotGap * fs -
+              dotPx +
+              (cfg.landing.offsetY[i] ?? 0) * fs,
+          };
+        }
+
+        // بقیهٔ حروف
+        const left = el.getBoundingClientRect().left - wr.left;
         const centerX =
           cfg.landing.centerOnInk && mt.hasInk
-            ? el.offsetLeft + (mt.right - mt.left) / 2
-            : el.offsetLeft + el.offsetWidth / 2;
+            ? left + (mt.right - mt.left) / 2
+            : left + el.offsetWidth / 2;
 
         const glyphTop = baselineOf(i) - mt.ascent;
-        const gap = (i === I_INDEX ? cfg.landing.dotGap : cfg.landing.gap) * fs;
+        const gap = cfg.landing.gap * fs;
 
         return {
           x: centerX - dotPx / 2 + (cfg.landing.offsetX[i] ?? 0) * fs,
           y: glyphTop - gap - dotPx + (cfg.landing.offsetY[i] ?? 0) * fs,
         };
       };
-
       const manualLift =
         lerp(P.liftEm, P.liftEmPortrait, pf) * fs +
         (lerp(P.liftVh, P.liftVhPortrait, pf) / 100) * window.innerHeight;
@@ -368,8 +401,9 @@ export default function AnimatedNetify({
       lastAvail = getAvailable();
       lastVH = window.innerHeight;
 
+      const positions = LETTERS.map((_, i) => getPos(i));
       ctx = gsap.context(() => {
-        const Y = getPos(Y_INDEX);
+        const Y = positions[Y_INDEX];
         const startY = Math.max(Y.y - cfg.drop.height * dropScale * fs, minY);
         const dropDy = Y.y - startY;
         const dropAngleRad = (cfg.drop.angle * Math.PI) / 180;
@@ -475,7 +509,7 @@ export default function AnimatedNetify({
 
         let cur = Y;
         cfg.jumps.forEach((j, n) => {
-          const to = getPos(j.letter);
+          const to = positions[j.letter];
           const duration = j.duration * durScale(jumpScale);
           const up = duration * m.riseRatio;
           const down = duration - up;
