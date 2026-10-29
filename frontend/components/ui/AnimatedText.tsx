@@ -30,7 +30,7 @@ export default function AnimatedText() {
     >
       <p
         className="
-          text-yellow-400 text-[20px]
+          text-yellow-400 text-[18px]
           wide:text-3xl
           md:text-2xl
         "
@@ -52,7 +52,7 @@ export default function AnimatedText() {
       <p
         className="
           max-w-xl
-          text-xl leading-tight
+          text-[18px] leading-tight
           wide:text-4xl wide:max-w-3xl
           md:max-w-2xl md:text-3xl
         "

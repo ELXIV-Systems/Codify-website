@@ -36,7 +36,7 @@ export default function HeroV2() {
       <section
         className="
           flex flex-col overflow-hidden
-          h-screen w-full
+          min-h-screen w-full
           text-white/90
           bg-black
           relative
@@ -73,7 +73,7 @@ export default function HeroV2() {
             z-20 flex
             px-5 pt-6
             opacity-0
-            relative items-start justify-between gap-4 ma:pt:10 wide:px-24 wide:pt-12
+            relative items-start justify-between gap-4 ma:pt-10 wide:px-24 wide:pt-12
             md:px-12
           "
         >

@@ -3,7 +3,11 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 
-export default function LoadingPage() {
+export default function LoadingPage({
+  onComplete,
+}: {
+  onComplete?: () => void;
+}) {
   const [progress, setProgress] = useState(0);
   const [ready, setReady] = useState(false);
 
@@ -15,13 +19,21 @@ export default function LoadingPage() {
   }, []);
 
   useEffect(() => {
-    if (progress >= 100 || (progress >= 90 && !ready)) return;
+    if (progress >= 100 || (progress >= 80 && !ready)) return;
     const time = setTimeout(
       () => setProgress((p) => p + 1),
-      progress < 90 ? 30 : 15,
+      progress < 80 ? 30 : 15,
     );
+
     return () => clearTimeout(time);
   }, [progress, ready]);
+
+  useEffect(() => {
+    if (progress < 100) return;
+    const t = setTimeout(() => onComplete?.(), 1000);
+    return () => clearTimeout(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [progress]);
 
   return (
     <div
@@ -33,7 +45,7 @@ export default function LoadingPage() {
           #0A0510`,
       }}
       className={`
-        flex flex-col z-[100]
+        flex flex-col z-100
         min-h-screen
         transition-transform
         inset-0 fixed duration-700 delay-500 ease-in-out gap-6 items-center justify-center
