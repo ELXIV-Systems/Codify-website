@@ -134,7 +134,6 @@
 //   );
 // }
 
-
 "use client";
 
 import { useState, useLayoutEffect, useRef } from "react";
@@ -201,17 +200,31 @@ export default function HeroV2() {
           relative
         "
       >
-        <div className="z-0 absolute inset-0">
+        <div
+          className="
+            z-0
+            absolute inset-0
+          "
+        >
           <Image
             src="/images/hero-bg.webp"
             alt="Netify Academy Computer Lab"
             fill
             priority
             sizes="100vw"
-            className="object-cover"
+            className="
+              object-cover
+            "
           />
         </div>
-        <div aria-hidden className="z-10 bg-black/50 absolute inset-0" />
+        <div
+          aria-hidden
+          className="
+            z-10
+            bg-black/50
+            absolute inset-0
+          "
+        />
 
         <header
           ref={headerRef}
@@ -229,25 +242,32 @@ export default function HeroV2() {
             alt="Netify Academy Logo"
             width={4561}
             height={4597}
-            className="h-auto w-8 shrink-0 wide:w-14 md:w-10"
+            className="
+              h-auto w-8
+              shrink-0 wide:w-14
+              md:w-10
+            "
           />
         </header>
 
-        {/* کارت‌ها و متن تایپ‌شونده: تا مرحله ۴ اصلاً mount نمی‌شوند */}
         <div
           ref={contentRef}
           className="
             z-20 flex flex-col
             px-5
             opacity-0
-            absolute inset-x-0 top-[48%] -translate-y-1/2 items-start gap-8 portrait:relative portrait:top-auto portrait:translate-y-0 portrait:mt-auto landscape:flex-row landscape:items-center landscape:justify-between landscape:gap-6 wide:px-24
+            absolute inset-x-0 top-[48%] -translate-y-1/2 items-start gap-8 portrait:relative portrait:top-auto portrait:translate-y-0 portrait:mt-auto landscape:flex-row landscape:items-center landscape:justify-between landscape:gap-6 portrait:pb-8 wide:px-24
             md:px-12
           "
         >
           {wordmarkDone && (
             <>
               <AnimatedText />
-              <CardStack className="shrink-0 portrait:self-center" />
+              <CardStack
+                className="
+                  shrink-0 portrait:self-center
+                "
+              />
             </>
           )}
         </div>
@@ -265,7 +285,10 @@ export default function HeroV2() {
           ) : (
             <span
               aria-hidden
-              className="font-heading font-bold leading-none text-[15.5vw] invisible"
+              className="
+                font-heading font-bold leading-none text-[15.5vw]
+                invisible
+              "
             >
               NETiFY
             </span>
