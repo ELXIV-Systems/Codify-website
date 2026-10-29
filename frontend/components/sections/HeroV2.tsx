@@ -111,7 +111,7 @@ export default function HeroV2() {
           className="
             flex z-20
             px-5 pb-0
-            justify-center absolute inset-x-0 bottom-0 wide:px-24 translate-y-[2em] portrait:relative portrait:bottom-auto portrait:mt-2
+            justify-center absolute inset-x-0 bottom-0 wide:px-24 translate-y-[2em] portrait:relative portrait:translate-y-0 portrait:bottom-auto portrait:mt-2
             md:px-12
           "
         >
