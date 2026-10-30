@@ -190,18 +190,22 @@ export default function AnimatedNetify({
   config,
   className = DEFAULT_CLASS,
   onComplete,
+  onTypingComplete,
 }: {
   config?: DeepPartial<NetifyConfig>;
   className?: string;
   onComplete?: () => void;
+  onTypingComplete?: ()=> void;
 }) {
   const wrapperRef = useRef<HTMLSpanElement>(null);
   const lettersRef = useRef<(HTMLSpanElement | null)[]>([]);
   const dotRef = useRef<HTMLSpanElement>(null);
   const ghostsRef = useRef<(HTMLSpanElement | null)[]>([]);
   const onCompleteRef = useRef(onComplete);
+  const onTypingCompleteRef = useRef(onTypingComplete);
   useLayoutEffect(() => {
     onCompleteRef.current = onComplete;
+    onTypingCompleteRef.current = onTypingComplete;
   });
 
   const configKey = JSON.stringify(config ?? {});
@@ -495,7 +499,8 @@ export default function AnimatedNetify({
           t,
         );
         t += cfg.reveal.duration + cfg.reveal.stagger * (letters.length - 1);
-
+        // پایان تایپ کلمه
+        tl.call(() => onTypingCompleteRef.current?.(), [], t);
         const dropDur = cfg.drop.duration * durScale(dropScale);
         tl.to(dot, { autoAlpha: 1, duration: 0.1 }, t);
         tl.to(

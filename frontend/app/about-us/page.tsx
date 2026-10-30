@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: "Learn about Netify Academy, our mission, and our team.",
 };
 
-export default function AboutUs() {
+export default function AboutUsUS() {
   return (
     <main
       className="

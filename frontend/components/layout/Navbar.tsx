@@ -4,7 +4,7 @@ import Link from "next/link";
 import React from "react";
 
 const links = [
-  { label: "About Us", href: "#about" },
+  { label: "About Us", href: "/about-us" },
   { label: "Contact Us", href: "#contact" },
   { label: "Location", href: "#location" },
 ];

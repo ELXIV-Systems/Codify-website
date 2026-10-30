@@ -38,7 +38,7 @@ export default function LoadingPage({
   return (
     <div
       style={{
-        background:`
+        background: `
           radial-gradient(60% 50% at 12% 95%, #6007B155 0%, transparent 70%),
           radial-gradient(50% 45% at 90% 8%, #C4046140 0%, transparent 70%),
           radial-gradient(40% 35% at 50% 55%, #FF8A0012 0%, transparent 70%),
@@ -46,7 +46,6 @@ export default function LoadingPage({
       }}
       className={`
         flex flex-col z-100
-        min-h-screen
         transition-transform
         inset-0 fixed duration-700 delay-500 ease-in-out gap-6 items-center justify-center
         ${progress >= 100 ? "-translate-y-full" : ""}
@@ -58,7 +57,7 @@ export default function LoadingPage({
         src="/images/netify-logo.png"
         alt="Netify logo for splash loading"
         className="
-          w-[30vw] h-auto
+          w-[20vw] h-auto
         "
       />
 
@@ -113,18 +112,16 @@ export default function LoadingPage({
             "
           />
         </div>
-        <span
-          className="
-            text-sm text-white/90
-            wide:text-2xl
-            md:text-xl
-          "
-        >
-          {progress}%
-        </span>
       </div>
+      <span
+        className="
+          text-2xl text-white/90
+          absolute right-2 bottom-2 wide:text-9xl
+          md:text-6xl
+        "
+      >
+        {progress}%
+      </span>
     </div>
   );
 }
-
-

@@ -120,7 +120,7 @@ export default function HeroV2() {
             z-20 flex flex-col
             px-5
             opacity-0
-            absolute inset-x-0 top-[48%] -translate-y-1/2 items-start gap-8 portrait:relative portrait:top-auto portrait:translate-y-0 portrait:mt-auto landscape:flex-row landscape:items-center landscape:justify-between landscape:gap-6 portrait:pb-8 wide:px-24
+            absolute inset-x-0 top-[48%] -translate-y-1/2 items-start gap-8 portrait:relative portrait:top-auto portrait:translate-y-0 portrait:mt-auto landscape:flex-row landscape:items-center landscape:justify-between landscape:gap-6 portrait:pb-8 wide:px-24 
             md:px-12
           "
         >
@@ -145,7 +145,7 @@ export default function HeroV2() {
           "
         >
           {netifyStarted ? (
-            <AnimatedNetify onComplete={() => setWordmarkDone(true)} />
+            <AnimatedNetify onTypingComplete={() => setWordmarkDone(true)} />
           ) : (
             <span
               aria-hidden
