@@ -5,7 +5,7 @@ import gsap from "gsap";
 
 //تنظیمات
 const BASE_COLOR = "#0F0B0A";
-const SPEED = 9;
+const SPEED = 5;
 const INTENSITY = 1; //شدت روشنی هر لکه
 
 type Blob = {
@@ -58,11 +58,11 @@ const BLOBS: Blob[] = [
     top: 62,
     size: 26,
     opacity: [0.18, 0.38],
-    scale: [0.8, 1.3],
-    drift: [-25, -18],
-    moveTime: 22,
-    scaleTime: 16,
-    fadeTime: 18,
+    scale: [0.85, 1.38],
+    drift: [-16, -12],
+    moveTime: 34,
+    scaleTime: 24,
+    fadeTime: 24,
     startAt: 8,
   },
   // نارنجی کم‌رنگ، وسط
@@ -108,7 +108,18 @@ const BLOBS: Blob[] = [
     startAt: 10,
   },
 ];
-
+// لبه‌های گرادیانت را محو می‌کند
+function softGradient(color: string) {
+  return `radial-gradient(closest-side,
+    ${color}FF 0%,
+    ${color}D9 15%,
+    ${color}A6 30%,
+    ${color}73 45%,
+    ${color}40 60%,
+    ${color}1F 75%,
+    ${color}0A 90%,
+    ${color}00 100%)`;
+}
 export default function AnimatedBackground() {
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -123,7 +134,6 @@ export default function AnimatedBackground() {
         const b = BLOBS[i];
         const delay = -b.startAt;
 
-        // جابه‌جایی آرام (افقی و عمودی با زمان متفاوت)
         gsap.to(el, {
           xPercent: b.drift[0],
           duration: b.moveTime / SPEED,
@@ -141,7 +151,6 @@ export default function AnimatedBackground() {
           delay,
         });
 
-        // کوچک و بزرگ شدن
         gsap.fromTo(
           el,
           { scale: b.scale[0] },
@@ -155,7 +164,6 @@ export default function AnimatedBackground() {
           },
         );
 
-        // محو و روشن شدن
         gsap.fromTo(
           el,
           { opacity: b.opacity[0] * INTENSITY },
@@ -171,7 +179,6 @@ export default function AnimatedBackground() {
       });
     }, rootRef);
 
-    // پاک‌سازی هنگام خروج از صفحه
     return () => ctx.revert();
   }, []);
 
@@ -194,10 +201,9 @@ export default function AnimatedBackground() {
             top: `${b.top}%`,
             width: `${b.size}vmax`,
             height: `${b.size}vmax`,
-            // مرکز لکه را روی نقطه‌ی left/top می‌گذارد
             marginLeft: `${-b.size / 2}vmax`,
             marginTop: `${-b.size / 2}vmax`,
-            background: `radial-gradient(closest-side, ${b.color} 0%, transparent 100%)`,
+            background: softGradient(b.color),
             opacity: b.opacity[0] * INTENSITY,
           }}
           className="
