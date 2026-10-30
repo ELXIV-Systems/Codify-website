@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import AnimatedBackground from "@/components/ui/AnimatedBackground";
 
 export const metadata: Metadata = {
   title: "Abut Us | Netify Academy",
@@ -8,17 +9,11 @@ export const metadata: Metadata = {
 export default function AboutUs() {
   return (
     <main
-      style={{
-        background: `
-          radial-gradient(60% 50% at 12% 95%, #6007B155 0%, transparent 70%),
-          radial-gradient(50% 45% at 90% 8%, #C4046140 0%, transparent 70%),
-          radial-gradient(40% 35% at 50% 55%, #FF8A0012 0%, transparent 70%),
-          #0F0B0A`,
-      }}
       className="
         min-h-dvh min-w-svh
       "
     >
+      <AnimatedBackground />
       <section aria-labelledby="about-heading">
         <h1 id="about-heading">About Us</h1>
         <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
