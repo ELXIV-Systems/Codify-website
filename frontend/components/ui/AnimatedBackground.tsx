@@ -5,7 +5,7 @@ import gsap from "gsap";
 
 //تنظیمات
 const BASE_COLOR = "#0F0B0A";
-const SPEED = 5;
+const SPEED = 7; //سرعت حرکت لکه‌ها، هرچه عدد بزرگتر باشد، حرکت بیشتر می‌شود
 const INTENSITY = 1; //شدت روشنی هر لکه
 
 type Blob = {
@@ -37,9 +37,9 @@ const BLOBS: Blob[] = [
     fadeTime: 22,
     startAt: 5,
   },
-  // سرخابی بزرگ، بالا راست
+  // یاسی بزرگ، بالا راست
   {
-    color: "#C40461",
+    color: "#9D4EDD",
     left: 88,
     top: 10,
     size: 55,
@@ -51,9 +51,9 @@ const BLOBS: Blob[] = [
     fadeTime: 28,
     startAt: 12,
   },
-  // یاسی کوچک، راست وسط
+  // سرخابی کوچک، راست وسط
   {
-    color: "#9D4EDD",
+    color: "#C40461",
     left: 72,
     top: 62,
     size: 26,
@@ -71,7 +71,7 @@ const BLOBS: Blob[] = [
     left: 46,
     top: 46,
     size: 40,
-    opacity: [0.05, 0.14],
+    opacity: [0.05, 0.20],
     scale: [0.85, 1.15],
     drift: [18, 12],
     moveTime: 38,

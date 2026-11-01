@@ -36,7 +36,7 @@ export default function PartnerCard({ name, logo }: Partner) {
           "
         />
       </div>
-      <h3
+      <p
         className="
           mt-2
           text-center text-lg font-semibold text-white
@@ -45,7 +45,7 @@ export default function PartnerCard({ name, logo }: Partner) {
         "
       >
         {name}
-      </h3>
+      </p>
     </div>
   );
 }
