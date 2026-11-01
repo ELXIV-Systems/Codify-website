@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import AnimatedBackground from "@/components/ui/AnimatedBackground";
-import {Partner} from "@/components/ui/PartnerCard";
+import { Partner } from "@/components/ui/PartnerCard";
 import PartnersSlider from "@/components/ui/PartnersSlider";
 
 export const metadata: Metadata = {
@@ -9,42 +9,167 @@ export const metadata: Metadata = {
 };
 
 const partners: Partner[] = [
-  {name: "Readers Zone", logo: "/images/readerszone.jpeg"},
-  {name: "N.Q.E.S.A", logo: "/images/nqesa.jpeg"},
-  {name: "London Educational Social & Welfare Society", logo: "/images/london-educational-social-welfare-society.jpeg"},
-  {name: "Shammama International High School", logo: "/images/shammama.jpeg"},
-]
+  { name: "Readers Zone", logo: "/images/readerszone.jpeg" },
+  { name: "N.Q.E.S.A", logo: "/images/nqesa.jpeg" },
+  {
+    name: "London Educational Social & Welfare Society",
+    logo: "/images/london-educational-social-welfare-society.jpeg",
+  },
+  { name: "Shammama International High School", logo: "/images/shammama.jpeg" },
+];
 
 export default function AboutUsUS() {
   return (
     <main
       className="
-        min-h-dvh min-w-svh pt-2 md:pt-4 wide:pt-8
+        flex flex-col overflow-x-clip
+        min-h-dvh min-w-svh
+        pt-2
+        items-center justify-start gap-4 wide:pt-8
+        md:pt-4
       "
     >
       <AnimatedBackground />
 
-      <section className="flex flex-col items-center overflow-x-clip" aria-labelledby="partners-heading">
-        <h2 className="text-4xl" id="partners-heading">Our Partners</h2>
+      <section
+        aria-labelledby="partners-heading"
+        className="
+          flex flex-col overflow-x-clip
+          items-center
+        "
+      >
+        <h2
+          id="partners-heading"
+          className="
+            text-4xl
+          "
+        >
+          Our Partners
+        </h2>
         <PartnersSlider partners={partners} />
       </section>
 
-      <section aria-labelledby="about-heading">
-        <h1 id="about-heading">About Us</h1>
-        <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
+      <section
+        aria-labelledby="about-heading"
+        className="
+          mt-2
+          text-6xl
+          wide:mt-8
+          md:mt-4
+        "
+      >
+        <h1 id="about-heading">
+          &quot;Building practical{" "}
+          <span
+            className="
+              text-[#FFC300]
+            "
+          >
+            skills
+          </span>{" "}
+          and digital proficiency for tomorrow&apos;s{" "}
+          <span
+            className="
+              text-[#FFC300]
+            "
+          >
+            global
+          </span>{" "}
+          leaders.&quot;
+        </h1>
       </section>
-      <section aria-labelledby="mission-heading">
-        <h2 id="mission-heading">Our mission</h2>
-        <p>1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20</p>
+
+      <section
+        aria-labelledby="mission-heading"
+        className="
+          mt-2
+          wide:mt-8
+          md:mt-4
+        "
+      >
+        <h2
+          id="mission-heading"
+          className="
+            text-2xl
+            wide:text-6xl
+            md:text-4xl
+          "
+        >
+          Beyond the{" "}
+          <span
+            className="
+              text-[#FFC300]
+            "
+          >
+            Classroom
+          </span>
+          :
+        </h2>
+        <p>Our Full Range of Services</p>
       </section>
+
       <section aria-labelledby="team-heading">
-        <h2 id="team-heading">Our Team</h2>
-        <p>A B C D E F G H I J K L M N O P Q R S T U V W X Y Z</p>
-        <ul>
-          <li>
+        <ul
+          className="
+            grid grid-cols-1
+            mt-2
+            gap-4 wide:mt-8
+            md:mt-4
+          "
+        >
+          <li
+            className="
+              pb-4
+              border-b border-white/30
+            "
+          >
             <article>
-              <h3>abcdefghijklmnopqrstuvwxyz</h3>
-              <p>123456789</p>
+              <h3>01 xyz</h3>
+              <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
+            </article>
+          </li>
+          <li
+            className="
+              pb-4
+              border-b border-white/30
+            "
+          >
+            <article>
+              <h3>02 xyz</h3>
+              <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
+            </article>
+          </li>
+          <li
+            className="
+              pb-4
+              border-b border-white/30
+            "
+          >
+            <article>
+              <h3>03 xyz</h3>
+              <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
+            </article>
+          </li>
+          <li
+            className="
+              pb-4
+              border-b border-white/30
+            "
+          >
+            <article>
+              <h3>04 xyz</h3>
+              <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
+            </article>
+          </li>
+          <li
+            className="
+              pb-4
+              border-b border-white/30
+            "
+          >
+            <article>
+              <h3>05 xyz</h3>
+              <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
             </article>
           </li>
         </ul>
