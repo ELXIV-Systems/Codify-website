@@ -20,160 +20,160 @@ const partners: Partner[] = [
 
 export default function AboutUsUS() {
   return (
-    <main
-      className="
-        flex flex-col overflow-x-clip
-        min-h-dvh min-w-svh
-        pt-2
-        items-center justify-start gap-4 wide:pt-8
-        md:pt-4
-      "
-    >
+    <main>
       <AnimatedBackground />
-
-      <section
-        aria-labelledby="partners-heading"
+      <div
         className="
-          flex flex-col overflow-x-clip
-          items-center
+          w-full max-w-6xl
+          mx-auto px-2
+          wide:px-8
+          md:px:4
         "
       >
-        <h2
-          id="partners-heading"
+        <section
+          aria-labelledby="partners-heading"
           className="
-            text-4xl
+            flex flex-col overflow-x-clip
+            items-center
           "
         >
-          Our Partners
-        </h2>
-        <PartnersSlider partners={partners} />
-      </section>
-
-      <section
-        aria-labelledby="about-heading"
-        className="
-          mt-2
-          text-6xl
-          wide:mt-8
-          md:mt-4
-        "
-      >
-        <h1 id="about-heading">
-          &quot;Building practical{" "}
-          <span
+          <h2
+            id="partners-heading"
             className="
-              text-[#FFC300]
+              text-4xl
             "
           >
-            skills
-          </span>{" "}
-          and digital proficiency for tomorrow&apos;s{" "}
-          <span
-            className="
-              text-[#FFC300]
-            "
-          >
-            global
-          </span>{" "}
-          leaders.&quot;
-        </h1>
-      </section>
+            Our Partners
+          </h2>
+          <PartnersSlider partners={partners} />
+        </section>
 
-      <section
-        aria-labelledby="mission-heading"
-        className="
-          mt-2
-          wide:mt-8
-          md:mt-4
-        "
-      >
-        <h2
-          id="mission-heading"
+        <section
+          aria-labelledby="about-heading"
           className="
-            text-2xl
-            wide:text-6xl
-            md:text-4xl
-          "
-        >
-          Beyond the{" "}
-          <span
-            className="
-              text-[#FFC300]
-            "
-          >
-            Classroom
-          </span>
-          :
-        </h2>
-        <p>Our Full Range of Services</p>
-      </section>
-
-      <section aria-labelledby="team-heading">
-        <ul
-          className="
-            grid grid-cols-1
             mt-2
-            gap-4 wide:mt-8
-            md:mt-4
+            text-6xl
+            wide:mt-16
+            md:mt-8
           "
         >
-          <li
+          <h1 id="about-heading">
+            &quot;Building practical{" "}
+            <span
+              className="
+                text-[#FFC300]
+              "
+            >
+              skills
+            </span>{" "}
+            and digital proficiency for tomorrow&apos;s{" "}
+            <span
+              className="
+                text-[#FFC300]
+              "
+            >
+              global
+            </span>{" "}
+            leaders.&quot;
+          </h1>
+        </section>
+
+        <section
+          aria-labelledby="mission-heading"
+          className="
+            mt-2
+            wide:mt-8
+            md:w-1/2 md:ml-auto md:mt-4
+          "
+        >
+          <h2
+            id="mission-heading"
             className="
-              pb-4
-              border-b border-white/30
+              text-2xl
+              wide:text-6xl
+              md:text-4xl
             "
           >
-            <article>
-              <h3>01 xyz</h3>
-              <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
-            </article>
-          </li>
-          <li
+            Beyond the{" "}
+            <span
+              className="
+                text-[#FFC300]
+              "
+            >
+              Classroom
+            </span>
+            :
+          </h2>
+          <p>Our Full Range of Services</p>
+        </section>
+
+        <section aria-labelledby="team-heading">
+          <ul
             className="
-              pb-4
-              border-b border-white/30
+              grid grid-cols-1
+              mt-2
+              gap-4 wide:mt-8
+              md:mt-4
             "
           >
-            <article>
-              <h3>02 xyz</h3>
-              <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
-            </article>
-          </li>
-          <li
-            className="
-              pb-4
-              border-b border-white/30
-            "
-          >
-            <article>
-              <h3>03 xyz</h3>
-              <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
-            </article>
-          </li>
-          <li
-            className="
-              pb-4
-              border-b border-white/30
-            "
-          >
-            <article>
-              <h3>04 xyz</h3>
-              <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
-            </article>
-          </li>
-          <li
-            className="
-              pb-4
-              border-b border-white/30
-            "
-          >
-            <article>
-              <h3>05 xyz</h3>
-              <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
-            </article>
-          </li>
-        </ul>
-      </section>
+            <li
+              className="
+                pb-4
+                border-b border-white/30
+              "
+            >
+              <article>
+                <h3>01 xyz</h3>
+                <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
+              </article>
+            </li>
+            <li
+              className="
+                pb-4
+                border-b border-white/30
+              "
+            >
+              <article>
+                <h3>02 xyz</h3>
+                <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
+              </article>
+            </li>
+            <li
+              className="
+                pb-4
+                border-b border-white/30
+              "
+            >
+              <article>
+                <h3>03 xyz</h3>
+                <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
+              </article>
+            </li>
+            <li
+              className="
+                pb-4
+                border-b border-white/30
+              "
+            >
+              <article>
+                <h3>04 xyz</h3>
+                <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
+              </article>
+            </li>
+            <li
+              className="
+                pb-4
+                border-b border-white/30
+              "
+            >
+              <article>
+                <h3>05 xyz</h3>
+                <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
+              </article>
+            </li>
+          </ul>
+        </section>
+      </div>
     </main>
   );
 }

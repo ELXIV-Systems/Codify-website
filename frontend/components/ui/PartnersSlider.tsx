@@ -68,7 +68,7 @@ export default function PartnersSlider({ partners }: { partners: Partner[] }) {
         w-[85%]
         mx-auto
         md:w-1/2
-        lg:w-1/4
+        wide:w-1/4
       "
     >
       <ul
