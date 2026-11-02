@@ -8,8 +8,8 @@ export type Partner = {
 export default function PartnerCard({ name, logo }: Partner) {
   const cardClass =
     "partner-card group h-full rounded-2xl border border-white/20 " +
-    "bg-white/10 p-2 md:p-4 wide:p-8 backdrop-blur-md transition duration-300 " +
-    "hover:-translate-y-1 hover:border-[#FFCC00]/70 hover:bg-[#FFCC00]/10 hover:backdrop-blur-lg";
+    "bg-white/5 p-2 md:p-4 wide:p-8 backdrop-blur-md transition duration-300 " +
+    "hover:-translate-y-1 hover:border-[#FFCC00]/60 hover:bg-[#FFCC00]/5 hover:backdrop-blur-lg";
 
   return (
     <div

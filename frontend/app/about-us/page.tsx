@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import AnimatedBackground from "@/components/ui/AnimatedBackground";
 import { Partner } from "@/components/ui/PartnerCard";
 import PartnersSlider from "@/components/ui/PartnersSlider";
+import ScrollRevealHeading from "@/components/ui/ScrollRevealHeading";
 
 export const metadata: Metadata = {
   title: "About Us | Netify Academy",
@@ -18,9 +19,16 @@ const partners: Partner[] = [
   { name: "Shammama International High School", logo: "/images/shammama.jpeg" },
 ];
 
-export default function AboutUsUS() {
+export default function AboutUS() {
   return (
-    <main>
+    <div
+      id="about"
+      className="
+        overflow-x-clip
+        w-full h-svh
+        relative
+      "
+    >
       <AnimatedBackground />
       <div
         className="
@@ -40,7 +48,10 @@ export default function AboutUsUS() {
           <h2
             id="partners-heading"
             className="
+              mt-2
               text-4xl
+              wide:mt-8
+              md:mt-4
             "
           >
             Our Partners
@@ -57,25 +68,20 @@ export default function AboutUsUS() {
             md:mt-8
           "
         >
-          <h1 id="about-heading">
-            &quot;Building practical{" "}
-            <span
-              className="
-                text-[#FFC300]
-              "
-            >
-              skills
-            </span>{" "}
-            and digital proficiency for tomorrow&apos;s{" "}
-            <span
-              className="
-                text-[#FFC300]
-              "
-            >
-              global
-            </span>{" "}
-            leaders.&quot;
-          </h1>
+          <ScrollRevealHeading
+            id="about-heading"
+            endTrigger="#about"
+            segments={[
+              { text: "“Building practical " },
+              { text: "skills", highlight: true },
+              { text: " and digital proficiency for tomorrow’s " },
+              { text: "global", highlight: true },
+              { text: " leaders.”" },
+            ]}
+            className="
+              text-6xl
+            "
+          />
         </section>
 
         <section
@@ -174,6 +180,6 @@ export default function AboutUsUS() {
           </ul>
         </section>
       </div>
-    </main>
+    </div>
   );
 }
