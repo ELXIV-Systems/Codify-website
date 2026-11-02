@@ -88,6 +88,7 @@ export default function AboutUS() {
           aria-labelledby="mission-heading"
           className="
             mt-2
+            text-right
             wide:mt-8
             md:w-1/2 md:ml-auto md:mt-4
           "
@@ -126,9 +127,10 @@ export default function AboutUS() {
               className="
                 pb-4
                 border-b border-white/30
+                group
               "
             >
-              <article>
+              <article className="group-hover:translate-x-2 transition-transform duration-300">
                 <h3>01 xyz</h3>
                 <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
               </article>
@@ -137,9 +139,10 @@ export default function AboutUS() {
               className="
                 pb-4
                 border-b border-white/30
+                group
               "
             >
-              <article>
+              <article className="group-hover:translate-x-2 transition-transform duration-300">
                 <h3>02 xyz</h3>
                 <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
               </article>
@@ -148,9 +151,10 @@ export default function AboutUS() {
               className="
                 pb-4
                 border-b border-white/30
+                group
               "
             >
-              <article>
+              <article className="group-hover:translate-x-2 transition-transform duration-300">
                 <h3>03 xyz</h3>
                 <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
               </article>
@@ -159,9 +163,10 @@ export default function AboutUS() {
               className="
                 pb-4
                 border-b border-white/30
+                group
               "
             >
-              <article>
+              <article className="group-hover:translate-x-2 transition-transform duration-300">
                 <h3>04 xyz</h3>
                 <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
               </article>
@@ -170,9 +175,10 @@ export default function AboutUS() {
               className="
                 pb-4
                 border-b border-white/30
+                group
               "
             >
-              <article>
+              <article className="group-hover:translate-x-2 transition-transform duration-300">
                 <h3>05 xyz</h3>
                 <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
               </article>
