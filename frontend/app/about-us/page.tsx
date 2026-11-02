@@ -35,27 +35,18 @@ export default function AboutUS() {
           w-full max-w-6xl
           mx-auto px-2
           wide:px-8
-          md:px:4
+          md:px-4
         "
       >
         <section
           aria-labelledby="partners-heading"
           className="
             flex flex-col overflow-x-clip
-            items-center
+            pt-4
+            wide:pt-16 items-center
+            md:pt-8
           "
         >
-          <h2
-            id="partners-heading"
-            className="
-              mt-2
-              text-4xl
-              wide:mt-8
-              md:mt-4
-            "
-          >
-            Our Partners
-          </h2>
           <PartnersSlider partners={partners} />
         </section>
 
@@ -130,7 +121,12 @@ export default function AboutUS() {
                 group
               "
             >
-              <article className="group-hover:translate-x-2 transition-transform duration-300">
+              <article
+                className="
+                  transition-transform
+                  group-hover:translate-x-2 duration-300
+                "
+              >
                 <h3>01 xyz</h3>
                 <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
               </article>
@@ -142,7 +138,12 @@ export default function AboutUS() {
                 group
               "
             >
-              <article className="group-hover:translate-x-2 transition-transform duration-300">
+              <article
+                className="
+                  transition-transform
+                  group-hover:translate-x-2 duration-300
+                "
+              >
                 <h3>02 xyz</h3>
                 <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
               </article>
@@ -154,7 +155,12 @@ export default function AboutUS() {
                 group
               "
             >
-              <article className="group-hover:translate-x-2 transition-transform duration-300">
+              <article
+                className="
+                  transition-transform
+                  group-hover:translate-x-2 duration-300
+                "
+              >
                 <h3>03 xyz</h3>
                 <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
               </article>
@@ -166,7 +172,12 @@ export default function AboutUS() {
                 group
               "
             >
-              <article className="group-hover:translate-x-2 transition-transform duration-300">
+              <article
+                className="
+                  transition-transform
+                  group-hover:translate-x-2 duration-300
+                "
+              >
                 <h3>04 xyz</h3>
                 <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
               </article>
@@ -178,7 +189,12 @@ export default function AboutUS() {
                 group
               "
             >
-              <article className="group-hover:translate-x-2 transition-transform duration-300">
+              <article
+                className="
+                  transition-transform
+                  group-hover:translate-x-2 duration-300
+                "
+              >
                 <h3>05 xyz</h3>
                 <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
               </article>
