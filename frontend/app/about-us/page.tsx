@@ -17,6 +17,7 @@ const partners: Partner[] = [
     logo: "/images/london-educational-social-welfare-society.jpeg",
   },
   { name: "Shammama International High School", logo: "/images/shammama.jpeg" },
+  { name: "Salam International High School", logo: "/images/Salam-International-High-School.jpg" },
 ];
 
 export default function AboutUS() {

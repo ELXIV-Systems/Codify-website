@@ -45,7 +45,6 @@ export default function PartnersSlider({ partners }: { partners: Partner[] }) {
         overflow-hidden
         w-[75%]
         mx-auto
-        wide:w-[60%]
         md:w-[80%]
       "
     >
@@ -63,7 +62,7 @@ export default function PartnersSlider({ partners }: { partners: Partner[] }) {
             key={partner.name}
             className="
               w-full shrink-0
-              md:w-1/3
+              md:w-1/3 wide:w-1/4
             "
           >
             <PartnerCard name={partner.name} logo={partner.logo} />
