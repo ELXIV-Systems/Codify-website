@@ -20,7 +20,7 @@ export default function PartnerCard({ name, logo }: Partner) {
       <div
         className="
           overflow-hidden
-          h-40 w-full
+          h-30 md:h-40 wide:h-60 w-full
           bg-white
           rounded-xl
           relative
@@ -38,10 +38,10 @@ export default function PartnerCard({ name, logo }: Partner) {
       </div>
       <p
         className="
-          mt-2
-          text-center text-lg font-semibold text-white
-          wide:mt-6 wide:text-2xl
-          md:mt-4 md:text-xl
+          mt-1 md:mt-2 wide:mt-3
+          text-center text-sm font-semibold text-white
+          wide:text-3xl
+          md:text-lg
         "
       >
         {name}

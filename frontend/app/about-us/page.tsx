@@ -25,15 +25,17 @@ export default function AboutUS() {
       id="about"
       className="
         overflow-x-clip
-        w-full h-svh
-        relative
+        w-full
+        px-5
+        wide:px-24 relative
+        md:px-12
       "
     >
       <AnimatedBackground />
       <div
-        className="
-          w-full max-w-6xl
-          mx-auto px-2
+        className="flex flex-col
+          min-h-svh w-full
+          px-2
           wide:px-8
           md:px-4
         "
@@ -53,10 +55,7 @@ export default function AboutUS() {
         <section
           aria-labelledby="about-heading"
           className="
-            mt-2
-            text-6xl
-            wide:mt-16
-            md:mt-8
+            my-auto pb-[12vh] wide:pb-[16vh]
           "
         >
           <ScrollRevealHeading
@@ -70,18 +69,27 @@ export default function AboutUS() {
               { text: " leaders.”" },
             ]}
             className="
-              text-6xl
+              text-3xl md:text-6xl wide:text-9xl
             "
           />
         </section>
+      </div>
 
+      <div
+        className="
+          min-h-svh w-full max-w-6xl
+          mx-auto px-2
+          wide:px-8
+          md:px-4
+        "
+      >
         <section
           aria-labelledby="mission-heading"
           className="
-            mt-2
+            mt-2 pt-4
             text-right
-            wide:mt-8
-            md:w-1/2 md:ml-auto md:mt-4
+            wide:pt-16 wide:mt-8
+            md:w-1/2 md:pt-8 md:ml-auto md:mt-4
           "
         >
           <h2
