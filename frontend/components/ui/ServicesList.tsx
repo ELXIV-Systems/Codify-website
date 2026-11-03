@@ -24,7 +24,7 @@ export default function ServicesList({ items }: Props) {
         {items.map((item, index) => {
           const isActive = activeIndex === index;
           const isDimmed = activeIndex !== null && !isActive;
-
+          const [number, ...words] = item.title.split(" ");
           return (
             <li
               onMouseEnter={() => setActiveIndex(index)}
@@ -44,18 +44,26 @@ export default function ServicesList({ items }: Props) {
               >
                 <h3
                   className="
-                    text-2xl
-                    wide:text-6xl
-                    md:text-4xl
+                    text-3xl font-bold
+                    wide:text-9xl
+                    md:text-6xl
                   "
                 >
-                  {item.title}
+                  <span
+                    className="
+                      text-transparent
+                      [-webkit-text-stroke:1px_#FFC300]
+                    "
+                  >
+                    {number}
+                  </span>{" "}
+                  {words.join(" ")}
                 </h3>
                 <p
                   className="
                     text-sm
-                    wide:text-2xl
-                    md:text-lg
+                    wide:text-6xl
+                    md:text-4xl
                   "
                 >
                   {item.description}
@@ -66,6 +74,7 @@ export default function ServicesList({ items }: Props) {
         })}
       </ul>
       <FloatingImage
+        visible={activeIndex !== null}
         src={activeIndex !== null ? items[activeIndex].image : null}
       />
     </>

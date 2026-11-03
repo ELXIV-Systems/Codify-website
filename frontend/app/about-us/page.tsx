@@ -19,7 +19,10 @@ const partners: Partner[] = [
     logo: "/images/london-educational-social-welfare-society.jpeg",
   },
   { name: "Shammama International High School", logo: "/images/shammama.jpeg" },
-  { name: "Salam International High School", logo: "/images/Salam-International-High-School.jpg" },
+  {
+    name: "Salam International High School",
+    logo: "/images/Salam-International-High-School.jpg",
+  },
 ];
 
 export default function AboutUS() {
@@ -36,7 +39,8 @@ export default function AboutUS() {
     >
       <AnimatedBackground />
       <div
-        className="flex flex-col
+        className="
+          flex flex-col
           min-h-svh w-full
           px-2
           wide:px-8
@@ -58,7 +62,8 @@ export default function AboutUS() {
         <section
           aria-labelledby="about-heading"
           className="
-            my-auto pb-[12vh] wide:pb-[16vh]
+            my-auto pb-[12vh]
+            wide:pb-[16vh]
           "
         >
           <ScrollRevealHeading
@@ -72,7 +77,9 @@ export default function AboutUS() {
               { text: " leaders.”" },
             ]}
             className="
-              text-3xl md:text-6xl wide:text-9xl
+              text-3xl
+              wide:text-9xl
+              md:text-6xl
             "
           />
         </section>
@@ -89,18 +96,18 @@ export default function AboutUS() {
         <section
           aria-labelledby="mission-heading"
           className="
-            mt-2 pt-4
-            text-right
+            mt-2 pt-4 w-fit ml-auto
+            text-left
             wide:pt-16 wide:mt-8
-            md:w-1/2 md:pt-8 md:ml-auto md:mt-4
+            md:pt-8 md:mt-4
           "
         >
           <h2
             id="mission-heading"
             className="
               text-2xl
-              wide:text-6xl
-              md:text-4xl
+              wide:text-8xl
+              md:text-6xl
             "
           >
             Beyond the{" "}
@@ -113,10 +120,18 @@ export default function AboutUS() {
             </span>
             :
           </h2>
-          <p>Our Full Range of Services</p>
+          <p
+            className="
+              text-sm
+              wide:text-3xl
+              md:text-xl
+            "
+          >
+            Our Full Range of Services
+          </p>
         </section>
 
-        <section aria-labelledby="team-heading">
+        <section aria-labelledby="team-heading" className="mt-2 pt-4 wide:mt-8 wide:pt-16 md:mt-4 md:pt-8">
           <ServicesList items={services} />
         </section>
       </div>
