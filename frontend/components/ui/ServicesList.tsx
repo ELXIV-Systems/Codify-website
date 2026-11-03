@@ -44,9 +44,9 @@ export default function ServicesList({ items }: Props) {
               >
                 <h3
                   className="
-                    text-3xl font-bold
-                    wide:text-9xl
-                    md:text-6xl
+                    text-2xl font-bold
+                    wide:text-7xl
+                    md:text-4xl
                   "
                 >
                   <span

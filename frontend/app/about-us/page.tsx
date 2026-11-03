@@ -106,8 +106,8 @@ export default function AboutUS() {
             id="mission-heading"
             className="
               text-2xl
-              wide:text-8xl
-              md:text-6xl
+              wide:text-6xl
+              md:text-5xl
             "
           >
             Beyond the{" "}
@@ -131,7 +131,7 @@ export default function AboutUS() {
           </p>
         </section>
 
-        <section aria-labelledby="team-heading" className="mt-2 pt-4 wide:mt-8 wide:pt-16 md:mt-4 md:pt-8">
+        <section aria-labelledby="team-heading" className="mt-2 pt-2 wide:mt-8 wide:pt-8 md:mt-4 md:pt-4">
           <ServicesList items={services} />
         </section>
       </div>

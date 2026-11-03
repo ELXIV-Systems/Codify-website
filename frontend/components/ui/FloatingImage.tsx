@@ -88,8 +88,8 @@ export default function FloatingImage({ src, visible }: Props) {
         z-50 overflow-hidden
         h-52 w-52
         pointer-events-none
-        fixed top-0 left-0 wide:h-220 wide:w-220 invisible
-        md:h-120 md:w-120
+        fixed top-0 left-0 wide:h-180 wide:w-180 invisible
+        md:h-90 md:w-90
       "
     >
       {shownSrc && (
