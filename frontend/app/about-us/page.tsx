@@ -3,6 +3,8 @@ import AnimatedBackground from "@/components/ui/AnimatedBackground";
 import { Partner } from "@/components/ui/PartnerCard";
 import PartnersSlider from "@/components/ui/PartnersSlider";
 import ScrollRevealHeading from "@/components/ui/ScrollRevealHeading";
+import ServicesList from "@/components/ui/ServicesList";
+import { services } from "@/data/services";
 
 export const metadata: Metadata = {
   title: "About Us | Netify Academy",
@@ -78,10 +80,10 @@ export default function AboutUS() {
 
       <div
         className="
-          min-h-svh w-full max-w-6xl
-          mx-auto px-2
-          wide:px-8
-          md:px-4
+          min-h-svh w-full
+          px-2
+          wide:px-24
+          md:px-12
         "
       >
         <section
@@ -115,100 +117,7 @@ export default function AboutUS() {
         </section>
 
         <section aria-labelledby="team-heading">
-          <ul
-            className="
-              grid grid-cols-1
-              mt-2
-              gap-4 wide:mt-8
-              md:mt-4
-            "
-          >
-            <li
-              className="
-                pb-4
-                border-b border-white/30
-                group
-              "
-            >
-              <article
-                className="
-                  transition-transform
-                  group-hover:translate-x-2 duration-300
-                "
-              >
-                <h3>01 xyz</h3>
-                <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
-              </article>
-            </li>
-            <li
-              className="
-                pb-4
-                border-b border-white/30
-                group
-              "
-            >
-              <article
-                className="
-                  transition-transform
-                  group-hover:translate-x-2 duration-300
-                "
-              >
-                <h3>02 xyz</h3>
-                <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
-              </article>
-            </li>
-            <li
-              className="
-                pb-4
-                border-b border-white/30
-                group
-              "
-            >
-              <article
-                className="
-                  transition-transform
-                  group-hover:translate-x-2 duration-300
-                "
-              >
-                <h3>03 xyz</h3>
-                <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
-              </article>
-            </li>
-            <li
-              className="
-                pb-4
-                border-b border-white/30
-                group
-              "
-            >
-              <article
-                className="
-                  transition-transform
-                  group-hover:translate-x-2 duration-300
-                "
-              >
-                <h3>04 xyz</h3>
-                <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
-              </article>
-            </li>
-            <li
-              className="
-                pb-4
-                border-b border-white/30
-                group
-              "
-            >
-              <article
-                className="
-                  transition-transform
-                  group-hover:translate-x-2 duration-300
-                "
-              >
-                <h3>05 xyz</h3>
-                <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
-              </article>
-            </li>
-          </ul>
+          <ServicesList items={services} />
         </section>
       </div>
     </div>
