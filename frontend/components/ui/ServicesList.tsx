@@ -32,6 +32,7 @@ export default function ServicesList({ items }: Props) {
               className="
                 pb-4
                 border-b border-white/30
+                group
               "
             >
               <article
@@ -62,7 +63,8 @@ export default function ServicesList({ items }: Props) {
                 <p
                   className="
                     text-sm
-                    wide:text-5xl
+                    opacity-0 transition-opacity
+                    group-hover:opacity-100 duration-500 ease-out wide:text-5xl
                     md:text-2xl
                   "
                 >
