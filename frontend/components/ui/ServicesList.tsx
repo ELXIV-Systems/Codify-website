@@ -36,7 +36,7 @@ export default function ServicesList({ items }: Props) {
               "
             >
               <article
-                className={`
+                className={`text-white
                   transition-all
                   duration-500 ease-out
                   ${isActive ? "translate-x-4" : ""}
@@ -62,7 +62,9 @@ export default function ServicesList({ items }: Props) {
                 </h3>
                 <p
                   className="
-                    text-sm
+                    text-sm pt-2
+                    wide:pt-6
+                    md:pt-4
                     opacity-0 transition-opacity
                     group-hover:opacity-100 duration-500 ease-out wide:text-5xl
                     md:text-2xl

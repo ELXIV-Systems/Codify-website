@@ -1,43 +1,47 @@
 "use client";
 import PartnerCard, { Partner } from "./PartnerCard";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
 
+const SPEED = 60;
+
 export default function PartnersSlider({ partners }: { partners: Partner[] }) {
-  const itemsRef = useRef<(HTMLLIElement | null)[]>([]);
   const ulRef = useRef<HTMLUListElement>(null);
-  const busyRef = useRef(false);
-  const [start, setStart] = useState(0);
-
-  const ordered = partners.map(
-    (_, i) => partners[(start + i) % partners.length],
-  );
-
-  useLayoutEffect(() => {
-    gsap.set(ulRef.current, { x: 0 });
-  }, [start]);
-
-  const goTo = useCallback(() => {
-    if (busyRef.current) return;
-    busyRef.current = true;
-
-    const width = itemsRef.current[0]?.offsetWidth ?? 0;
-
-    gsap.to(ulRef.current, {
-      x: -width,
-      duration: 1,
-      ease: "power3.out",
-      onComplete: () => {
-        setStart((s) => (s + 1) % partners.length);
-        busyRef.current = false;
-      },
-    });
-  }, [partners.length]);
+  const groupRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const id = setInterval(goTo, 3000);
-    return () => clearInterval(id);
-  }, [goTo]);
+    const ul = ulRef.current;
+    const group = groupRef.current;
+    if (!ul || !group) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let tween: gsap.core.Tween | null = null;
+
+    const build = () => {
+      tween?.kill();
+      gsap.set(ul, { x: 0 });
+      const width = group.offsetWidth;
+      if (!width) return;
+
+      tween = gsap.to(ul, {
+        x: -width, 
+        duration: width / SPEED, 
+        ease: "none", 
+        repeat: -1, 
+      });
+    };
+
+    build();
+
+    const observer = new ResizeObserver(build);
+    observer.observe(group);
+
+    return () => {
+      observer.disconnect();
+      tween?.kill();
+    };
+  }, [partners.length]);
 
   return (
     <div
@@ -51,22 +55,30 @@ export default function PartnersSlider({ partners }: { partners: Partner[] }) {
       <ul
         ref={ulRef}
         className="
-          flex
+          flex w-max
         "
       >
-        {ordered.map((partner, i) => (
-          <li
-            ref={(el) => {
-              itemsRef.current[i] = el;
-            }}
-            key={partner.name}
+        {[0, 1].map((copy) => (
+          <div
+            key={copy}
+            ref={copy === 0 ? groupRef : undefined}
+            aria-hidden={copy === 1}
             className="
-              w-full shrink-0
-              md:w-1/3 wide:w-1/4
+              flex shrink-0
             "
           >
-            <PartnerCard name={partner.name} logo={partner.logo} />
-          </li>
+            {partners.map((partner) => (
+              <li
+                key={`${copy}-${partner.name}`}
+                className="
+                  w-[75vw] shrink-0
+                  md:w-[26.7vw] wide:w-[20vw]
+                "
+              >
+                <PartnerCard name={partner.name} logo={partner.logo} />
+              </li>
+            ))}
+          </div>
         ))}
       </ul>
     </div>

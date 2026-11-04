@@ -74,7 +74,7 @@ export default function FloatingImage({ src, visible }: Props) {
     });
 
     gsap.to(box, {
-      borderRadius: visible ? "0%" : "50%",
+      borderRadius: visible ? "7%" : "50%",
       duration: 0.5,
       ease: "power1.inOut",
       overwrite: "auto",
