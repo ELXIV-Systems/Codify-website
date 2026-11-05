@@ -88,7 +88,7 @@ export default function ScrollRevealHeading({
       id={id}
       aria-label={fullText}
       className={`
-        text-white/30
+        text-white/30 md:leading-[1.1xl] md:mt-24 wide:leading-[1.3] wide:mt-32
         ${CENTER_TEXT ? "text-center" : ""}
         ${className}
       `}

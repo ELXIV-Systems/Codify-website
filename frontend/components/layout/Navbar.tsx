@@ -4,7 +4,6 @@ import Link from "next/link";
 import React from "react";
 
 const links = [
-  // { label: "About Us", href: "/about-us" },
   { label: "Contact Us", href: "#contact" },
   { label: "Location", href: "#location" },
 ];
@@ -55,7 +54,7 @@ export default function Navbar() {
         bg-linear-to-r from-[#C40461]/20 via-[#FFCC00]/20 to-[#C40461]/20
         rounded-full border border-white/20
         shadow-lg transition-all
-        relative items-center gap-5 backdrop-blur-[2px] duration-100 wide:gap-12 wide:px-16 wide:text-2xl
+        relative items-center gap-5 backdrop-blur-[2px] duration-100 wide:gap-12 wide:px-18 wide:text-3xl
         md:px-12 md:text-lg md:gap-8 md:py-2
       "
     >

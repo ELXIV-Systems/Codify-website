@@ -10,9 +10,9 @@ import CardStack from "../ui/CardStack";
 import LoadingPage from "../ui/LoadingPage";
 
 export default function HeroV2() {
-  const [loaded, setLoaded] = useState(false); // پایان اسپلش اسکرین
-  const [wordmarkDone, setWordmarkDone] = useState(false); // پایان انیمیشن نتفای
-  const [netifyStarted, setNetifyStarted] = useState(false); // پایین آمدن منو
+  const [loaded, setLoaded] = useState(false);
+  const [wordmarkDone, setWordmarkDone] = useState(false);
+  const [netifyStarted, setNetifyStarted] = useState(false);
 
   const headerRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -107,7 +107,7 @@ export default function HeroV2() {
             height={4597}
             className="
               h-auto w-8
-              shrink-0 wide:w-14
+              shrink-0 wide:w-16
               md:w-10
             "
           />
@@ -119,7 +119,7 @@ export default function HeroV2() {
             z-20 flex flex-col
             px-5
             opacity-0
-            absolute inset-x-0 top-[48%] -translate-y-1/2 items-start gap-8 portrait:relative portrait:top-auto portrait:translate-y-0 portrait:mt-auto landscape:flex-row landscape:items-center landscape:justify-between landscape:gap-6 portrait:pb-8 wide:px-24
+            absolute inset-x-0 top-[40%] md:top-[46%] -translate-y-1/2 items-start gap-8 portrait:relative portrait:top-auto portrait:translate-y-0 portrait:mt-auto landscape:flex-row landscape:items-center landscape:justify-between landscape:gap-6 portrait:pb-8 wide:px-24
             md:px-12
           "
         >
@@ -144,7 +144,7 @@ export default function HeroV2() {
           "
         >
           {netifyStarted ? (
-            <AnimatedNetify onTypingComplete={() => setWordmarkDone(true)} />
+            <AnimatedNetify  onTypingComplete={() => setWordmarkDone(true)} />
           ) : (
             <span
               aria-hidden

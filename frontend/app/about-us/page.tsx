@@ -79,7 +79,7 @@ export default function AboutUS() {
             className="
               text-3xl
               wide:text-9xl
-              md:text-6xl
+              md:text-8xl
             "
           />
         </section>

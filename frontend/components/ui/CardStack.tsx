@@ -19,104 +19,104 @@ export const DEFAULTS = {
   // اندازهٔ کارت
   size: {
     landscape: {
-      width: "clamp(10rem, 15vw, 20rem)", // عرض کارت در حالت افقی
-      height: "clamp(9rem, 24vh, 16rem)", // ارتفاع کارت در حالت افقی
+      width: "clamp(10rem, 15vw, 20rem)",
+      height: "clamp(9rem, 24vh, 16rem)",
     },
     portrait: {
-      width: "min(71.875vw, 28.75rem)", // عرض کارت در حالت عمودی (موبایل)
-      height: "clamp(4.59rem, 15.3vh, 9.945rem)", // ارتفاع کارت در حالت عمودی
+      width: "min(71.875vw, 28.75rem)",
+      height: "clamp(4.59rem, 15.3vh, 9.945rem)",
     },
     radius: 24,
   },
 
   // اندازه‌های داخل کارت
   content: {
-    scale: 1, // ضریب کلی اندازهٔ فونت عدد و برچسب در حالت افقی (۱ = بدون تغییر)
-    scalePortrait: 0.7, // ضریب کلی اندازهٔ فونت عدد و برچسب در حالت عمودی (موبایل)
-    valueSize: 0.34, // اندازهٔ فونت عدد
-    valueSizeByWidth: 0.2, // حداکثر اندازهٔ فونت عدد
-    valueFont: "var(--font-heading, var(--font-poppins))", // فونت عدد
-    valueWeight: 700, // ضخامت فونت عدد
-    valueColor: "#FFCC00E6", // رنگ عدد
-    labelSize: 1.2, // اندازهٔ فونت برچسب
-    labelSizeByWidth: 0.085, // حداکثر فونت برچسب
-    labelTracking: 0.04, // فاصلهٔ بین حروف برچسب (em)
-    labelUppercase: true, // true = حروف بزرگ (فقط برای برچسب‌های کوتاه مناسب است)
-    labelColor: "rgba(255, 255, 255, 0.9)", // رنگ برچسب
-    padding: 0.08, // فاصلهٔ داخلی کارت
-    ruleWidth: 0.8, // عرض خط تزئینی، ضریبی از ارتفاع کارت
-    ruleThickness: 2, // ضخامت خط تزئینی، بر حسب پیکسل
-    gap: 0.04, // فاصلهٔ خط و برچسب، ضریبی از ارتفاع کارت
-    accentColor: "#C40461", // رنگ خط تزئینی
+    scale: 1,
+    scalePortrait: 0.7,
+    valueSize: 0.34,
+    valueSizeByWidth: 0.2,
+    valueFont: "var(--font-heading, var(--font-poppins))",
+    valueWeight: 700,
+    valueColor: "#FFCC00E6",
+    labelSize: 1.2,
+    labelSizeByWidth: 0.085,
+    labelTracking: 0.04,
+    labelUppercase: true,
+    labelColor: "rgba(255, 255, 255, 0.9)",
+    padding: 0.08,
+    ruleWidth: 0.8,
+    ruleThickness: 2,
+    gap: 0.04,
+    accentColor: "#C40461",
   },
 
   //  ظاهر شیشه‌ای
   glass: {
-    blur: 2, // میزان تاری پشت شیشه (پیکسل). اگر گوشی فریم از دست داد، کمترش کن
-    saturate: 1, // پررنگ‌تر شدن رنگ‌های پشت شیشه
-    tintTop: "rgba(42, 7, 22, 0.62)", // رنگ شیشه در بالا (آلفای بیشتر = کم‌شفاف‌تر)
-    tintBottom: "rgba(12, 4, 8, 0.72)", // رنگ شیشه در پایین
-    light: "rgba(196, 4, 97, 0.50)", // نور سرخابی از گوشهٔ بالا-چپ
-    borderColor: "rgba(255, 255, 255, 0.20)", // رنگ حاشیهٔ کارت
-    highlight: "rgba(255, 255, 255, 0.5)", // خط نازک روشن لبهٔ بالای کارت
+    blur: 2,
+    saturate: 1,
+    tintTop: "rgba(42, 7, 22, 0.62)",
+    tintBottom: "rgba(12, 4, 8, 0.72)",
+    light: "rgba(196, 4, 97, 0.50)",
+    borderColor: "rgba(255, 255, 255, 0.20)",
+    highlight: "rgba(255, 255, 255, 0.5)",
     shadow:
-      "0 24px 48px -16px rgba(0, 0, 0, 0.8), 0 8px 16px -8px rgba(0, 0, 0, 0.6)", // سایهٔ کارت
+      "0 24px 48px -16px rgba(0, 0, 0, 0.8), 0 8px 16px -8px rgba(0, 0, 0, 0.6)",
     background:
-      "linear-gradient(to right in oklab, rgba(196, 4, 97, 0.2), rgba(255, 204, 0, 0.2), rgba(196, 4, 97, 0.2))", // پس‌زمینهٔ دلخواه (اگر خالی باشد از tintTop و tintBottom و light استفاده می‌شود)
+      "linear-gradient(to right in oklab, rgba(196, 4, 97, 0.2), rgba(255, 204, 0, 0.2), rgba(196, 4, 97, 0.2))",
   },
 
   //  کارت‌های پشت کارت جلو
   stack: {
-    peekVisible: 0.3, // مقدار بیرون بودن لبهٔ کارت بعدی زیر کارت جلو (ضریبی از ارتفاع کارت)
-    peekScale: 0.95, // اندازهٔ کارت‌های پشتی (کوچک‌تر = عمق بیشتر)
-    peekOverlap: 0.02, // میزان رفتن نوار لبه به زیر کارت جلو (ضریبی از ارتفاع کارت)
-    revealFrom: 0.96, // کارت بعد از کارت پشتی با این اندازه شروع به بزرگ شدن می‌کند
+    peekVisible: 0.3,
+    peekScale: 0.95,
+    peekOverlap: 0.02,
+    revealFrom: 0.96,
   },
 
   //  زمان‌بندی
   timing: {
-    hold: 3, // مدت ماندن کارت جلو
-    duration: 2, // مدت یک جابه‌جایی
+    hold: 3,
+    duration: 2,
   },
 
   // حرکت یک جابه‌جایی
   motion: {
-    ease: "power3.inOut", //  نرمی حرکت. "sine.inOut" نرم‌تر و "expo.inOut" نمایشی‌تر است
-    dip: 0.6, // میزان پایین رفتن کارت ورودی در مسیرش (ضریبی از ارتفاع کارت)
-    rise: 0.6, // میزان بالا رفتن کارت خروجی در مسیرش (ضریبی از ارتفاع کارت)
-    lift: 0.6, // میزان نزدیک و دور شدن کارت‌ها از بیننده (ضریبی از ارتفاع کارت)
-    tiltIncoming: -12, // چرخش کارت ورودی در وسط حرکت (منفی = لبهٔ بالا به سمت بیننده)
-    tiltOutgoing: 12, // چرخش کارت خروجی در وسط حرکت
-    swapAt: 0.5, // لحظه‌ای که کارت ورودی جلوتر از کارت خروجی قرار می‌گیرد (۰ تا ۱)
-    clipOpenFrom: 0.01, // شروع باز شدن کارت ورودی از حالت نوار (۰ تا ۱)
-    clipOpenTo: 0.18, // پایان باز شدن کارت ورودی از حالت نوار (۰ تا ۱)
-    clipCloseFrom: 0.7, // شروع جمع شدن کارت خروجی به حالت نوار (۰ تا ۱)
-    contentFadeInFrom: 0.0, // لحظهٔ شروع ظاهر شدن نوشتهٔ کارت ورودی
-    contentFadeOutTo: 0.99, // لحظه‌ای که نوشتهٔ کارت خروجی کاملاً محو شده است
-    dipPortrait: 0.2, // میزان پایین رفتن کارت ورودی در حالت عمودی (موبایل)
-    risePortrait: 0.2, // میزان بالا رفتن کارت خروجی در حالت عمودی (موبایل)
+    ease: "power3.inOut",
+    dip: 0.6,
+    rise: 0.6,
+    lift: 0.6,
+    tiltIncoming: -12,
+    tiltOutgoing: 12,
+    swapAt: 0.5,
+    clipOpenFrom: 0.01,
+    clipOpenTo: 0.18,
+    clipCloseFrom: 0.7,
+    contentFadeInFrom: 0.0,
+    contentFadeOutTo: 0.99,
+    dipPortrait: 0.2,
+    risePortrait: 0.2,
   },
 
   //  دوربین سه‌بعدی
-  perspective: 1400, // پیکسل. کمتر = سه‌بعدی‌تر
-  perspectiveOrigin: "50% 50%", // نقطهٔ دید دوربین
+  perspective: 1400,
+  perspectiveOrigin: "50% 50%",
 
   //  ظاهر شدن اولیه
   intro: {
-    enabled: true, // روشن یا خاموش کردن انیمیشن ورود
-    delay: 0.3, // تأخیر شروع
-    duration: 0.9, // مدت ورود
-    offset: 0.12, // کارت‌ها از این فاصله پایین‌تر بالا می‌آیند (ضریبی از ارتفاع کارت)
-    stagger: 0.25, // تأخیر ورود کارت دوم
+    enabled: true,
+    delay: 0.3,
+    duration: 0.9,
+    offset: 0.12,
+    stagger: 0.25,
   },
 
   //  رفتار
   behavior: {
-    pauseOnHover: true, // با قرار گرفتن ماوس روی کارت‌ها، جابه‌جایی بعدی منتظر می‌ماند
-    pauseOffscreen: true, // وقتی کارت‌ها از دید خارج‌اند، جابه‌جایی انجام نمی‌شود
-    clickToAdvance: true, // با کلیک روی کارت‌ها، فوراً جابه‌جا شود
-    respectReducedMotion: true, // اگر کاربر کاهش حرکت خواسته باشد، جابه‌جایی به محو شدن ساده تبدیل می‌شود
-    rebuildOnResize: true, // با تغییر اندازهٔ صفحه، همه‌چیز دوباره محاسبه شود
+    pauseOnHover: true,
+    pauseOffscreen: true,
+    clickToAdvance: true,
+    respectReducedMotion: true,
+    rebuildOnResize: true,
   },
 };
 
@@ -166,14 +166,14 @@ const smooth = (a: number, b: number, x: number) => {
 type State = {
   y: number;
   z: number;
-  s: number; // scale
-  rx: number; // rotationX
-  clip: number; // px cut from the top of the card (0 = whole card)
-  a: number; // card opacity
-  c: number; // text opacity
+  s: number;
+  rx: number;
+  clip: number;
+  a: number;
+  c: number;
 };
 
-const CLIP_MARGIN = 80; // keeps the shadow visible outside the clip box
+const CLIP_MARGIN = 80;
 
 export default function CardStack({
   items = DEFAULT_ITEMS,
@@ -215,8 +215,6 @@ export default function CardStack({
       cfg.behavior.respectReducedMotion &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // Motion settings are read at the start of every swap, so rotating the
-    // phone applies the right (portrait / landscape) values without a reload.
     const getMotion = () => {
       const portrait = window.matchMedia("(orientation: portrait)").matches;
       const base = {
@@ -224,7 +222,7 @@ export default function CardStack({
         dip: portrait ? cfg.motion.dipPortrait : cfg.motion.dip,
         rise: portrait ? cfg.motion.risePortrait : cfg.motion.rise,
       };
-      // With reduced motion the swap becomes a simple crossfade.
+
       return reduce
         ? {
             ...base,
@@ -253,10 +251,9 @@ export default function CardStack({
 
     let H = 0;
     let W = 0;
-    let off = 0; // vertical offset of the cards behind
-    let clipPeek = 0; // top cut that leaves only the visible strip
+    let off = 0;
+    let clipPeek = 0;
 
-    /* ---------- Measure once (never per frame) ---------- */
     const measure = () => {
       H = slots[0].offsetHeight;
       W = slots[0].offsetWidth;
@@ -271,7 +268,6 @@ export default function CardStack({
     const clipFor = (top: number) =>
       `inset(${top > 0.01 ? top : -CLIP_MARGIN}px -${CLIP_MARGIN}px -${CLIP_MARGIN}px -${CLIP_MARGIN}px)`;
 
-    /* ---------- Write one card state ---------- */
     const put = (k: number, st: State) => {
       gsap.set(slots[k], {
         y: st.y,
@@ -304,7 +300,6 @@ export default function CardStack({
       c: 0,
     });
 
-    /* ---------- Resting layout ---------- */
     const applyRest = () => {
       order.forEach((k, p) => {
         put(k, p === 0 ? frontState() : behindState(p === 1));
@@ -453,7 +448,6 @@ export default function CardStack({
       }
     };
 
-    /* ---------- Interaction ---------- */
     const canHover = window.matchMedia("(hover: hover)").matches;
     const onEnter = () => {
       hover = true;
@@ -519,19 +513,33 @@ export default function CardStack({
     };
   }, [cfg, count]);
 
-  /* ---------- Render ---------- */
   const g = cfg.glass;
   const c = cfg.content;
   const L = cfg.size.landscape;
-  const P = cfg.size.portrait ?? L; // falls back to the landscape size if portrait is missing
+  const P = cfg.size.portrait ?? L;
 
-  // --cs-w / --cs-h: card size, --cs-k: overall font scale (switches with orientation)
   const css = `
-    .netify-card-stack{--cs-w:${L.width};--cs-h:${L.height};--cs-k:${c.scale};}
-    @media (orientation: portrait){
-      .netify-card-stack{--cs-w:${P.width};--cs-h:${P.height};--cs-k:${c.scalePortrait};}
+  .netify-card-stack {
+    --cs-w: ${L.width};
+    --cs-h: ${L.height};
+    --cs-k: ${c.scale};
+  }
+
+  @media (orientation: portrait) {
+    .netify-card-stack {
+      --cs-w: ${P.width};
+      --cs-h: ${P.height};
+      --cs-k: ${c.scalePortrait};
     }
-  `;
+  }
+
+  @media (min-width: 2400px) and (orientation: landscape) {
+    .netify-card-stack {
+      --cs-w: clamp(12.75rem, 19.125vw, 25.5rem);
+      --cs-h: clamp(11.475rem, 30.6vh, 20.4rem);
+    }
+  }
+`;
 
   const surfaceStyle: CSSProperties = {
     borderRadius: cfg.size.radius,

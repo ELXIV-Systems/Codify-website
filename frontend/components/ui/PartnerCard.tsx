@@ -10,11 +10,11 @@ export default function PartnerCard({ name, logo }: Partner) {
     <div
       className={`
         h-full
-        p-2
+        p-1
         bg-white/5
         rounded-2xl border border-white/20
-        wide:p-8 backdrop-blur-md transition duration-300 partner-card group hover:border-[#FFCC00]/60 hover:bg-[#FFCC00]/5 hover:backdrop-blur-lg
-        md:p-4
+        wide:p-3 backdrop-blur-md transition duration-300 partner-card group hover:border-[#FFCC00]/60 hover:bg-[#FFCC00]/5 hover:backdrop-blur-lg
+        md:p-2
       `}
     >
       <div
@@ -23,8 +23,8 @@ export default function PartnerCard({ name, logo }: Partner) {
           h-30 w-full
           bg-white
           rounded-xl
-          wide:h-60 relative
-          md:h-35
+          wide:h-50 relative
+          md:h-40
         "
       >
         <Image

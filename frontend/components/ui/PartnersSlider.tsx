@@ -69,7 +69,7 @@ export default function PartnersSlider({ partners }: { partners: Partner[] }) {
             {partners.map((partner) => (
               <li
                 key={`${copy}-${partner.name}`}
-                className="mx-1 md:mx-2 wide:mx-3
+                className="mx-1 wide:mx-2
                   w-[75vw] shrink-0
                   md:w-[26.7vw] wide:w-[20vw]
                 "

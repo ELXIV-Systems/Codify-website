@@ -63,7 +63,7 @@ export default function LoadingPage({
           src="/images/netify-logo.png"
           alt="Netify logo for splash loading"
           className="
-            w-[20vw] h-auto
+          w-[40vw] md:w-[17vw] wide:w-[12vw] h-auto
           "
         />
 
@@ -77,7 +77,7 @@ export default function LoadingPage({
         >
           <div
             className="
-              w-[30vw]
+              w-[80vw] md:w-[70vw] wide:w-[60vw]
               relative
             "
           >
@@ -121,9 +121,9 @@ export default function LoadingPage({
         </div>
         <span
           className="
-            text-2xl text-white/90
-            absolute right-2 bottom-2 wide:text-9xl
-            md:text-6xl
+            text-6xl text-white/90
+            absolute right-4 bottom-4 md:right-5 md:bottom-5 wide:right-6 wide:bottom-6 wide:text-[250px]
+            md:text-[150px]
           "
         >
           {progress}%
