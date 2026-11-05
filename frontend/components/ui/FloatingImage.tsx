@@ -97,7 +97,7 @@ export default function FloatingImage({ src, visible }: Props) {
           src={shownSrc}
           alt=""
           fill
-          sizes="400px"
+          sizes="450px"
           className="
             object-cover
           "
