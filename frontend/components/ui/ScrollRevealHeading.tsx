@@ -7,7 +7,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 
 const CENTER_TEXT = true;
-const BREAK_WORD = "and"; 
+const BREAK_WORD = "and";
+const BREAK_WORD_TWO = "for";
 const WHITE_LIT = "rgba(255, 255, 255, 0.95)";
 const GOLD_LIT = "#FFC300";
 
@@ -38,7 +39,9 @@ export default function ScrollRevealHeading({
   const fullText = segments.map((s) => s.text).join("");
 
   const match = new RegExp(`\\b${BREAK_WORD}\\b`, "i").exec(fullText);
+  const matchTwo = new RegExp(`\\b${BREAK_WORD_TWO}\\b`, "i").exec(fullText);
   const breakIndex = match ? match.index + match[0].length : -1;
+  const breakIndexTwo = matchTwo ? matchTwo.index + matchTwo[0].length : -1;
 
   let offset = 0;
 
@@ -96,6 +99,7 @@ export default function ScrollRevealHeading({
           return (
             <Fragment key={`${s}-${i}`}>
               {globalIndex === breakIndex && <br aria-hidden="true" />}
+              {globalIndex === breakIndexTwo && <br aria-hidden="true" />}
               <span
                 data-letter
                 data-lit={seg.highlight ? GOLD_LIT : WHITE_LIT}

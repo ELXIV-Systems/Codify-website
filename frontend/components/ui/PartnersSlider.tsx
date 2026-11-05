@@ -3,7 +3,7 @@ import PartnerCard, { Partner } from "./PartnerCard";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 
-const SPEED = 60;
+const SPEED = 50;
 
 export default function PartnersSlider({ partners }: { partners: Partner[] }) {
   const ulRef = useRef<HTMLUListElement>(null);
@@ -47,9 +47,8 @@ export default function PartnersSlider({ partners }: { partners: Partner[] }) {
     <div
       className="
         overflow-hidden
-        w-[75%]
+        w-[96%]
         mx-auto
-        md:w-[80%]
       "
     >
       <ul
@@ -70,7 +69,7 @@ export default function PartnersSlider({ partners }: { partners: Partner[] }) {
             {partners.map((partner) => (
               <li
                 key={`${copy}-${partner.name}`}
-                className="
+                className="mx-1 md:mx-2 wide:mx-3
                   w-[75vw] shrink-0
                   md:w-[26.7vw] wide:w-[20vw]
                 "

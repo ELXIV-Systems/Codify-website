@@ -6,24 +6,25 @@ export type Partner = {
 };
 
 export default function PartnerCard({ name, logo }: Partner) {
-  const cardClass =
-    "partner-card group h-full rounded-2xl border border-white/20" +
-    "bg-white/5 p-2 md:p-4 wide:p-8 backdrop-blur-md transition duration-300 " +
-    "hover:border-[#FFCC00]/60 hover:bg-[#FFCC00]/5 hover:backdrop-blur-lg";
-
-  return (
+    return (
     <div
       className={`
-        ${cardClass}
+        h-full
+        p-2
+        bg-white/5
+        rounded-2xl border border-white/20
+        wide:p-8 backdrop-blur-md transition duration-300 partner-card group hover:border-[#FFCC00]/60 hover:bg-[#FFCC00]/5 hover:backdrop-blur-lg
+        md:p-4
       `}
     >
       <div
         className="
           overflow-hidden
-          h-30 md:h-40 wide:h-60 w-full
+          h-30 w-full
           bg-white
           rounded-xl
-          relative
+          wide:h-60 relative
+          md:h-35
         "
       >
         <Image
@@ -38,10 +39,10 @@ export default function PartnerCard({ name, logo }: Partner) {
       </div>
       <p
         className="
-          mt-1 md:mt-2 wide:mt-3
+          mt-1
           text-center text-sm font-semibold text-white
-          wide:text-3xl
-          md:text-lg
+          wide:mt-3 wide:text-3xl
+          md:mt-2 md:text-lg
         "
       >
         {name}
