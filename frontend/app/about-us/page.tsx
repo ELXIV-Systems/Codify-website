@@ -3,6 +3,8 @@ import AnimatedBackground from "@/components/ui/AnimatedBackground";
 import { Partner } from "@/components/ui/PartnerCard";
 import PartnersSlider from "@/components/ui/PartnersSlider";
 import ScrollRevealHeading from "@/components/ui/ScrollRevealHeading";
+import ServicesList from "@/components/ui/ServicesList";
+import { services } from "@/data/services";
 
 export const metadata: Metadata = {
   title: "About Us | Netify Academy",
@@ -17,6 +19,10 @@ const partners: Partner[] = [
     logo: "/images/london-educational-social-welfare-society.jpeg",
   },
   { name: "Shammama International High School", logo: "/images/shammama.jpeg" },
+  {
+    name: "Salam International High School",
+    logo: "/images/Salam-International-High-School.jpg",
+  },
 ];
 
 export default function AboutUS() {
@@ -25,47 +31,39 @@ export default function AboutUS() {
       id="about"
       className="
         overflow-x-clip
-        w-full h-svh
-        relative
+        w-full
+        px-5
+        wide:px-24 relative
+        md:px-12
       "
     >
       <AnimatedBackground />
       <div
         className="
-          w-full max-w-6xl
-          mx-auto px-2
+          flex flex-col
+          min-h-svh w-full
+          px-2
           wide:px-8
-          md:px:4
+          md:px-4
         "
       >
         <section
           aria-labelledby="partners-heading"
           className="
             flex flex-col overflow-x-clip
-            items-center
+            pt-4
+            wide:pt-16 items-center
+            md:pt-8
           "
         >
-          <h2
-            id="partners-heading"
-            className="
-              mt-2
-              text-4xl
-              wide:mt-8
-              md:mt-4
-            "
-          >
-            Our Partners
-          </h2>
           <PartnersSlider partners={partners} />
         </section>
 
         <section
           aria-labelledby="about-heading"
           className="
-            mt-2
-            text-6xl
-            wide:mt-16
-            md:mt-8
+            my-auto pb-[12vh]
+            wide:pb-[16vh]
           "
         >
           <ScrollRevealHeading
@@ -79,18 +77,29 @@ export default function AboutUS() {
               { text: " leaders.”" },
             ]}
             className="
-              text-6xl
+              text-3xl
+              wide:text-9xl
+              md:text-6xl
             "
           />
         </section>
+      </div>
 
+      <div
+        className="
+          min-h-svh w-full
+          px-2
+          wide:px-24
+          md:px-12
+        "
+      >
         <section
           aria-labelledby="mission-heading"
           className="
-            mt-2
-            text-right
-            wide:mt-8
-            md:w-1/2 md:ml-auto md:mt-4
+            mt-2 pt-4 w-fit ml-auto
+            text-left
+            wide:pt-16 wide:mt-8
+            md:pt-8 md:mt-4
           "
         >
           <h2
@@ -98,7 +107,7 @@ export default function AboutUS() {
             className="
               text-2xl
               wide:text-6xl
-              md:text-4xl
+              md:text-5xl
             "
           >
             Beyond the{" "}
@@ -111,79 +120,19 @@ export default function AboutUS() {
             </span>
             :
           </h2>
-          <p>Our Full Range of Services</p>
-        </section>
-
-        <section aria-labelledby="team-heading">
-          <ul
+          <p
             className="
-              grid grid-cols-1
-              mt-2
-              gap-4 wide:mt-8
-              md:mt-4
+              text-sm
+              wide:text-3xl
+              md:text-xl
             "
           >
-            <li
-              className="
-                pb-4
-                border-b border-white/30
-                group
-              "
-            >
-              <article className="group-hover:translate-x-2 transition-transform duration-300">
-                <h3>01 xyz</h3>
-                <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
-              </article>
-            </li>
-            <li
-              className="
-                pb-4
-                border-b border-white/30
-                group
-              "
-            >
-              <article className="group-hover:translate-x-2 transition-transform duration-300">
-                <h3>02 xyz</h3>
-                <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
-              </article>
-            </li>
-            <li
-              className="
-                pb-4
-                border-b border-white/30
-                group
-              "
-            >
-              <article className="group-hover:translate-x-2 transition-transform duration-300">
-                <h3>03 xyz</h3>
-                <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
-              </article>
-            </li>
-            <li
-              className="
-                pb-4
-                border-b border-white/30
-                group
-              "
-            >
-              <article className="group-hover:translate-x-2 transition-transform duration-300">
-                <h3>04 xyz</h3>
-                <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
-              </article>
-            </li>
-            <li
-              className="
-                pb-4
-                border-b border-white/30
-                group
-              "
-            >
-              <article className="group-hover:translate-x-2 transition-transform duration-300">
-                <h3>05 xyz</h3>
-                <p>a b c d e f g h i j k l m n o p q r s t u v w x y z</p>
-              </article>
-            </li>
-          </ul>
+            Our Full Range of Services
+          </p>
+        </section>
+
+        <section aria-labelledby="team-heading" className="mt-2 pt-2 wide:mt-8 wide:pt-8 md:mt-4 md:pt-4">
+          <ServicesList items={services} />
         </section>
       </div>
     </div>

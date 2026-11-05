@@ -23,7 +23,7 @@ type Blob = {
 };
 
 const BLOBS: Blob[] = [
-  // بنفش بزرگ، پایین چپ
+  // آبی بزرگ، پایین چپ
   {
     color: "#6007B1",
     left: 12,
@@ -37,7 +37,7 @@ const BLOBS: Blob[] = [
     fadeTime: 22,
     startAt: 5,
   },
-  // یاسی بزرگ، بالا راست
+  // بنفش بزرگ، بالا راست
   {
     color: "#9D4EDD",
     left: 88,
@@ -51,7 +51,7 @@ const BLOBS: Blob[] = [
     fadeTime: 28,
     startAt: 12,
   },
-  // سرخابی کوچک، راست وسط
+  // صورتی کوچک، راست وسط
   {
     color: "#C40461",
     left: 72,
@@ -79,7 +79,7 @@ const BLOBS: Blob[] = [
     fadeTime: 24,
     startAt: 15,
   },
-  // سرخابی کوچک، بالا چپ
+  // صورتی کوچک، بالا چپ
   {
     color: "#C40461",
     left: 18,
@@ -93,7 +93,7 @@ const BLOBS: Blob[] = [
     fadeTime: 20,
     startAt: 3,
   },
-  // بنفش متوسط، پایین راست
+  // آبی متوسط، پایین راست
   {
     color: "#6007B1",
     left: 90,
@@ -108,7 +108,7 @@ const BLOBS: Blob[] = [
     startAt: 10,
   },
 ];
-// لبه‌های گرادیانت را محو می‌کند
+
 function softGradient(color: string) {
   return `radial-gradient(closest-side,
     ${color}FF 0%,
@@ -124,7 +124,7 @@ export default function AnimatedBackground() {
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // اگر کاربر انیمیشن را در سیستمش خاموش کرده، لکه‌ها ثابت می‌مانند
+
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const ctx = gsap.context(() => {
