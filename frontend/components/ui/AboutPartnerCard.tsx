@@ -24,7 +24,6 @@ export default function PartnerCard({ name, logo }: Partner) {
           bg-white
           rounded-xl
           wide:h-50 relative
-          md:h-40
         "
       >
         <Image
@@ -42,7 +41,7 @@ export default function PartnerCard({ name, logo }: Partner) {
           mt-1
           text-center text-sm font-semibold text-white
           wide:mt-3 wide:text-3xl
-          md:mt-2 md:text-lg
+          md:mt-2 md:text-[16px]
         "
       >
         {name}

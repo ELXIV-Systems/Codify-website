@@ -4,9 +4,9 @@ import { useState, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import Image from "next/image";
 import Navbar from "../layout/Navbar";
-import AnimatedNetify from "../ui/AnimatedNetify";
-import AnimatedText from "../ui/AnimatedText";
-import CardStack from "../ui/CardStack";
+import AnimatedNetify from "../ui/HeroAnimatedNetify";
+import AnimatedText from "../ui/HeroAnimatedText";
+import CardStack from "../ui/HeroCardStack";
 import LoadingPage from "../ui/LoadingPage";
 
 export default function HeroV2() {
@@ -119,7 +119,7 @@ export default function HeroV2() {
             z-20 flex flex-col
             px-5
             opacity-0
-            absolute inset-x-0 top-[40%] md:top-[46%] -translate-y-1/2 items-start gap-8 portrait:relative portrait:top-auto portrait:translate-y-0 portrait:mt-auto landscape:flex-row landscape:items-center landscape:justify-between landscape:gap-6 portrait:pb-8 wide:px-24
+            absolute inset-x-0 top-[40%] md:top-[44%] -translate-y-1/2 items-start gap-8 portrait:relative portrait:top-auto portrait:translate-y-0 portrait:mt-auto landscape:flex-row landscape:items-center landscape:justify-between landscape:gap-6 portrait:pb-8 wide:px-24
             md:px-12
           "
         >

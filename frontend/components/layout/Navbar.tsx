@@ -49,13 +49,13 @@ export default function Navbar() {
       aria-label="Main"
       className="
         flex
-        px-4 py-2
+        px-4 py-1
         text-sm text-white
         bg-linear-to-r from-[#C40461]/20 via-[#FFCC00]/20 to-[#C40461]/20
         rounded-full border border-white/20
         shadow-lg transition-all
-        relative items-center gap-5 backdrop-blur-[2px] duration-100 wide:gap-12 wide:px-18 wide:text-3xl
-        md:px-12 md:text-lg md:gap-8 md:py-2
+        relative items-center gap-5 backdrop-blur-[2px] duration-100 wide:gap-12 wide:px-14 wide:text-[24px] wide:py-2
+        md:px-12 md:text-lg md:gap-8 
       "
     >
       <button

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import AnimatedBackground from "@/components/ui/AnimatedBackground";
-import { Partner } from "@/components/ui/PartnerCard";
-import PartnersSlider from "@/components/ui/PartnersSlider";
-import ScrollRevealHeading from "@/components/ui/ScrollRevealHeading";
-import ServicesList from "@/components/ui/ServicesList";
+import AnimatedBackground from "@/components/ui/HeroAnimatedBackground";
+import { Partner } from "@/components/ui/AboutPartnerCard";
+import PartnersSlider from "@/components/ui/AboutPartnersSlider";
+import ScrollRevealHeading from "@/components/ui/AboutScrollRevealHeading";
+import ServicesList from "@/components/ui/AboutServicesList";
 import { services } from "@/data/services";
+import Founders from "@/components/ui/AboutFounders";
 
 export const metadata: Metadata = {
   title: "About Us | Netify Academy",
@@ -79,7 +80,7 @@ export default function AboutUS() {
             className="
               text-3xl
               wide:text-9xl
-              md:text-8xl
+              md:text-[85px]
             "
           />
         </section>
@@ -96,7 +97,8 @@ export default function AboutUS() {
         <section
           aria-labelledby="mission-heading"
           className="
-            mt-2 pt-4 w-fit ml-auto
+            w-fit
+            mt-2 pt-4 ml-auto
             text-left
             wide:pt-16 wide:mt-8
             md:pt-8 md:mt-4
@@ -131,9 +133,22 @@ export default function AboutUS() {
           </p>
         </section>
 
-        <section aria-labelledby="team-heading" className="mt-2 pt-2 wide:mt-8 wide:pt-8 md:mt-4 md:pt-4">
+        <section
+          aria-labelledby="team-heading"
+          className="
+            mt-2 pt-2
+            wide:mt-8 wide:pt-8
+            md:mt-4 md:pt-4
+          "
+        >
           <ServicesList items={services} />
         </section>
+      </div>
+
+      <div className="h-svh">
+            <section>
+              <Founders/>
+            </section>
       </div>
     </div>
   );

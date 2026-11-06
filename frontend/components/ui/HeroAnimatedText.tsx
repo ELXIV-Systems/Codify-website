@@ -65,8 +65,8 @@ export default function AnimatedText() {
         className="
           max-w-xl
           text-[18px] leading-tight
-          wide:text-6xl wide:max-w-[1900px]
-          md:max-w-4xl md:text-5xl
+          wide:text-5xl wide:max-w-[1900px]
+          md:max-w-4xl md:text-4xl
         "
       >
         turn curiosity into confidence with

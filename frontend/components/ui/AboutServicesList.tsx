@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import { Service } from "@/data/services";
-import FloatingImage from "./FloatingImage";
+import FloatingImage from "./AboutFloatingImage";
 
 type Props = {
   items: Service[];

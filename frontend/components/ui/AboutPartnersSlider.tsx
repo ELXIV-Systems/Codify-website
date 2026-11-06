@@ -1,5 +1,5 @@
 "use client";
-import PartnerCard, { Partner } from "./PartnerCard";
+import PartnerCard, { Partner } from "./AboutPartnerCard";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 
@@ -25,10 +25,10 @@ export default function PartnersSlider({ partners }: { partners: Partner[] }) {
       if (!width) return;
 
       tween = gsap.to(ul, {
-        x: -width, 
-        duration: width / SPEED, 
-        ease: "none", 
-        repeat: -1, 
+        x: -width,
+        duration: width / SPEED,
+        ease: "none",
+        repeat: -1,
       });
     };
 
@@ -54,7 +54,8 @@ export default function PartnersSlider({ partners }: { partners: Partner[] }) {
       <ul
         ref={ulRef}
         className="
-          flex w-max
+          flex
+          w-max
         "
       >
         {[0, 1].map((copy) => (
@@ -63,15 +64,18 @@ export default function PartnersSlider({ partners }: { partners: Partner[] }) {
             ref={copy === 0 ? groupRef : undefined}
             aria-hidden={copy === 1}
             className="
-              flex shrink-0
+              flex
+              shrink-0
             "
           >
             {partners.map((partner) => (
               <li
                 key={`${copy}-${partner.name}`}
-                className="mx-1 wide:mx-2
-                  w-[75vw] shrink-0
-                  md:w-[26.7vw] wide:w-[20vw]
+                className="
+                  w-[75vw]
+                  mx-1
+                  wide:mx-2 shrink-0 wide:w-[20vw]
+                  md:w-[25vw]
                 "
               >
                 <PartnerCard name={partner.name} logo={partner.logo} />
