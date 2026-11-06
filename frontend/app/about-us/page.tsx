@@ -15,16 +15,16 @@ export const metadata: Metadata = {
 };
 
 const partners: Partner[] = [
-  { name: "Readers Zone", logo: "/images/readerszone.jpeg" },
-  { name: "N.Q.E.S.A", logo: "/images/nqesa.jpeg" },
+  { name: "Readers Zone", logo: "/images/partners/readerszone.jpeg" },
+  { name: "N.Q.E.S.A", logo: "/images/partners/nqesa.jpeg" },
   {
     name: "London Educational Social & Welfare Society",
-    logo: "/images/london-educational-social-welfare-society.jpeg",
+    logo: "/images/partners/london-educational-social-welfare-society.jpeg",
   },
-  { name: "Shammama International High School", logo: "/images/shammama.jpeg" },
+  { name: "Shammama International High School", logo: "/images/partners/shammama.jpeg" },
   {
     name: "Salam International High School",
-    logo: "/images/Salam-International-High-School.jpg",
+    logo: "/images/partners/Salam-International-High-School.jpg",
   },
 ];
 
