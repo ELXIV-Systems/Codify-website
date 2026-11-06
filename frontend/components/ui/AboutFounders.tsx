@@ -8,13 +8,14 @@ const FS = {
   h: "text-2xl wide:text-6xl md:text-5xl text-bold ",
   headerh: "text-[#FFCC30E6]",
   p: "",
-  founders: "group flex flex-col md:flex-row m-4 border border-2 border-red-400 "+
-  "gap-8 md:gap-12 wide:gap-16",
-  founder: "flex flex-col items-center  border "+
-  "w-[320px] wide:w-[52]",
+  founders:
+    "group flex flex-col md:flex-row m-4 border border-2 border-red-400 " +
+    "gap-8 md:gap-12 wide:gap-16",
+  founder: "flex flex-col items-center  border " + "w-[320px] wide:w-[52]",
   img: "w-full h-auto",
-  caption: "flex flex-col w-full border opacity-0 group-hover:opacity-100 "+
-   "transition-opacity duration-300",
+  caption:
+    "flex flex-col w-full border opacity-0 group-hover:opacity-100 " +
+    "transition-opacity duration-300",
   captionh: "text-md md:text-lg wide:text-xl ",
   captionP: "text-md md:text-lg wide:text-xl ",
 };

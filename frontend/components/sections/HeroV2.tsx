@@ -144,7 +144,7 @@ export default function HeroV2() {
           "
         >
           {netifyStarted ? (
-            <AnimatedNetify  onTypingComplete={() => setWordmarkDone(true)} />
+            <AnimatedNetify onTypingComplete={() => setWordmarkDone(true)} />
           ) : (
             <span
               aria-hidden
