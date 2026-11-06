@@ -9,13 +9,17 @@ const FS = {
   headerh: "text-[#FFCC30E6]",
   p: "",
   founders:
-    "group flex flex-col md:flex-row m-4 border border-2 border-red-400 " +
-    "gap-8 md:gap-12 wide:gap-16",
-  founder: "flex flex-col items-center  border " + "w-[320px] wide:w-[52]",
+    "flex flex-col md:flex-row m-4 border border-2 border-red-400 " +
+    "gap-8 md:gap-12 wide:gap-16 ",
+  founder:
+    "relative flex flex-col items-center  border " +
+    "w-[320px] md:w-[420px] wide:w-[520px] group ",
   img: "w-full h-auto",
   caption:
-    "flex flex-col w-full border opacity-0 group-hover:opacity-100 " +
-    "transition-opacity duration-300",
+    "absolute bottom-0 left-0 z-10 flex flex-col w-full border bg-[#001020]/40 backdrop-blur-[3px] " +
+    "translate-y-10 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 " +
+    "transition-all duration-300 ",
+
   captionh: "text-md md:text-lg wide:text-xl ",
   captionP: "text-md md:text-lg wide:text-xl ",
 };
