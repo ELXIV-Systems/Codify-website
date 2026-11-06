@@ -6,6 +6,8 @@ import ScrollRevealHeading from "@/components/ui/AboutScrollRevealHeading";
 import ServicesList from "@/components/ui/AboutServicesList";
 import { services } from "@/data/services";
 import Founders from "@/components/ui/AboutFounders";
+import TechSkill from "@/components/ui/AboutTechSkill";
+import LeadershipManagement from "@/components/ui/AboutLeadership";
 
 export const metadata: Metadata = {
   title: "About Us | Netify Academy",
@@ -148,6 +150,12 @@ export default function AboutUS() {
       <div className="h-svh">
             <section>
               <Founders/>
+            </section>
+            <section>
+              <TechSkill/>
+            </section>
+            <section>
+              <LeadershipManagement/>
             </section>
       </div>
     </div>

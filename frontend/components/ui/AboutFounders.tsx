@@ -1,28 +1,157 @@
+"use client";
+
+import { useRef } from "react";
 import Image from "next/image";
+import gsap from "gsap";
+
+const MAX_TILT = 8;
+const PERSPECTIVE = 900;
+const IMG_ZOOM = 1.08;
+const PARALLAX = 14;
+const FOLLOW_DURATION = 0.6;
+const FOLLOW_EASE = "power3.out";
+const LEAVE_DURATION = 0.9;
+const LEAVE_EASE = "power3.out";
 
 const FS = {
-  container:
-    "flex flex-col items-center mt-8 h-svh text-white " +
-    "border border-gray-500",
+  container: "flex flex-col items-center mt-8 h-svh text-white ",
   header: "flex flex-col items-center m-4",
   h: "text-2xl wide:text-6xl md:text-5xl text-bold ",
   headerh: "text-[#FFCC30E6]",
   p: "",
-  founders:
-    "flex flex-col md:flex-row m-4 border border-2 border-red-400 " +
-    "gap-8 md:gap-12 wide:gap-16 ",
+  founders: "flex flex-col md:flex-row m-4 " + "gap-8 md:gap-12 wide:gap-16 ",
   founder:
-    "relative flex flex-col items-center  border " +
-    "w-[320px] md:w-[420px] wide:w-[520px] group ",
-  img: "w-full h-auto",
+    "relative flex flex-col items-center border border-transparent rounded-lg " +
+    "w-[320px] md:w-[420px] wide:w-[520px] group overflow-hidden ",
+  img: "w-full h-auto will-change-transform",
   caption:
-    "absolute bottom-0 left-0 z-10 flex flex-col w-full border bg-[#001020]/40 backdrop-blur-[3px] " +
+    "absolute bottom-0 left-0 z-10 flex flex-col w-full bg-[#001020]/40 backdrop-blur-[3px] " +
     "translate-y-10 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 " +
     "transition-all duration-300 ",
-
   captionh: "text-md md:text-lg wide:text-xl ",
   captionP: "text-md md:text-lg wide:text-xl ",
 };
+
+const FOUNDERS = [
+  {
+    src: "/images/founders/sir-jawid.jpeg",
+    alt: "Sir Jawid Founder",
+    name: "Sir Jawid Hazara",
+    text: "Sir Jawid Hazara is the Netify founder in 2022. He is a hard worker.",
+  },
+  {
+    src: "/images/founders/sir-Ali-Reza.jpeg",
+    alt: "Sir Ali Reza Founder",
+    name: "Sir Ali Reza",
+    text: "Sir Ali Reza is the Netify founder in 2022. He is a hard worker.",
+  },
+];
+
+function FounderCard({
+  src,
+  alt,
+  name,
+  text,
+}: {
+  src: string;
+  alt: string;
+  name: string;
+  text: string;
+}) {
+  const cardRef = useRef<HTMLElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  const setters = useRef<{
+    rotX: (v: number) => void;
+    rotY: (v: number) => void;
+    imgX: (v: number) => void;
+    imgY: (v: number) => void;
+  } | null>(null);
+
+  const handleEnter = () => {
+    const card = cardRef.current;
+    const img = imgRef.current;
+    if (!card || !img) return;
+
+    gsap.set(card, { transformPerspective: PERSPECTIVE });
+
+    const opts = { duration: FOLLOW_DURATION, ease: FOLLOW_EASE };
+    setters.current = {
+      rotX: gsap.quickTo(card, "rotationX", opts),
+      rotY: gsap.quickTo(card, "rotationY", opts),
+      imgX: gsap.quickTo(img, "x", opts),
+      imgY: gsap.quickTo(img, "y", opts),
+    };
+
+    gsap.to(img, {
+      scale: IMG_ZOOM,
+      duration: LEAVE_DURATION,
+      ease: LEAVE_EASE,
+    });
+  };
+
+  const handleMove = (e: React.MouseEvent<HTMLElement>) => {
+    const s = setters.current;
+    if (!s) return;
+
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+
+    s.rotY(nx * MAX_TILT);
+    s.rotX(-ny * MAX_TILT);
+    s.imgX(-nx * PARALLAX);
+    s.imgY(-ny * PARALLAX);
+  };
+
+  const handleLeave = () => {
+    const card = cardRef.current;
+    const img = imgRef.current;
+    if (!card || !img) return;
+
+    setters.current = null;
+
+    gsap.to(card, {
+      rotationX: 0,
+      rotationY: 0,
+      duration: LEAVE_DURATION,
+      ease: LEAVE_EASE,
+      overwrite: "auto",
+    });
+    gsap.to(img, {
+      x: 0,
+      y: 0,
+      scale: 1,
+      duration: LEAVE_DURATION,
+      ease: LEAVE_EASE,
+      overwrite: "auto",
+    });
+  };
+
+  return (
+    <figure
+      ref={cardRef}
+      className={FS.founder}
+      onMouseEnter={handleEnter}
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
+    >
+      <Image
+        ref={imgRef}
+        src={src}
+        alt={alt}
+        width={873}
+        height={1280}
+        className={FS.img}
+      />
+
+      <figcaption className={FS.caption}>
+        <h3 className={FS.captionh}>{name}</h3>
+        <p className={FS.captionP}>{text}</p>
+      </figcaption>
+    </figure>
+  );
+}
 
 export default function Founders() {
   return (
@@ -38,40 +167,9 @@ export default function Founders() {
       </div>
 
       <div className={FS.founders}>
-        <figure className={FS.founder}>
-          <Image
-            src="/images/founders/sir-jawid.jpeg"
-            alt="Sir Jawid Founder"
-            width={873}
-            height={1280}
-            className={FS.img}
-          />
-
-          <figcaption className={FS.caption}>
-            <h3 className={FS.captionh}>Sir Jawid Hazara</h3>
-            <p className={FS.captionP}>
-              Sir Jawid Hazara is the Netify founder in 2022. He is a hard
-              worker.
-            </p>
-          </figcaption>
-        </figure>
-
-        <figure className={FS.founder}>
-          <Image
-            src="/images/founders/sir-Ali-Reza.jpeg"
-            alt="Sir Ali Reza Founder"
-            width={873}
-            height={1280}
-            className={FS.img}
-          />
-
-          <figcaption className={FS.caption}>
-            <h3 className={FS.captionh}>Sir Ali Reza</h3>
-            <p className={FS.captionP}>
-              Sir Ali Reza is the Netify founder in 2022. He is a hard worker.
-            </p>
-          </figcaption>
-        </figure>
+        {FOUNDERS.map((f) => (
+          <FounderCard key={f.src} {...f} />
+        ))}
       </div>
     </div>
   );
