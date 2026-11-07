@@ -20,16 +20,17 @@ const FS = {
   h: "text-2xl wide:text-6xl md:text-5xl text-bold ",
   headerh: "text-[#FFCC30E6]",
   p: "",
-  founders: "flex flex-col md:flex-row m-4 " + "gap-8 md:gap-12 wide:gap-16 ",
+  founders: "flex flex-col md:flex-row m-4 " + "gap-4 md:gap-8 xl:gaq-gap36 wide:gap-72 ",
   founder:
     "relative flex flex-col items-center border border-transparent rounded-lg " +
-    "w-[320px] md:w-[420px] wide:w-[520px] group overflow-hidden ",
-  img: "w-full h-auto will-change-transform",
+    "w-[320px] md:w-[360px] xl:w-[420px] wide:w-[520px] group overflow-hidden ",
+  img: "w-full aspect-[2222/2959] object-cover will-change-transform",
   caption:
     "absolute bottom-0 left-0 z-10 flex flex-col w-full bg-[#001020]/40 backdrop-blur-[3px] " +
-    "translate-y-10 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 " +
-    "transition-all duration-300 ",
-  captionh: "text-md md:text-lg wide:text-xl ",
+  "translate-y-0 opacity-100 md:translate-y-10 md:opacity-0 " +
+  "md:group-hover:translate-y-0 md:group-hover:opacity-100 " +
+  "transition-all duration-300 ",
+  captionh: "text-md md:text-lg wide:text-xl text-[#FFCC00E6]",
   captionP: "text-md md:text-lg wide:text-xl ",
 };
 
@@ -41,10 +42,10 @@ const FOUNDERS = [
     text: "Sir Jawid Hazara is the Netify founder in 2022. He is a hard worker.",
   },
   {
-    src: "/images/founders/sir-Ali-Reza.jpeg",
-    alt: "Sir Ali Reza Founder",
-    name: "Sir Ali Reza",
-    text: "Sir Ali Reza is the Netify founder in 2022. He is a hard worker.",
+    src: "/images/founders/steve-jobs.jpg",
+    alt: "Steve Jobs Founder",
+    name: "Steve Jobs",
+    text: "Steve Jobs was a visionary entrepreneur and co-founder of Apple. His passion for innovation, creativity, and exceptional design transformed the technology industry and changed the way people interact with the world.",
   },
 ];
 

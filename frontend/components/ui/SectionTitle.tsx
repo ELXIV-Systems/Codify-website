@@ -9,7 +9,7 @@ gsap.registerPlugin(ScrollTrigger);
 const START = "top 85%";
 const END = "bottom top";
 const TOGGLE_ACTIONS = "restart reset restart reset";
-const DEFAULT_TITLE_SIZE = "text-4xl md:text-6xl";
+const DEFAULT_TITLE_SIZE = "text-2xl md:text-4xl lg:text-6xl wide:text-9xl";
 const WORD_DURATION = 1.4;
 const WORD_STAGGER = 0.12;
 const WORD_EASE = "power4.out";

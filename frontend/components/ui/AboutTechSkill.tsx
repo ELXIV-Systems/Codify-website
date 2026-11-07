@@ -115,13 +115,13 @@ export default function TechSkill() {
       <div className="w-[90%] md:w-[80%] text-right">
         <SectionTitle
           title="We provide practical, high-"
-          titleClassName="text-[22px] md:text-6xl wide:text-[84px]"
+          titleClassName="text-[22px] md:text-[42px] xl:text-6xl wide:text-[84px]"
           toggleActions="restart none none reset"
         />
       </div>
       <p
         ref={textRef}
-        className="text-[22px] md:text-6xl wide:text-[84px] w-[80%] leading-[1.4] text-left"
+        className="text-[22px] md:text-[42px] xl:text-6xl wide:text-[84px] w-[80%] leading-[1.4] text-left"
       >
         {CHUNKS.map((chunk, i) => (
           <span key={i} data-chunk>
