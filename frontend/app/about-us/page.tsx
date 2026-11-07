@@ -84,9 +84,9 @@ export default function AboutUS() {
               { text: " leaders.”" },
             ]}
             className="
-              text-3xl
+              text-3xl md:text-[64px]
               wide:text-9xl
-              md:text-[85px]
+              lg:text-[85px]
             "
           />
         </section>
@@ -115,33 +115,7 @@ export default function AboutUS() {
             highlight={["Classroom"]}
             subtitle="Our Full Range of Services"
           />
-          {/* <h2
-            id="mission-heading"
-            className="
-              text-2xl
-              wide:text-6xl
-              md:text-5xl
-            "
-          >
-            Beyond the{" "}
-            <span
-              className="
-                text-[#FFC300]
-              "
-            >
-              Classroom
-            </span>
-            :
-          </h2> */}
-          {/* <p
-            className="
-              text-sm
-              wide:text-3xl
-              md:text-xl
-            "
-          >
-            Our Full Range of Services
-          </p> */}
+         
         </section>
 
         <section
@@ -154,6 +128,7 @@ export default function AboutUS() {
         >
           <ServicesList items={services} />
         </section>
+
       </div>
 
       <div className="h-svh">
