@@ -8,6 +8,7 @@ import { services } from "@/data/services";
 import Founders from "@/components/ui/AboutFounders";
 import TechSkill from "@/components/ui/AboutTechSkill";
 import LeadershipManagement from "@/components/ui/AboutLeadership";
+import SectionTitle from "@/components/ui/SectionTitle";
 
 export const metadata: Metadata = {
   title: "About Us | Netify Academy",
@@ -21,7 +22,10 @@ const partners: Partner[] = [
     name: "London Educational Social & Welfare Society",
     logo: "/images/partners/london-educational-social-welfare-society.jpeg",
   },
-  { name: "Shammama International High School", logo: "/images/partners/shammama.jpeg" },
+  {
+    name: "Shammama International High School",
+    logo: "/images/partners/shammama.jpeg",
+  },
   {
     name: "Salam International High School",
     logo: "/images/partners/Salam-International-High-School.jpg",
@@ -106,7 +110,12 @@ export default function AboutUS() {
             md:pt-8 md:mt-4
           "
         >
-          <h2
+          <SectionTitle
+            title="Beyond the Classroom :"
+            highlight={["Classroom"]}
+            subtitle="Our Full Range of Services"
+          />
+          {/* <h2
             id="mission-heading"
             className="
               text-2xl
@@ -123,8 +132,8 @@ export default function AboutUS() {
               Classroom
             </span>
             :
-          </h2>
-          <p
+          </h2> */}
+          {/* <p
             className="
               text-sm
               wide:text-3xl
@@ -132,7 +141,7 @@ export default function AboutUS() {
             "
           >
             Our Full Range of Services
-          </p>
+          </p> */}
         </section>
 
         <section
@@ -148,15 +157,15 @@ export default function AboutUS() {
       </div>
 
       <div className="h-svh">
-            <section>
-              <Founders/>
-            </section>
-            <section>
-              <TechSkill/>
-            </section>
-            <section>
-              <LeadershipManagement/>
-            </section>
+        <section>
+          <Founders />
+        </section>
+        <section>
+          <TechSkill />
+        </section>
+        <section>
+          <LeadershipManagement />
+        </section>
       </div>
     </div>
   );

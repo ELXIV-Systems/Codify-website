@@ -1,0 +1,101 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
+
+const START = "top 85%";
+const END = "bottom top";
+const TOGGLE_ACTIONS = "restart reset restart reset";
+const DEFAULT_TITLE_SIZE = "text-4xl md:text-6xl";
+const WORD_DURATION = 1.4;
+const WORD_STAGGER = 0.12;
+const WORD_EASE = "power4.out";
+const WORD_START_Y = 110;
+const SUB_DURATION = 1.2;
+const SUB_OFFSET = 30;
+const SUB_OVERLAP = 0.6;
+
+type SectionTitleProps = {
+  title: string;
+  highlight?: string[];
+  subtitle?: string;
+  titleClassName?: string;
+  toggleActions?: string;
+};
+
+export default function SectionTitle({
+  title,
+  highlight = [],
+  subtitle,
+  titleClassName = DEFAULT_TITLE_SIZE,
+  toggleActions = TOGGLE_ACTIONS,
+}: SectionTitleProps) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const words = title.split(" ");
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.set(".word", { yPercent: WORD_START_Y });
+      gsap.set(".sub", { y: SUB_OFFSET, opacity: 0 });
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: rootRef.current,
+          start: START,
+          end: END,
+          toggleActions,
+        },
+      });
+
+      tl.to(".word", {
+        yPercent: 0,
+        duration: WORD_DURATION,
+        stagger: WORD_STAGGER,
+        ease: WORD_EASE,
+      });
+
+      tl.to(
+        ".sub",
+        { y: 0, opacity: 1, duration: SUB_DURATION, ease: WORD_EASE },
+        `-=${SUB_OVERLAP}`,
+      );
+    }, rootRef);
+
+    return () => ctx.revert();
+  }, [toggleActions]);
+
+  return (
+    <div ref={rootRef} className="text-white">
+      <h2 className={titleClassName}>
+        {words.map((word, i) => (
+          <span
+            key={i}
+            className="inline-block overflow-hidden pb-[0.15em] mr-[0.25em]"
+          >
+            <span
+              className={`word inline-block ${
+                highlight.includes(word) ? "text-[#FFCC00]" : ""
+              }`}
+            >
+              {word}
+            </span>
+          </span>
+        ))}
+      </h2>
+      {subtitle && <p className="sub text-lg md:text-2xl">{subtitle}</p>}
+    </div>
+  );
+}
+
+/*
+<SectionTitle
+  title="xyz"
+  highlight={["y", "z"]}
+  subtitle="متن کوچک زیر عنوان"
+  titleClassName="text-4xl md:text-6xl"
+  toggleActions="restart reset restart reset"(رفتار انیمیشن هنگام ورود و خروج از ویوپورت)
+/>
+*/

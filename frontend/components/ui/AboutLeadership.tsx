@@ -2,12 +2,13 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
+import SectionTitle from "./SectionTitle";
 
 const MD_BREAKPOINT = 768;
 const GAP = 24;
 const SIDE_PADDING = 16;
 const TITLE_RESERVE = 120;
-const SMALL_MAX = 200;
+const SMALL_MAX = 224;
 const MOBILE_BIG_MAX = 480;
 
 const NAME_AREA = 48;
@@ -26,7 +27,11 @@ const LIFT_DEPTH = 0.16;
 const LEADERS = [
   { src: "/images/leaders/leader-1.png", alt: "leader 1", name: "Leader One" },
   { src: "/images/leaders/leader-2.png", alt: "leader 2", name: "Leader Two" },
-  { src: "/images/leaders/leader-3.jpg", alt: "leader 3", name: "Leader Three" },
+  {
+    src: "/images/leaders/leader-3.jpg",
+    alt: "leader 3",
+    name: "Leader Three",
+  },
 ];
 
 type Slot = { x: number; y: number; scale: number };
@@ -36,7 +41,7 @@ function computeLayout(): Layout {
   const vw = window.innerWidth;
   const vh = window.innerHeight;
   const availW = vw - SIDE_PADDING * 2;
-  
+
   const availH = vh - TITLE_RESERVE - NAME_AREA - NAME_GAP;
 
   if (vw >= MD_BREAKPOINT) {
@@ -167,7 +172,7 @@ export default function LeadershipManagement() {
             });
           },
         },
-        0
+        0,
       );
       tl.to(
         lastEl,
@@ -237,14 +242,14 @@ export default function LeadershipManagement() {
 
   return (
     <div className="flex flex-col h-svh pt-2 md:pt-4 wide:pt-8 items-center text-white">
-      <h2 className="text-2xl md:text-5xl">
-        Leadership <span className="text-[#FFCC30E6]">&</span> Management
-      </h2>
+      <SectionTitle
+        title="Leadership & Management"
+        highlight={["&"]}
+      />
 
       <div className="flex flex-1 w-full items-center justify-center">
         {layout && (
           <div className="flex flex-col">
-
             <div
               className="flex items-end"
               style={{

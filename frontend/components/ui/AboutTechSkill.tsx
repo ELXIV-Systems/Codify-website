@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import SectionTitle from "./SectionTitle";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -111,9 +112,13 @@ export default function TechSkill() {
         "h-svh text-center flex items-center justify-center " + "flex-col"
       }
     >
-      <h3 className="w-[90%] md:w-[80%] text-[22px] md:text-6xl wide:text-[84px] text-right">
-        We provide practical, high-
-      </h3>
+      <div className="w-[90%] md:w-[80%] text-right">
+        <SectionTitle
+          title="We provide practical, high-"
+          titleClassName="text-[22px] md:text-6xl wide:text-[84px]"
+          toggleActions="restart none none reset"
+        />
+      </div>
       <p
         ref={textRef}
         className="text-[22px] md:text-6xl wide:text-[84px] w-[80%] leading-[1.4] text-left"

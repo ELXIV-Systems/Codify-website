@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
+import SectionTitle from "./SectionTitle";
 
 const MAX_TILT = 8;
 const PERSPECTIVE = 900;
@@ -15,7 +16,7 @@ const LEAVE_EASE = "power3.out";
 
 const FS = {
   container: "flex flex-col items-center mt-8 h-svh text-white ",
-  header: "flex flex-col items-center m-4",
+  header: "flex flex-col items-center m-4 text-center",
   h: "text-2xl wide:text-6xl md:text-5xl text-bold ",
   headerh: "text-[#FFCC30E6]",
   p: "",
@@ -157,13 +158,11 @@ export default function Founders() {
   return (
     <div className={FS.container}>
       <div className={FS.header}>
-        <h2 className={FS.h}>
-          Meet the <span className={FS.headerh}>Founders</span>
-        </h2>
-        <p className={FS.p}>
-          Netify was born in 2022 from a simple belief: top-tier education
-          shouldn&apos;t be locked behind traditional doors.
-        </p>
+        <SectionTitle
+          title="Meet the Founders"
+          highlight={["Founders"]}
+          subtitle="Netify was born in 2022 from a simple belief: top-tier education shouldn't be locked behind traditional doors."
+        />
       </div>
 
       <div className={FS.founders}>
