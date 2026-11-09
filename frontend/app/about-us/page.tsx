@@ -115,7 +115,6 @@ export default function AboutUS() {
             highlight={["Classroom"]}
             subtitle="Our Full Range of Services"
           />
-         
         </section>
 
         <section
@@ -128,7 +127,6 @@ export default function AboutUS() {
         >
           <ServicesList items={services} />
         </section>
-
       </div>
 
       <div className="h-svh">
