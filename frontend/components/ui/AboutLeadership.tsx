@@ -8,7 +8,7 @@ const MD_BREAKPOINT = 768;
 const GAP = 24;
 const SIDE_PADDING = 16;
 const TITLE_RESERVE = 120;
-const SMALL_MAX = 224;
+const SMALL_MAX = 400;
 const MOBILE_BIG_MAX = 480;
 
 const NAME_AREA = 48;

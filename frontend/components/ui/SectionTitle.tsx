@@ -9,7 +9,7 @@ gsap.registerPlugin(ScrollTrigger);
 const START = "top 85%";
 const END = "bottom top";
 const TOGGLE_ACTIONS = "restart reset restart reset";
-const DEFAULT_TITLE_SIZE = "text-2xl md:text-4xl lg:text-6xl wide:text-9xl";
+const DEFAULT_TITLE_SIZE = "text-2xl md:text-4xl lg:text-6xl wide:text-[110px]";
 const WORD_DURATION = 1.4;
 const WORD_STAGGER = 0.12;
 const WORD_EASE = "power4.out";
@@ -69,11 +69,11 @@ export default function SectionTitle({
 
   return (
     <div ref={rootRef} className="text-white">
-      <h2 className={titleClassName}>
+      <h2 className={`${titleClassName} mb-0`}>
         {words.map((word, i) => (
           <span
             key={i}
-            className="inline-block overflow-hidden pb-[0.15em] mr-[0.25em]"
+            className="inline-block overflow-hidden pb-[0.25em] mr-[0.25em]"
           >
             <span
               className={`word inline-block ${
@@ -85,7 +85,11 @@ export default function SectionTitle({
           </span>
         ))}
       </h2>
-      {subtitle && <p className="sub text-lg md:text-2xl">{subtitle}</p>}
+      {subtitle && (
+        <p className="sub text-lg md:text-2xl lg:text-3xl pb-2 xs:pb-4 md:pb-6 lg:pb-8 xl:pb-12 wide:pb-16">
+          {subtitle}
+        </p>
+      )}
     </div>
   );
 }
