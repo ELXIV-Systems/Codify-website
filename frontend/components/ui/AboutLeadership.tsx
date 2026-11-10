@@ -8,7 +8,7 @@ const MD_BREAKPOINT = 768;
 const GAP = 24;
 const SIDE_PADDING = 16;
 const TITLE_RESERVE = 120;
-const SMALL_MAX = 400;
+const SMALL_MAX = 450;
 const MOBILE_BIG_MAX = 480;
 
 const NAME_AREA = 48;
@@ -289,10 +289,10 @@ export default function LeadershipManagement() {
                   <div className={`absolute bottom-0 left-0 w-full p-2 text-white bg-black/50
                     translate-y-full group-hover:translate-y-0 transition-transform duration-300
                      `}>
-                    <h3 className={`text-xl sm:text-2xl lg:text-4xl 2xl:text-6xl text-[#FFCC30]
-                      wide:text-8xl`}>leader name</h3>
-                    <p className={`text-xl sm:text-2xl lg:text-4xl 2xl:text-6xl text-[#FFFFFF]/90
-                      wide:text-8xl`}>discription about leader</p>
+                    <h3 className={`text-[18px] sm:text-[20px] lg:text-[26px] 2xl:text-[32px] text-[#FFCC30]
+                      wide:text-4xl`}>leader name</h3>
+                    <p className={`text-[16px] sm:text-[18px] lg:text-[22px] 2xl:text-[26px] text-[#FFFFFF]/90
+                      wide:text-3xl`}>discription about leader</p>
                   </div>
                 </div>
               ))}
