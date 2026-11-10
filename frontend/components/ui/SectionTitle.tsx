@@ -86,7 +86,7 @@ export default function SectionTitle({
         ))}
       </h2>
       {subtitle && (
-        <p className="sub text-lg md:text-2xl lg:text-3xl pb-2 xs:pb-4 md:pb-6 lg:pb-8 xl:pb-12 wide:pb-16">
+        <p className="sub text-xl md:text-3xl lg:text-4xl wide:text-5xl pb-2 xs:pb-4 md:pb-6 lg:pb-8 xl:pb-12 wide:pb-16">
           {subtitle}
         </p>
       )}

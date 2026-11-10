@@ -15,24 +15,26 @@ const LEAVE_DURATION = 0.9;
 const LEAVE_EASE = "power3.out";
 
 const FS = {
-  container: "flex flex-col items-center mt-8 h-svh text-white pt-8 " +
-  "md:mt-12 lg:mt-16 xl:mt-20 wide:mt-24 md:pt-12 lg:pt-16 xl:pt-20 wide:pt-24",
+  container:
+    "flex flex-col items-center mt-8 h-svh text-white pt-8 " +
+    "md:mt-12 lg:mt-16 xl:mt-20 wide:mt-24 md:pt-12 lg:pt-16 xl:pt-20 wide:pt-24",
   header: "flex flex-col items-center m-4 text-center",
   h: "text-2xl wide:text-6xl md:text-5xl text-bold ",
   headerh: "text-[#FFCC30E6]",
   p: "",
-  founders: "flex flex-col md:flex-row m-8 gap-4 md:gap-16 xl:gaq-gap36 wide:gap-72 ",
+  founders:
+    "flex flex-col md:flex-row m-8 gap-4 md:gap-16 xl:gaq-gap36 wide:gap-72 ",
   founder:
     "relative flex flex-col items-center border border-transparent rounded-lg " +
-    "w-[320px] xs:w-[380px] md:w-[420px] xl:w-[480px] wide:w-[580px] group overflow-hidden ",
+    "w-[320px] xs:w-[380px] md:w-[420px] xl:w-[480px] wide:w-[700px] group overflow-hidden ",
   img: "w-full aspect-[2222/2959] object-cover will-change-transform",
   caption:
     "absolute bottom-0 left-0 z-10 flex flex-col w-full bg-[#001020]/40 backdrop-blur-[3px] " +
-  "translate-y-0 opacity-100 md:translate-y-10 md:opacity-0 " +
-  "md:group-hover:translate-y-0 md:group-hover:opacity-100 " +
-  "transition-all duration-300 ",
-  captionh: "text-md md:text-lg wide:text-xl text-[#FFCC00E6]",
-  captionP: "text-md md:text-lg wide:text-xl ",
+    "translate-y-0 opacity-100 md:translate-y-10 md:opacity-0 " +
+    "md:group-hover:translate-y-0 md:group-hover:opacity-100 " +
+    "transition-all duration-300 ",
+  captionh: "text-xl md:text-2xl wide:text-4xl text-[#FFCC00E6]",
+  captionP: "text-xl md:text-2xl wide:text-3xl ",
 };
 
 const FOUNDERS = [
