@@ -276,7 +276,7 @@ export default function LeadershipManagement() {
                   ref={(el) => {
                     itemRefs.current[i] = el;
                   }}
-                  className="absolute top-0 left-0 overflow-hidden rounded-lg will-change-transform"
+                  className="absolute group top-0 left-0 overflow-hidden rounded-lg will-change-transform"
                   style={{ width: layout.big, height: layout.big }}
                 >
                   <Image
@@ -286,6 +286,14 @@ export default function LeadershipManagement() {
                     sizes={`${Math.round(layout.big)}px`}
                     className="object-cover"
                   />
+                  <div className={`absolute bottom-0 left-0 w-full p-2 text-white bg-black/50
+                    translate-y-full group-hover:translate-y-0 transition-transform duration-300
+                     `}>
+                    <h3 className={`text-xl sm:text-2xl lg:text-4xl 2xl:text-6xl text-[#FFCC30]
+                      wide:text-8xl`}>leader name</h3>
+                    <p className={`text-xl sm:text-2xl lg:text-4xl 2xl:text-6xl text-[#FFFFFF]/90
+                      wide:text-8xl`}>discription about leader</p>
+                  </div>
                 </div>
               ))}
             </div>

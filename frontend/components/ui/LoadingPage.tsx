@@ -126,7 +126,7 @@ export default function LoadingPage({
             md:text-[150px]
           "
         >
-          {progress}%
+          {progress}<span className="text-white text-5xl xs:text-[54px] lg:text-6xl 2xl:text-8xl wide:text-[200px]">%</span>
         </span>
       </div>
     </>
