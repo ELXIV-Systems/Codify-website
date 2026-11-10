@@ -242,10 +242,7 @@ export default function LeadershipManagement() {
 
   return (
     <div className="flex flex-col h-svh pt-2 md:pt-4 wide:pt-8 items-center text-white">
-      <SectionTitle
-        title="Leadership & Management"
-        highlight={["&"]}
-      />
+      <SectionTitle title="Leadership & Management" highlight={["&"]} />
 
       <div className="flex flex-1 w-full items-center justify-center">
         {layout && (
@@ -286,13 +283,23 @@ export default function LeadershipManagement() {
                     sizes={`${Math.round(layout.big)}px`}
                     className="object-cover"
                   />
-                  <div className={`absolute bottom-0 left-0 w-full p-2 text-white bg-black/50
+                  <div
+                    className={`absolute bottom-0 left-0 w-full p-2 text-white bg-black/50
                     translate-y-full group-hover:translate-y-0 transition-transform duration-300
-                     `}>
-                    <h3 className={`text-[18px] sm:text-[20px] lg:text-[26px] 2xl:text-[32px] text-[#FFCC30]
-                      wide:text-4xl`}>leader name</h3>
-                    <p className={`text-[16px] sm:text-[18px] lg:text-[22px] 2xl:text-[26px] text-[#FFFFFF]/90
-                      wide:text-3xl`}>discription about leader</p>
+                     `}
+                  >
+                    <h3
+                      className={`text-[18px] sm:text-[20px] lg:text-[26px] 2xl:text-[32px] text-[#FFCC30]
+                      wide:text-4xl`}
+                    >
+                      leader name
+                    </h3>
+                    <p
+                      className={`text-[16px] sm:text-[18px] lg:text-[22px] 2xl:text-[26px] text-[#FFFFFF]/90
+                      wide:text-3xl`}
+                    >
+                      discription about leader
+                    </p>
                   </div>
                 </div>
               ))}
