@@ -25,12 +25,26 @@ const ARC_DEPTH = 0.16;
 const LIFT_DEPTH = 0.16;
 
 const LEADERS = [
-  { src: "/images/leaders/leader-1.png", alt: "leader 1", name: "Leader One" },
-  { src: "/images/leaders/leader-2.png", alt: "leader 2", name: "Leader Two" },
+  {
+    src: "/images/leaders/leader-1.png",
+    alt: "leader 1",
+    name: "Leader One",
+    description:
+      "Short description about leader one. Short description about leader one. Short description about leader one.",
+  },
+  {
+    src: "/images/leaders/leader-2.png",
+    alt: "leader 2",
+    name: "Leader Two",
+    description:
+      "Short description about leader two. Short description about leader two. Short description about leader two.",
+  },
   {
     src: "/images/leaders/leader-3.jpg",
     alt: "leader 3",
     name: "Leader Three",
+    description:
+      "Short description about leader three. Short description about leader three. Short description about leader three.",
   },
 ];
 
@@ -292,13 +306,13 @@ export default function LeadershipManagement() {
                       className={`text-[18px] sm:text-[20px] lg:text-[26px] 2xl:text-[32px] text-[#FFCC30]
                       wide:text-4xl`}
                     >
-                      leader name
+                      {leader.name}
                     </h3>
                     <p
                       className={`text-[16px] sm:text-[18px] lg:text-[22px] 2xl:text-[26px] text-[#FFFFFF]/90
                       wide:text-3xl`}
                     >
-                      discription about leader
+                      {leader.description}
                     </p>
                   </div>
                 </div>
