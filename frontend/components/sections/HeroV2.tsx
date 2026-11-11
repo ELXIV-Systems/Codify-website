@@ -13,13 +13,35 @@ export default function HeroV2() {
   const [loaded, setLoaded] = useState(false);
   const [wordmarkDone, setWordmarkDone] = useState(false);
   const [netifyStarted, setNetifyStarted] = useState(false);
+  const [bgDone, setBgDone] = useState(false);
 
   const headerRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
+  const bgRef = useRef<HTMLDivElement>(null);
+
+  // ظاهر شدن بکگراند بعد از رفتن اسپلش لودینگ
+  useLayoutEffect(() => {
+    if (!loaded || !bgRef.current) return;
+
+    const tween = gsap.fromTo(
+      bgRef.current,
+      { opacity: 0, scale: 1.15 },
+      {
+        opacity: 1,
+        scale: 1,
+        duration: 1.8,
+        ease: "power2.out",
+        onComplete: () => setBgDone(true),
+      },
+    );
+    return () => {
+      tween.kill();
+    };
+  }, [loaded]);
 
   // پایین آمدن منو و شروع شدن نتفای
   useLayoutEffect(() => {
-    if (!loaded || !headerRef.current) return;
+    if (!bgDone || !headerRef.current) return;
 
     const tween = gsap.fromTo(
       headerRef.current,
@@ -35,7 +57,7 @@ export default function HeroV2() {
     return () => {
       tween.kill();
     };
-  }, [loaded]);
+  }, [bgDone]);
 
   //کارت‌ها و متن تایپ شونده
   useLayoutEffect(() => {
@@ -64,10 +86,8 @@ export default function HeroV2() {
         "
       >
         <div
-          className="
-            z-0
-            absolute inset-0
-          "
+          ref={bgRef}
+          className={`z-0 absolute inset-0 opacity-0`}
         >
           <Image
             src="/images/hero-bg.webp"
@@ -75,18 +95,12 @@ export default function HeroV2() {
             fill
             priority
             sizes="100vw"
-            className="
-              object-cover
-            "
+            className="object-cover"
           />
         </div>
         <div
           aria-hidden
-          className="
-            z-10
-            bg-black/50
-            absolute inset-0
-          "
+          className="z-10 bg-black/50 absolute inset-0"
         />
 
         <header
@@ -136,12 +150,12 @@ export default function HeroV2() {
         </div>
 
         <div
-          className="
-            flex z-20
-            px-5 pb-0
-            justify-center absolute inset-x-0 bottom-0 wide:px-24 translate-y-[2em] portrait:relative portrait:translate-y-0 portrait:bottom-auto portrait:mt-2
-            md:px-12
-          "
+          className={`
+            flex z-20 px-5 pb-0
+            justify-center absolute inset-x-0 bottom-0 
+            portrait:relative portrait:translate-y-0 portrait:bottom-auto portrait:mt-2
+            md:px-12 wide:px-24 translate-y-[2em]
+          `}
         >
           {netifyStarted ? (
             <AnimatedNetify onTypingComplete={() => setWordmarkDone(true)} />
