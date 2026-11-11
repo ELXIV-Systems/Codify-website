@@ -85,6 +85,7 @@ export default function HeroV2() {
           relative
         "
       >
+        <h1 className="sr-only">Netify Academy</h1>
         <div
           ref={bgRef}
           className={`z-0 absolute inset-0 opacity-0`}
