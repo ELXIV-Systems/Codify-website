@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 
 const INTRO = "Join Us to";
-const TYPE_DELAY = 110; 
-const END_PAUSE = 1500; 
-const RESTART_PAUSE = 400; 
+const TYPE_DELAY = 110;
+const END_PAUSE = 1500;
+const RESTART_PAUSE = 400;
 
 export default function AnimatedText() {
   const [intro, setIntro] = useState("");
@@ -37,7 +37,7 @@ export default function AnimatedText() {
   return (
     <div
       className="
-        text-white
+        text-[white]/95
       "
     >
       <p
@@ -51,7 +51,7 @@ export default function AnimatedText() {
         <span
           className="
             ml-1
-            text-white
+            text-[white]/95
             animate-blink
             scale-y-150
             md:ml-2
