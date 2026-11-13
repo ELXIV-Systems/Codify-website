@@ -45,7 +45,7 @@ export default function ServicesList({ items }: Props) {
               >
                 <h3
                   className="
-                    text-3xl font-bold
+                    text-[22px] font-bold
                     wide:text-7xl
                     md:text-5xl
                   "
@@ -61,14 +61,14 @@ export default function ServicesList({ items }: Props) {
                   {words.join(" ")}
                 </h3>
                 <p
-                  className="
-                    text-sm pt-2
-                    wide:pt-6
-                    md:pt-4
-                    opacity-0 transition-opacity
-                    group-hover:opacity-100 duration-500 ease-out wide:text-5xl
-                    md:text-2xl
-                  "
+                  className={`
+                     text-sm pt-2
+                     wide:pt-6
+                     md:pt-4
+                     transition-opacity duration-500 ease-out
+                     wide:text-5xl md:text-2xl
+                     ${isActive ? "opacity-100" : "opacity-0"}
+                   `}
                 >
                   {item.description}
                 </p>
@@ -77,10 +77,12 @@ export default function ServicesList({ items }: Props) {
           );
         })}
       </ul>
-      <FloatingImage
+      <div className="hidden xs:block">
+        <FloatingImage
         visible={activeIndex !== null}
         src={activeIndex !== null ? items[activeIndex].image : null}
-      />
+        />
+      </div>
     </>
   );
 }
