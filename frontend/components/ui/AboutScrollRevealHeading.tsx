@@ -1,121 +1,201 @@
 "use client";
 
-import { Fragment, useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import SectionTitle from "./SectionTitle";
 
-gsap.registerPlugin(ScrollTrigger);
+const MAX_TILT = 8;
+const PERSPECTIVE = 900;
+const IMG_ZOOM = 1.08;
+const PARALLAX = 14;
+const FOLLOW_DURATION = 0.6;
+const FOLLOW_EASE = "power3.out";
+const LEAVE_DURATION = 0.9;
+const LEAVE_EASE = "power3.out";
 
-const CENTER_TEXT = true;
-const BREAK_WORD = "and";
-const BREAK_WORD_TWO = "for";
-const WHITE_LIT = "rgba(255, 255, 255, 0.95)";
-const GOLD_LIT = "#FFC300";
+const FS = {
+  container:
+    "flex flex-col items-center mt-8 min-h-svh text-white pt-8 " +
+    "md:mt-12 lg:mt-16 xl:mt-20 wide:mt-24 md:pt-12 lg:pt-16 xl:pt-20 wide:pt-24",
+  header: "flex flex-col items-center m-4 text-center",
+  h: "text-2xl wide:text-6xl md:text-5xl text-bold ",
+  headerh: "text-[#FFCC30E6]",
+  p: "",
+  founders:
+    "flex flex-col md:flex-row m-8 gap-4 md:gap-16 wide:gap-72 ",
+  founder:
+    "relative flex flex-col items-center border border-transparent rounded-lg max-w-full " +
+    "w-[288px] xs:w-[342px] md:w-[378px] xl:w-[432px] wide:w-[630px] group overflow-hidden ",
+  img: "w-full aspect-[2222/2959] object-cover will-change-transform",
+  caption:
+    "absolute bottom-0 left-0 z-10 flex flex-col w-full max-h-full overflow-hidden " +
+    "bg-[#001020]/60 backdrop-blur-[3px] px-3 pt-2 pb-3 md:px-0 md:pt-0 md:pb-0 " +
+    "transition-all duration-300 ",
+  captionClosed:
+    "translate-y-10 opacity-0 " +
+    "md:group-hover:translate-y-0 md:group-hover:opacity-100 ",
+  captionOpen: "translate-y-0 opacity-100 ",
+  captionh: "text-base md:text-2xl wide:text-4xl text-[#FFCC00E6]",
+  captionP: "text-sm leading-snug md:text-2xl md:leading-normal wide:text-3xl ",
+};
 
-type Segment = {
+const FOUNDERS = [
+  {
+    src: "/images/founders/sir-jawid.jpeg",
+    alt: "Sir Jawid Founder",
+    name: "Sir Jawid Hazara",
+    text: "Sir Jawid Hazara is the Netify founder in 2022. He is a hard worker.",
+  },
+  {
+    src: "/images/founders/steve-jobs.jpg",
+    alt: "Steve Jobs Founder",
+    name: "Steve Jobs",
+    text: "Steve Jobs was a visionary entrepreneur and co-founder of Apple. His passion for innovation, creativity, and exceptional design transformed the technology industry and changed the way people interact with the world.",
+  },
+];
+
+function FounderCard({
+  src,
+  alt,
+  name,
+  text,
+}: {
+  src: string;
+  alt: string;
+  name: string;
   text: string;
-  highlight?: boolean;
-};
+}) {
+  const cardRef = useRef<HTMLElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
+  const [open, setOpen] = useState(false);
 
-type Props = {
-  id: string;
-  segments: Segment[];
-  endTrigger?: string;
-  start?: string;
-  end?: string;
-  className?: string;
-};
-
-export default function ScrollRevealHeading({
-  id,
-  segments,
-  endTrigger,
-  start = "top bottom",
-  end = "top top",
-  className = "",
-}: Props) {
-  const headingRef = useRef<HTMLHeadingElement>(null);
-
-  const fullText = segments.map((s) => s.text).join("");
-
-  const match = new RegExp(`\\b${BREAK_WORD}\\b`, "i").exec(fullText);
-  const matchTwo = new RegExp(`\\b${BREAK_WORD_TWO}\\b`, "i").exec(fullText);
-  const breakIndex = match ? match.index + match[0].length : -1;
-  const breakIndexTwo = matchTwo ? matchTwo.index + matchTwo[0].length : -1;
-
-  let offset = 0;
+  const setters = useRef<{
+    rotX: (v: number) => void;
+    rotY: (v: number) => void;
+    imgX: (v: number) => void;
+    imgY: (v: number) => void;
+  } | null>(null);
 
   useEffect(() => {
-    const heading = headingRef.current;
-    if (!heading) return;
+    if (!open) return;
 
-    const letters = heading.querySelectorAll<HTMLSpanElement>("[data-letter]");
+    const close = (e: PointerEvent) => {
+      if (e.pointerType !== "touch") return;
+      if (cardRef.current?.contains(e.target as Node)) return;
+      setOpen(false);
+    };
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      letters.forEach((el) => {
-        el.style.color = el.dataset.lit ?? WHITE_LIT;
-      });
-      return;
-    }
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, [open]);
 
-    const endEl = endTrigger ? document.querySelector(endTrigger) : heading;
-    if (!endEl) return;
+  const handlePointerDown = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType === "touch") setOpen((o) => !o);
+  };
 
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: heading,
-          endTrigger: endEl,
-          start,
-          end,
-          scrub: true,
-        },
-      });
+  const handleEnter = () => {
+    const card = cardRef.current;
+    const img = imgRef.current;
+    if (!card || !img) return;
 
-      letters.forEach((el, i) => {
-        tl.set(el, { color: el.dataset.lit }, i + 1);
-      });
+    gsap.set(card, { transformPerspective: PERSPECTIVE });
 
-      tl.to({}, { duration: 1 });
-    }, heading);
+    const opts = { duration: FOLLOW_DURATION, ease: FOLLOW_EASE };
+    setters.current = {
+      rotX: gsap.quickTo(card, "rotationX", opts),
+      rotY: gsap.quickTo(card, "rotationY", opts),
+      imgX: gsap.quickTo(img, "x", opts),
+      imgY: gsap.quickTo(img, "y", opts),
+    };
 
-    return () => ctx.revert();
-  }, [endTrigger, start, end]);
+    gsap.to(img, {
+      scale: IMG_ZOOM,
+      duration: LEAVE_DURATION,
+      ease: LEAVE_EASE,
+    });
+  };
+
+  const handleMove = (e: React.MouseEvent<HTMLElement>) => {
+    const s = setters.current;
+    if (!s) return;
+
+    const rect = e.currentTarget.getBoundingClientRect();
+    const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+    const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
+
+    s.rotY(nx * MAX_TILT);
+    s.rotX(-ny * MAX_TILT);
+    s.imgX(-nx * PARALLAX);
+    s.imgY(-ny * PARALLAX);
+  };
+
+  const handleLeave = () => {
+    const card = cardRef.current;
+    const img = imgRef.current;
+    if (!card || !img) return;
+
+    setters.current = null;
+
+    gsap.to(card, {
+      rotationX: 0,
+      rotationY: 0,
+      duration: LEAVE_DURATION,
+      ease: LEAVE_EASE,
+      overwrite: "auto",
+    });
+    gsap.to(img, {
+      x: 0,
+      y: 0,
+      scale: 1,
+      duration: LEAVE_DURATION,
+      ease: LEAVE_EASE,
+      overwrite: "auto",
+    });
+  };
 
   return (
-    <h2
-      ref={headingRef}
-      id={id}
-      aria-label={fullText}
-      className={`
-        text-white/20
-        wide:mt-32
-        md:mt-16 md:leading-[1.3]
-        ${CENTER_TEXT ? "text-center" : ""}
-        ${className}
-      `}
+    <figure
+      ref={cardRef}
+      className={FS.founder}
+      onPointerDown={handlePointerDown}
+      onMouseEnter={handleEnter}
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
     >
-      {segments.map((seg, s) =>
-        Array.from(seg.text).map((ch, i) => {
-          const globalIndex = offset++;
-          return (
-            <Fragment key={`${s}-${i}`}>
-              {globalIndex === breakIndex && <br aria-hidden="true" />}
-              {globalIndex === breakIndexTwo && <br aria-hidden="true" />}
-              <span
-                data-letter
-                data-lit={seg.highlight ? GOLD_LIT : WHITE_LIT}
-                aria-hidden="true"
-                className={`
-                  ${seg.highlight ? "text-[#FFC300]/40" : ""}
-                `}
-              >
-                {ch}
-              </span>
-            </Fragment>
-          );
-        }),
-      )}
-    </h2>
+      <Image
+        ref={imgRef}
+        src={src}
+        alt={alt}
+        width={873}
+        height={1280}
+        className={FS.img}
+      />
+
+      <figcaption className={`${FS.caption} ${open ? FS.captionOpen : FS.captionClosed}`}>
+        <h3 className={FS.captionh}>{name}</h3>
+        <p className={FS.captionP}>{text}</p>
+      </figcaption>
+    </figure>
+  );
+}
+
+export default function Founders() {
+  return (
+    <div className={FS.container}>
+      <div className={FS.header}>
+        <SectionTitle
+          title="Meet the Founders"
+          highlight={["Founders"]}
+          subtitle="Netify was born in 2022 from a simple belief: top-tier education shouldn't be locked behind traditional doors."
+        />
+      </div>
+
+      <div className={FS.founders}>
+        {FOUNDERS.map((f) => (
+          <FounderCard key={f.src} {...f} />
+        ))}
+      </div>
+    </div>
   );
 }

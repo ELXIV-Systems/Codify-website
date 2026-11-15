@@ -12,7 +12,7 @@ const TITLE_RESERVE = 120;
 const SMALL_MAX = 450;
 const MOBILE_BIG_MAX = 520;
 
-const SIZE_FACTOR = 0.80;
+const SIZE_FACTOR = 0.84;
 
 const BOX_GAP = 40;
 const BOX_MIN = 280;
