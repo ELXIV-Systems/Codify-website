@@ -102,10 +102,10 @@ export default function Hero() {
         <header
           ref={headerRef}
           className="
-            z-20 flex
+            z-50 flex
             px-5 pt-6
             opacity-0
-            relative items-start justify-between gap-4 ma:pt-10 wide:px-24 wide:pt-12
+            fixed inset-x-0 top-0 items-start justify-between gap-4 ma:pt-10 wide:px-24 wide:pt-12
             md:px-12
           "
         >

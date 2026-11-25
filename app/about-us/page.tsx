@@ -35,7 +35,7 @@ const partners: Partner[] = [
 export default function AboutUS() {
   return (
     <div
-      id="about"
+      id="About"
       className="
         overflow-x-clip
         w-full

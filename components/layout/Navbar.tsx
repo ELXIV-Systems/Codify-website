@@ -4,8 +4,10 @@ import Link from "next/link";
 import React from "react";
 
 const links = [
-  { label: "Contact Us", href: "#contact" },
-  { label: "Location", href: "#location" },
+  {label: "Home", href: "/"},
+  { label: "About Us", href: "#About" },
+  { label: "Contact Us", href: "#Contact" },
+  { label: "Location", href: "#Location" },
 ];
 
 export default function Navbar() {
