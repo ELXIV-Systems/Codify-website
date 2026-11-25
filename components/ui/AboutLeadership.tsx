@@ -43,7 +43,7 @@ const LEADERS = [
       "Short description about leader two. Short description about leader two. Short description about leader two.",
   },
   {
-    src: "/images/leaders/leader-3.jpg",
+    src: "/images/leaders/leader-3.png",
     alt: "leader 3",
     name: "Leader Three",
     description:

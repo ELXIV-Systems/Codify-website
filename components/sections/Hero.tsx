@@ -91,7 +91,9 @@ export default function Hero() {
             src="/images/hero-bg.png"
             alt="computerlab classroom"
             fill
-            className="z-20"
+            priority
+            sizes="100vw"
+            className="absolute inset-0 z-0 object-cover object-center"
           />
         </div>
 
