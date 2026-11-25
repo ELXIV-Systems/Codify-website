@@ -30,27 +30,26 @@ const LIFT_DEPTH = 0.16;
 const LEADERS = [
   {
     src: "/images/leaders/leader-1.png",
-    alt: "leader 1",
-    name: "Leader One",
+    alt: "Alex Morgan",
+    name: "Alex Morgan",
     description:
-      "Short description about leader one. Short description about leader one. Short description about leader one.",
+      "With a strong passion for innovation and technology, Alex focuses on driving strategic growth, building meaningful partnerships, and ensuring CODiFY continues to deliver valuable learning experiences.",
   },
   {
     src: "/images/leaders/leader-2.png",
-    alt: "leader 2",
-    name: "Leader Two",
+    alt: "Olivia Bennett",
+    name: "Olivia Bennett",
     description:
-      "Short description about leader two. Short description about leader two. Short description about leader two.",
+      "Dedicated to educational excellence, Olivia works to create engaging learning experiences, support academic development, and help students build the knowledge and confidence needed for their future careers.",
   },
   {
     src: "/images/leaders/leader-3.png",
-    alt: "leader 3",
-    name: "Leader Three",
+    alt: "Ethan Brooks",
+    name: "Ethan Brooks",
     description:
-      "Short description about leader three. Short description about leader three. Short description about leader three.",
+      "Focused on operational excellence and student success, Ethan helps coordinate daily activities, strengthen the learning environment, and turn CODiFY's educational vision into meaningful results.",
   },
 ];
-
 type Slot = { x: number; y: number; scale: number };
 type Layout = {
   desktop: boolean;
