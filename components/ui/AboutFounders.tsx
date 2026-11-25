@@ -35,22 +35,25 @@ const FS = {
     "translate-y-10 opacity-0 " +
     "md:group-hover:translate-y-0 md:group-hover:opacity-100 ",
   captionOpen: "translate-y-0 opacity-100 ",
-  captionh: "text-base md:text-2xl wide:text-4xl text-[#FFCC00E6]",
+  captionh: "pl-2 text-base md:text-2xl wide:text-4xl text-[#FFCC00E6]",
+  captionRole: "text-sm md:text-lg wide:text-2xl text-white/80",
   captionP: "text-sm leading-snug md:text-2xl md:leading-normal wide:text-3xl ",
 };
 
 const FOUNDERS = [
   {
-    src: "/images/founders/jeff-bezos.jpeg",
-    alt: "Jeff Bezos Founder",
-    name: "Jeff Bezos",
-    text: "Jeff Bezos is a visionary entrepreneur and the founder of Amazon. His long-term thinking, customer-focused approach, and passion for innovation transformed online shopping and reshaped the global e-commerce industry.",
+    src: "/images/founders/Sophia.png",
+    alt: "Co-Founder & Managing Director",
+    name: "Sophia Bennett",
+    role: "Co-Founder & Managing Director",
+    text: "With a strong belief in accessible, high-quality education, Sophia focuses on shaping CODiFY's vision, nurturing its learning community, and creating opportunities for students to develop the skills they need to succeed in a rapidly evolving digital world.",
   },
   {
-    src: "/images/founders/steve-jobs.jpg",
-    alt: "Steve Jobs Founder",
-    name: "Steve Jobs",
-    text: "Steve Jobs was a visionary entrepreneur and co-founder of Apple. His passion for innovation, creativity, and exceptional design transformed the technology industry and changed the way people interact with the world.",
+    src: "/images/founders/Daniel.png",
+    alt: "Co-Founder & Academic Director",
+    name: "Daniel Carter",
+    role: "Co-Founder & Academic Director",
+    text: "Driven by a passion for technology and education, Daniel envisioned CODiFY as a place where practical skills meet real-world opportunities. His focus is on building an innovative learning environment that empowers students to turn knowledge into confidence and creativity.",
   },
 ];
 
@@ -58,11 +61,13 @@ function FounderCard({
   src,
   alt,
   name,
+  role,
   text,
 }: {
   src: string;
   alt: string;
   name: string;
+  role: string;
   text: string;
 }) {
   const cardRef = useRef<HTMLElement>(null);
@@ -175,7 +180,8 @@ function FounderCard({
       <figcaption
         className={`${FS.caption} ${open ? FS.captionOpen : FS.captionClosed}`}
       >
-        <h3 className={FS.captionh}>{name}</h3>
+        <h2 className={FS.captionh}>{name}</h2>
+        <h3 className={FS.captionRole}>{role}</h3>
         <p className={FS.captionP}>{text}</p>
       </figcaption>
     </figure>
@@ -190,7 +196,7 @@ export default function Founders() {
         <SectionTitle
           title="Meet the Founders"
           highlight={["Founders"]}
-          subtitle="codify was born in 2022 from a simple belief: top-tier education shouldn't be locked behind traditional doors."
+          subtitle="codify was born in 2026 from a simple belief: top-tier education shouldn't be locked behind traditional doors."
         />
       </div>
 
@@ -199,7 +205,6 @@ export default function Founders() {
           <FounderCard key={f.src} {...f} />
         ))}
       </div>
-      <p>The individuals featured in this section are personal inspirations of mine. I chose to include them in this project as part of my personal practice and portfolio development. They are not affiliated with CODiFY.</p>
     </div>
   );
 }
