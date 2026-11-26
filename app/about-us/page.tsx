@@ -75,7 +75,7 @@ export default function AboutUS() {
         >
           <ScrollRevealHeading
             id="about-heading"
-            endTrigger="#about"
+            endTrigger="#About"
             segments={[
               { text: "“Building practical " },
               { text: "skills", highlight: true },
