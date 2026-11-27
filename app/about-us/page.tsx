@@ -16,20 +16,12 @@ export const metadata: Metadata = {
 };
 
 const partners: Partner[] = [
-  { name: "Office", logo: "/images/partners/1.png" },
-  { name: "Xiaomi", logo: "/images/partners/2.png" },
-  {
-    name: "Samsung",
-    logo: "/images/partners/3.png",
-  },
-  {
-    name: "iphone",
-    logo: "/images/partners/4.png",
-  },
-  {
-    name: "Google",
-    logo: "/images/partners/5.png",
-  },
+  { name: "Gsap", logo: "/images/partners/gsap.png" },
+  { name: "Laravel", logo: "/images/partners/laravel.png" },
+  { name: "Next.js", logo: "/images/partners/nextjs.png" },
+  { name: "Node.js", logo: "/images/partners/nodejs.png" },
+  { name: "React", logo: "/images/partners/react.png" },
+  { name: "typeScript", logo: "/images/partners/typescript.png" },
 ];
 
 export default function AboutUS() {
