@@ -337,7 +337,7 @@ export default function LeadershipManagement() {
   })();
 
   return (
-    <div className="flex flex-col h-svh pt-2 md:pt-4 wide:pt-8 items-center text-white">
+    <div className="flex flex-col h-svh pt-22 md:pt-24 wide:pt-28 items-center text-white">
       <SectionTitle title="Leadership & Management" highlight={["&"]} />
 
       <div className="flex flex-1 w-full items-center justify-center">
