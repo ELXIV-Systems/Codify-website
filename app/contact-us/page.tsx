@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { CONTACT } from "@/components/contact/contact.config";
+import AnimatedBackground from "@/components/ui/AnimatedBackground";
 
 export const metadata: Metadata = {
   title: "Contact Us | CODiFY",
@@ -10,11 +11,12 @@ export const metadata: Metadata = {
 
 export default function ContactUsPage() {
   return (
-    <main className="min-h-svh bg-[#0A0510] px-6 pt-28 pb-16 text-white md:px-12">
+    <main className="min-h-svh px-6 pt-28 pb-16 text-white md:px-12">
+      <AnimatedBackground />
       <h1 className="sr-only">Contact Us</h1>
       <div className="mx-auto flex max-w-6xl flex-col gap-12 md:flex-row md:items-start md:gap-16">
         <section className="flex flex-1 flex-col gap-8">
-                    <SectionTitle
+          <SectionTitle
             title={CONTACT.title}
             highlight={CONTACT.highlight}
             subtitle={CONTACT.subtitle}
