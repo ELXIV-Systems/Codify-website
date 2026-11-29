@@ -14,7 +14,7 @@ const CHUNKS = [
   "quality, market-driven education in a supportive and motivating",
   "environment. We aim to prepare confident, skilled students for the",
   "future while nurturing continuous growth and an unwavering belief in",
-  "their potential",
+  "their potential.",
 ];
 
 // حالت اولیه هر کلمه
@@ -112,8 +112,8 @@ export default function TechSkill() {
         "h-svh text-center text-white/90 flex items-center justify-center " + "flex-col"
       }
     >
-      <p className="text-[18px] xs:text-[22px] md:text-[42px] xl:text-[54px] wide:text-[84px] text-right w-[95%] xs:w-[85%]">
-        We provide practical, high-
+      <p className="text-[18px] xs:text-[22px] md:text-[42px] xl:text-[54px] wide:text-[84px] w-[95%] xs:w-[85%]">
+      We provide practical, high-
       </p>
       <p
         ref={textRef}

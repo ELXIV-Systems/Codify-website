@@ -10,6 +10,8 @@ const START = "top 85%";
 const END = "bottom top";
 const TOGGLE_ACTIONS = "restart reset restart reset";
 const DEFAULT_TITLE_SIZE = "text-2xl md:text-4xl lg:text-6xl wide:text-[110px]";
+const DEFAULT_SUBTITLE_SIZE =
+  "text-xl md:text-3xl lg:text-4xl wide:text-5xl pb-2 xs:pb-4 md:pb-6 lg:pb-8 xl:pb-12 wide:pb-16";
 const WORD_DURATION = 1.4;
 const WORD_STAGGER = 0.12;
 const WORD_EASE = "power4.out";
@@ -24,6 +26,7 @@ type SectionTitleProps = {
   subtitle?: string;
   titleClassName?: string;
   toggleActions?: string;
+  subtitleClassName?: string;
 };
 
 export default function SectionTitle({
@@ -32,6 +35,7 @@ export default function SectionTitle({
   subtitle,
   titleClassName = DEFAULT_TITLE_SIZE,
   toggleActions = TOGGLE_ACTIONS,
+  subtitleClassName = DEFAULT_SUBTITLE_SIZE,
 }: SectionTitleProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const words = title.split(" ");
@@ -86,9 +90,7 @@ export default function SectionTitle({
         ))}
       </h2>
       {subtitle && (
-        <p className="sub text-xl md:text-3xl lg:text-4xl wide:text-5xl pb-2 xs:pb-4 md:pb-6 lg:pb-8 xl:pb-12 wide:pb-16">
-          {subtitle}
-        </p>
+        <p className={`sub ${subtitleClassName}`}>{subtitle}</p>
       )}
     </div>
   );
