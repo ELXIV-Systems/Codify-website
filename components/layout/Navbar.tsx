@@ -5,9 +5,9 @@ import React from "react";
 
 const links = [
   {label: "Home", href: "/"},
-  { label: "About Us", href: "#About" },
-  { label: "Contact Us", href: "#Contact" },
-  { label: "Location", href: "#Location" },
+  { label: "About Us", href: "/#About" },
+  { label: "Contact Us", href: "/contact-us" },
+  { label: "Location", href: "/location" },
 ];
 
 export default function Navbar() {
