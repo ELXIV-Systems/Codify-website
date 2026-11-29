@@ -3,6 +3,7 @@ import Link from "next/link";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { CONTACT } from "@/components/contact/contact.config";
 import AnimatedBackground from "@/components/ui/AnimatedBackground";
+import ContactForm from "@/components/contact/ContactForm";
 
 export const metadata: Metadata = {
   title: "Contact Us | CODiFY",
@@ -36,7 +37,7 @@ export default function ContactUsPage() {
         </section>
         <section className="flex-1">
           <div className="rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur-md">
-            Form goes here
+          <ContactForm/>
           </div>
         </section>
       </div>
