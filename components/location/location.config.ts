@@ -1,14 +1,20 @@
 export const LOCATION = {
   title: "Find Us",
   highlight: ["Us"],
-  subtitle: "Visit our academy or get in touch. We would love to meet you and answer your questions in person.",
+  subtitle: "Visit our campus or get in touch with us. We would love to meet you.",
   address: {
-    label: "Our Address",
-    lines: ["Jinnah Road", "Quetta, Balochistan", "Pakistan"],
+    label: "Address",
+    lines: ["Main Street, Hazara Town", "Quetta, Balochistan, Pakistan"],
   },
-  hours: { label: "Opening Hours", value: "Mon - Sat, 9:00 AM - 6:00 PM" },
+  hours: {
+    label: "Opening Hours",
+    lines: ["Monday to Saturday: 9:00 AM to 6:00 PM", "Sunday: Closed"],
+  },
   phone: { label: "Call us", value: "+92 300 0000000" },
-  coordinates: { lat: 30.1798, lng: 66.975 },
-  zoom: 15,
+  map: {
+    query: "Hazara Town, Quetta, Pakistan",
+    zoom: 14,
+    title: "CODiFY location map",
+  },
   directions: { label: "Get Directions" },
 };
