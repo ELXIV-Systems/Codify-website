@@ -1,14 +1,9 @@
-import SiteHeader from "../../components/layout/SiteHeader";
+import PageShell from "../../components/layout/PageShell";
 
 export default function ContactUsLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  return (
-    <>
-      <SiteHeader />
-      {children}
-    </>
-  );
+  return <PageShell>{children}</PageShell>;
 }

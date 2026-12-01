@@ -56,3 +56,33 @@ body {
 html {
   scroll-behavior: smooth;
 }
+
+.page-scroll {
+  --cut: 4rem;
+  --fade: 1.25rem;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent var(--cut),
+    #000 calc(var(--cut) + var(--fade))
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent var(--cut),
+    #000 calc(var(--cut) + var(--fade))
+  );
+}
+
+@media (min-width: 48rem) {
+  .page-scroll {
+    --cut: 6rem;
+    --fade: 1rem;
+  }
+}
+
+@media (min-width: 150rem) {
+  .page-scroll {
+    --cut: 9rem;
+  }
+}

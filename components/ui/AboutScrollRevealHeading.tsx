@@ -3,6 +3,7 @@
 import { Fragment, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { getScroller } from "../layout/pageScroller";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -65,6 +66,7 @@ export default function ScrollRevealHeading({
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: heading,
+          scroller: getScroller(),
           endTrigger: endEl,
           start,
           end,

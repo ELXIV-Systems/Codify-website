@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import SectionTitle from "./SectionTitle";
+import { getScroller } from "../layout/pageScroller";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -48,6 +48,7 @@ export default function TechSkill() {
     const section = sectionRef.current;
     const text = textRef.current;
     if (!section || !text) return;
+    const scroller = getScroller();
 
     const ctx = gsap.context(() => {
       const chunks = text.querySelectorAll<HTMLElement>("[data-chunk]");
@@ -68,6 +69,7 @@ export default function TechSkill() {
           ease: "none",
           scrollTrigger: {
             trigger: section,
+            scroller,
             start: GHOST_START,
             end: GHOST_END,
             scrub: true,
@@ -78,6 +80,7 @@ export default function TechSkill() {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: section,
+          scroller,
           start: PIN_START,
           end: PIN_LENGTH,
           pin: true,
@@ -109,11 +112,12 @@ export default function TechSkill() {
     <div
       ref={sectionRef}
       className={
-        "h-svh text-center text-white/90 flex items-center justify-center " + "flex-col"
+        "h-svh text-center text-white/90 flex items-center justify-center " +
+        "flex-col"
       }
     >
       <p className="text-[18px] xs:text-[22px] md:text-[42px] xl:text-[54px] wide:text-[84px] w-[95%] xs:w-[85%]">
-      We provide practical, high-
+        We provide practical, high-
       </p>
       <p
         ref={textRef}

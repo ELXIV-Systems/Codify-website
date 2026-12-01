@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import AnimatedBackground from "@/components/ui/AnimatedBackground";
 import { Partner } from "@/components/ui/AboutPartnerCard";
 import PartnersSlider from "@/components/ui/AboutPartnersSlider";
 import ScrollRevealHeading from "@/components/ui/AboutScrollRevealHeading";
@@ -36,7 +35,6 @@ export default function AboutUS() {
         md:px-12
       "
     >
-      <AnimatedBackground />
       <div
         className="
           flex flex-col

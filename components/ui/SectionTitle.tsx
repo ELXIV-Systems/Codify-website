@@ -3,11 +3,11 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { getScroller, getCutPx } from "../layout/pageScroller";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const START = "top 85%";
-const END = "bottom top";
 const TOGGLE_ACTIONS = "restart reset restart reset";
 const DEFAULT_TITLE_SIZE = "text-2xl md:text-4xl lg:text-6xl wide:text-[110px]";
 const DEFAULT_SUBTITLE_SIZE =
@@ -48,8 +48,9 @@ export default function SectionTitle({
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: rootRef.current,
+          scroller: getScroller(),
           start: START,
-          end: END,
+         end: () => `bottom ${getCutPx()}px`,
           toggleActions,
         },
       });
@@ -89,9 +90,7 @@ export default function SectionTitle({
           </span>
         ))}
       </h2>
-      {subtitle && (
-        <p className={`sub ${subtitleClassName}`}>{subtitle}</p>
-      )}
+      {subtitle && <p className={`sub ${subtitleClassName}`}>{subtitle}</p>}
     </div>
   );
 }
