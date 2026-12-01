@@ -1,0 +1,145 @@
+import type { Metadata } from "next";
+import AnimatedBackground from "@/components/ui/AnimatedBackground";
+import { Partner } from "@/components/ui/AboutPartnerCard";
+import PartnersSlider from "@/components/ui/AboutPartnersSlider";
+import ScrollRevealHeading from "@/components/ui/AboutScrollRevealHeading";
+import ServicesList from "@/components/ui/AboutServicesList";
+import { services } from "@/data/services";
+import Founders from "@/components/ui/AboutFounders";
+import TechSkill from "@/components/ui/AboutTechSkill";
+import LeadershipManagement from "@/components/ui/AboutLeadership";
+import SectionTitle from "@/components/ui/SectionTitle";
+
+export const metadata: Metadata = {
+  title: "About Us | codify Academy",
+  description: "Learn about codify Academy, our mission, and our team.",
+};
+
+const partners: Partner[] = [
+  { name: "Office", logo: "/images/partners/1.png" },
+  { name: "Xiaomi", logo: "/images/partners/2.png" },
+  {
+    name: "Samsung",
+    logo: "/images/partners/3.png",
+  },
+  {
+    name: "iphone",
+    logo: "/images/partners/4.png",
+  },
+  {
+    name: "Google",
+    logo: "/images/partners/5.png",
+  },
+];
+
+export default function AboutUS() {
+  return (
+    <div
+      id="about"
+      className="
+        overflow-x-clip
+        w-full
+        px-5
+        wide:px-24 relative
+        md:px-12
+      "
+    >
+      <AnimatedBackground />
+      <div
+        className="
+          flex flex-col
+          min-h-svh w-full
+          px-2
+          wide:px-8
+          md:px-4
+        "
+      >
+        <section
+          aria-labelledby="partners-heading"
+          className="
+            flex flex-col overflow-x-clip
+            pt-4
+            wide:pt-16 items-center
+            md:pt-8
+          "
+        >
+          <PartnersSlider partners={partners} />
+        </section>
+
+        <section
+          aria-labelledby="about-heading"
+          className="
+            my-auto pb-[12vh]
+            wide:pb-[16vh]
+          "
+        >
+          <ScrollRevealHeading
+            id="about-heading"
+            endTrigger="#about"
+            segments={[
+              { text: "“Building practical " },
+              { text: "skills", highlight: true },
+              { text: " and digital proficiency for tomorrow’s " },
+              { text: "global", highlight: true },
+              { text: " leaders.”" },
+            ]}
+            className="
+              text-3xl md:text-[64px]
+              wide:text-9xl
+              lg:text-[85px]
+            "
+          />
+        </section>
+      </div>
+
+      <div
+        className="
+          min-h-svh w-full
+          px-2
+          wide:px-24
+          md:px-12
+        "
+      >
+        <section
+          aria-labelledby="mission-heading"
+          className="
+            w-fit
+            mt-2 pt-4 ml-auto
+            text-left
+            wide:pt-16 wide:mt-8
+            md:pt-8 md:mt-4
+          "
+        >
+          <SectionTitle
+            title="Beyond the Classroom :"
+            highlight={["Classroom"]}
+            subtitle="Our Full Range of Services"
+          />
+        </section>
+
+        <section
+          aria-labelledby="team-heading"
+          className="
+            mt-2 pt-2
+            wide:mt-8 wide:pt-8
+            md:mt-4 md:pt-4
+          "
+        >
+          <ServicesList items={services} />
+        </section>
+      </div>
+
+      <div className="h-svh">
+        <section>
+          <Founders />
+        </section>
+        <section>
+          <TechSkill />
+        </section>
+        <section>
+          <LeadershipManagement />
+        </section>
+      </div>
+    </div>
+  );
+}

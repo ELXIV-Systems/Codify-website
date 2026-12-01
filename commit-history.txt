@@ -1,0 +1,134 @@
+474a03c | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-16 10:13:18 +0500 | Update AboutTechSkill.tsx
+7a11513 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-16 10:07:36 +0500 | Update AboutTechSkill.tsx
+141d9ec | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-16 09:23:17 +0500 | Fix swapped Founders and ScrollRevealHeading components
+f84a559 | ELXIV Systems | baratalihaidari388@gmail.com | 2026-11-15 22:10:09 +0500 | Merge pull request #1 from ELXIV-Systems/feat/leadership-info-box
+6d94875 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-15 21:59:07 +0500 | Founders: touch support for captions, smaller images, fix caption clipping
+129316b | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-15 20:54:23 +0500 | Add info box on wide screens and tap overlay on mobile in LeadershipManagement
+f39364b | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-13 11:35:24 +0500 | Update AboutServicesList.tsx
+69a5863 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-12 22:41:10 +0500 | update some design
+714c020 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-12 22:39:08 +0500 | update some design
+4c0e916 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-12 22:29:36 +0500 | Update HeroV2.tsx
+f97d5e8 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-12 22:26:56 +0500 | Update AboutLeadership.tsx
+808cd22 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-11 09:33:19 +0500 | feat(leadership): show leader name and description in hover overlay
+51bb82d | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-11 06:44:46 +0500 | feat(seo): add sr-only h1 to hero section
+d5cbc4a | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-11 06:23:48 +0500 | feat(hero): add smooth intro animation for hero background
+8cbc11d | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-10 10:27:13 +0500 | update some style
+9004c27 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-10 10:01:00 +0500 | Update AboutLeadership.tsx
+9fb8e0d | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-10 09:10:32 +0500 | Update AboutLeadership.tsx
+dc9a296 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-10 09:01:35 +0500 | update some style
+510508c | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-09 10:49:30 +0500 | update some design
+be32cc7 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-09 09:47:38 +0500 | Update page.tsx
+a499821 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-07 17:08:20 +0500 | Update section styles
+3c8f560 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-07 16:28:59 +0500 | Improve responsive layouts and section styling
+9cec9ae | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-07 14:04:35 +0500 | feat(about): add animated SectionTitle for all About us headings
+42ef47c | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-07 09:59:28 +0500 | feat(leadership): add animated rotating leader photos
+0e7c0b1 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-06 23:20:21 +0500 | Update page.tsx
+dff800f | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-06 23:09:09 +0500 | Add scroll text reveal and smooth 3D hover for founder cards
+9be2d2a | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-06 19:14:29 +0500 | Update AboutFounders.tsx
+342fd58 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-06 18:29:31 +0500 | updated founders component
+f631fb6 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-06 10:06:38 +0500 | feat: build About Us page with founders section
+77f6541 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-06 07:07:39 +0500 | feat: add founders section to About Us page
+e8d3ee4 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-05 22:21:41 +0500 | Update ScrollRevealHeading.tsx
+5078af1 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-05 22:15:56 +0500 | Update various UI designs and styling
+4751662 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-05 19:59:24 +0500 | Merge branch 'main' of https://github.com/kh4dij4/netify
+f6224ef | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-05 10:36:39 +0500 | update floating image , loading splash scroll
+025ce6e | kh4dij4 | kh4dij4.4li15@gmail.com | 2026-11-05 09:46:22 +0500 | Merge branch 'main' of https://github.com/kh4dij4/netify
+10765b8 | kh4dij4 | kh4dij4.4li15@gmail.com | 2026-11-05 09:45:55 +0500 | update
+acc696f | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-05 07:19:02 +0500 | Update ScrollRevealHeading.tsx
+8c3f16c | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-05 06:38:42 +0500 | update some design of partnerCard
+b6865b1 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-04 10:19:05 +0500 |  updated about us design
+cfb63e9 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-04 08:40:50 +0500 | Update content and improve hover interactions
+2ff986a | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-03 16:37:30 +0500 | Update ServicesList.tsx
+834c8c5 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-03 16:34:37 +0500 | update service list
+eca4561 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-03 16:06:24 +0500 | feat(about): add floating image effects and polish services list
+05ab6d6 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-03 14:17:11 +0500 | feat(about): add services list with hover state and floating image
+9b85a9a | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-03 11:19:57 +0500 | updated about us animations
+34b55af | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-03 09:55:45 +0500 | feat(about): split About page into two full-screen sections
+6ecafcd | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-02 23:59:47 +0500 | Update page.tsx
+d30b5cb | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-02 10:07:57 +0500 | Update page.tsx
+2a24fb3 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-02 08:49:21 +0500 | add scroll-driven letter reveal heading" -m "- Add ScrollRevealHeading client component: splits the heading into letters
+074ce37 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-02 00:45:38 +0500 | update about us page
+f99425d | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-02 00:14:48 +0500 | Update page.tsx
+b726c97 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-01 23:00:31 +0500 |  add partners slider with horizontal GSAP animation" -m "- Add PartnersSlider client component: one partner card at a time
+6d5b7d3 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-01 21:37:31 +0500 | feat(about): add PartnerCard component and partners section
+29480bb | Baratali Haidari | baratalihaidari388@gmail.com | 2026-11-01 18:40:56 +0500 | add components/ui/PartnerCard.tsx components/ui/PartnersSlider.tsx app/about-us/page.tsx public/images/partners/
+82e85f8 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-30 10:33:51 +0500 | feat(hero): show cards and typed text right after NETiFY typing ends
+2f7e878 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-30 09:01:43 +0500 | feat(about): add animated blob background to About Us page
+dfa3fcd | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-30 08:23:54 +0500 | feat(about): add animated blob background to About Us page
+503d375 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-30 07:27:43 +0500 | feat(about): add About Us page with semantic structure and metadata
+7f6e0a9 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-30 05:51:35 +0500 | Agent host session d2bbe803-050b-456a-83e4-8ffed581a7e5 - turn 3
+8a51581 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-30 05:51:34 +0500 | Agent host session d2bbe803-050b-456a-83e4-8ffed581a7e5 - turn 3 start
+8d5f109 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-30 05:48:50 +0500 | Agent host session d2bbe803-050b-456a-83e4-8ffed581a7e5 - turn 2
+15df98a | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-30 05:48:50 +0500 | Agent host session d2bbe803-050b-456a-83e4-8ffed581a7e5 - turn 2 start
+4c216b8 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-30 05:44:10 +0500 | Agent host session d2bbe803-050b-456a-83e4-8ffed581a7e5 - turn 1
+9e34e36 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-30 05:44:09 +0500 | Agent host session d2bbe803-050b-456a-83e4-8ffed581a7e5 - turn 1 start
+98dad4c | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-30 05:43:57 +0500 | Agent host session d2bbe803-050b-456a-83e4-8ffed581a7e5 - baseline checkpoint
+7ea1a98 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-29 15:57:04 +0500 | Update CardStack.tsx
+6cf7301 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-29 15:25:41 +0500 | Update HeroV2.tsx
+263f8af | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-29 14:22:53 +0500 | feat(hero): loop the typing animation in AnimatedText
+93a13e3 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-29 14:14:53 +0500 | Update AnimatedNetify.tsx
+dbbe085 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-29 12:37:44 +0500 | feat(hero): sequence hero animations after the splash screen
+236e172 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-29 11:49:42 +0500 | fix(hero): fix mobile scroll, dot alignment on i, and eslint any error
+59cdf92 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-29 10:57:12 +0500 | Update HeroV2.tsx
+dac61e8 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-29 10:20:21 +0500 | resolved some problems
+3de477e | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-29 09:41:12 +0500 | resolved some problems
+93e0b19 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-29 07:54:37 +0500 | Update LoadingPage.tsx
+34d08de | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-29 07:32:06 +0500 | Update LoadingPage.tsx
+ac7e570 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-28 12:02:29 +0500 | Update LoadingPage.tsx
+761aaaa | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-28 11:50:08 +0500 | Update LoadingPage.tsx
+26c9cb6 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-27 22:52:43 +0500 | Update LoadingPage.tsx
+500743d | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-27 22:45:26 +0500 | Update LoadingPage.tsx
+05f56da | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-27 22:03:19 +0500 | Redesign splash loading animation
+9e7bef3 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-27 11:59:43 +0500 | // Code improvements and refinements
+b36f764 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-27 10:07:02 +0500 | fixed point of netify
+89df781 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-27 09:58:50 +0500 | update Some Style
+42bb996 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-27 09:47:43 +0500 | style(loading): make loading text visible below the spinner
+91eeaed | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-27 08:31:43 +0500 | Update Navbar.tsx
+2d86544 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-27 08:05:56 +0500 | feat(header): add entrance animation
+9304a7e | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-26 22:37:03 +0500 | fix: resolve background color issue
+0f4c813 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-26 22:23:10 +0500 | feat: add splash screen and global page loader
+5533ffa | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-25 21:43:08 +0500 | docs: complete README with tech stack and setup instructions" -m "- Add project highlights and full tech stack (Next.js, GSAP, Laravel, MySQL, Vercel)
+a07f9ef | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-25 21:28:30 +0500 | feat(hero): add glass CardStack and responsive hero layout
+90f299f | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-25 19:50:54 +0500 | Fix CardStack content configuration
+3f6ce25 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-25 19:37:30 +0500 | Adjust dot fall angle over the Y letter
+0dda7ab | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-25 18:00:14 +0500 | responsive components
+211f624 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-25 13:38:35 +0500 | refine hero intro text and cursor animation
+2401213 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-25 09:49:57 +0500 | add animated hero file intro text
+0469479 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-25 08:42:51 +0500 |  finish animated NETiFY
+c0d676d | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-24 16:21:34 +0500 | refine animated dot jump sequence
+8f2acb7 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-24 16:03:58 +0500 | fix TypeScript errors
+6055367 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-24 15:52:02 +0500 | refine Netify hero text and dot animation
+132943a | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-24 14:05:50 +0500 | feat: add animated Netify hero title
+69bd6bd | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-24 09:36:11 +0500 | Setting Tailwind Prettier Formatter
+63572ce | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-24 08:26:47 +0500 | feat: scaffold new animated hero section and install GSAP
+fec9a5d | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-23 23:17:15 +0500 | chore: configure Prettier and Tailwind class sorting
+4bceafc | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-23 21:43:10 +0500 | style: completed responsive
+4248824 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-23 20:31:07 +0500 | Update StatCard.tsx
+bdefd86 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-23 08:42:17 +0500 | style: improve hero responsiveness on large screens
+16bbb4c | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-22 23:19:36 +0500 | fix: configure wide screen breakpoint
+1e100a3 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-22 09:44:25 +0500 | Refine hamburger menu icon styling
+1846265 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-22 08:32:02 +0500 | Update Navbar.tsx
+2df30e5 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-22 08:28:14 +0500 | git commit -m "Improve responsive navbar and menu interactions"
+34d4301 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-22 01:14:05 +0500 | Merge remote-tracking branch 'personal/main'
+ca8737d | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-22 01:06:26 +0500 | style: improve mobile responsiveness
+03cb6e1 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-22 00:58:22 +0500 | `style: improve mobile responsiveness`
+026b4d6 | Barox Haidari | baratalihaidari388@gmail.com | 2026-10-21 11:31:15 +0500 | Enhance README with project information and demo
+c2f60c1 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-21 10:58:46 +0500 | Update netify.png
+ea9f197 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-21 10:22:39 +0500 | fixed responsive
+1cd1fa8 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-21 08:43:02 +0500 | Update StatCard
+4870317 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-21 08:13:41 +0500 | Update README.md
+df6b398 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-21 00:06:21 +0500 | create netify.png address for readme file
+89d46df | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-21 00:00:52 +0500 | Merge branch 'main' of https://github.com/kh4dij4/netify
+ce9de52 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-21 00:00:19 +0500 | Create netify.png
+5b564a4 | Barox Haidari | baratalihaidari388@gmail.com | 2026-10-20 18:57:55 +0000 | Add initial README with project title and image
+d4ca2cc | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-20 23:53:56 +0500 | feat: complete responsive hero section across device orientations
+bb42731 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-20 23:45:50 +0500 | style: optimize hero and stat card for mobile landscape
+388234f | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-20 23:10:07 +0500 | feat: complete responsive hero section and UI animations
+9ea6617 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-20 12:29:17 +0500 | feat: add responsive hamburger navigation menu
+e014345 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-20 10:12:38 +0500 | fix: resolve Tailwind CSS styling issue
+129c0eb | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-20 09:08:17 +0500 | feat: responsive design with Tailwind CSS
+8995079 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-19 23:09:06 +0500 | feat(hero): implement hero section layout and responsive design
+d9c5deb | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-19 18:39:03 +0500 | Merge branch 'main' of https://github.com/kh4dij4/netify
+bfc9bbe | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-19 10:40:03 +0500 | Create Next.js frontend project and configure Poppins and Aribau fonts
+72541b2 | Baratali Haidari | baratalihaidari388@gmail.com | 2026-10-19 10:40:03 +0500 | Initial commit: Next.js project with Poppins and Aribau fonts
+080d88d | kh4dij4 | kh4dij4.4li15@gmail.com | 2026-10-12 10:21:09 +0500 | Initial commit
