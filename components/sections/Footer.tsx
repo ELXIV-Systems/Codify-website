@@ -10,7 +10,9 @@ import { FOOTER } from "@/components/footer/footer.config";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const START = "top 75%";
+const LINE_START = "top 85%";
+const BUTTON_START = "top 80%";
+const GRID_START = "top 75%";
 const TOGGLE_ACTIONS = "restart reset restart reset";
 const LINE_DURATION = 1.2;
 const ITEM_DURATION = 0.8;
@@ -54,7 +56,7 @@ export default function Footer() {
         scrollTrigger: {
           trigger: "[data-footer-line]",
           scroller,
-          start: START,
+          start: LINE_START,
           toggleActions: TOGGLE_ACTIONS,
         },
       });
@@ -67,7 +69,7 @@ export default function Footer() {
         scrollTrigger: {
           trigger: "[data-footer-button]",
           scroller,
-          start: START,
+          start: BUTTON_START,
           toggleActions: TOGGLE_ACTIONS,
         },
       });
@@ -81,7 +83,7 @@ export default function Footer() {
         scrollTrigger: {
           trigger: "[data-footer-grid]",
           scroller,
-          start: START,
+          start: GRID_START,
           toggleActions: TOGGLE_ACTIONS,
         },
       });
