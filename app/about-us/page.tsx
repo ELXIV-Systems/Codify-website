@@ -119,7 +119,7 @@ export default function AboutUS() {
         </section>
       </div>
 
-      <div className="h-svh">
+      <div className="min-h-svh">
         <section>
           <Founders />
         </section>

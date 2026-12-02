@@ -4,12 +4,13 @@ import Navbar from "./Navbar";
 export default function SiteHeader() {
   return (
     <header
+      data-site-header
       className="
         fixed inset-x-0 top-0 z-50
         flex items-start justify-between gap-4
         px-5 pt-6
-        ma:pt-10 wide:px-24 wide:pt-12
-        md:px-12
+        md:px-12 md:pt-10
+        wide:px-24 wide:pt-12
       "
     >
       <Navbar />

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { getHeaderCutPx } from "./pageScroller";
 
 const GRADIENT =
   "linear-gradient(to bottom, transparent calc(var(--cut) + var(--offset)), #000 calc(var(--cut) + var(--offset) + var(--fade)))";
@@ -21,7 +22,9 @@ export default function TopMask({
 
     const update = () => {
       raf = 0;
-      // موقعیت بالای ویوپورت نسبت به بالای این wrapper
+      const line = getHeaderCutPx();
+      if (line > 0) el.style.setProperty("--offset", `${line}px`);
+      // فاصلهٔ بالای این لایه تا بالای ویوپورت؛ خط محو را روی لبهٔ پایین هدر نگه می‌دارد
       el.style.setProperty("--cut", `${-el.getBoundingClientRect().top}px`);
     };
     const onScroll = () => {
@@ -31,9 +34,21 @@ export default function TopMask({
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
+    window.visualViewport?.addEventListener("resize", onScroll);
+    window.visualViewport?.addEventListener("scroll", onScroll);
+
+    const header = document.querySelector("[data-site-header]");
+    const menu = document.getElementById("main-menu");
+    const observer = new ResizeObserver(onScroll);
+    if (header) observer.observe(header);
+    if (menu) observer.observe(menu);
+
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      window.visualViewport?.removeEventListener("resize", onScroll);
+      window.visualViewport?.removeEventListener("scroll", onScroll);
+      observer.disconnect();
       if (raf) cancelAnimationFrame(raf);
     };
   }, []);

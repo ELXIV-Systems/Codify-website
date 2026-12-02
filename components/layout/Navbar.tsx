@@ -43,7 +43,6 @@ export default function Navbar() {
     window.setTimeout(() => {
       setIsBlinking(false);
     }, 180);
-    window.setTimeout(() => {}, 180);
   };
 
   return (

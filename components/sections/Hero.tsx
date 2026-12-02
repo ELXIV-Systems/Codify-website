@@ -4,6 +4,7 @@ import { useState, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import Image from "next/image";
 import Navbar from "../layout/Navbar";
+import TopMask from "../layout/TopMask";
 import AnimatedCodify from "../ui/HeroAnimatedCodify";
 import AnimatedText from "../ui/HeroAnimatedText";
 import CardStack from "../ui/HeroCardStack";
@@ -101,12 +102,14 @@ export default function Hero() {
 
         <header
           ref={headerRef}
+          data-site-header
           className="
             z-50 flex
             px-5 pt-6
             opacity-0
-            fixed inset-x-0 top-0 items-start justify-between gap-4 ma:pt-10 wide:px-24 wide:pt-12
-            md:px-12
+            fixed inset-x-0 top-0 items-start justify-between gap-4
+            md:px-12 md:pt-10
+            wide:px-24 wide:pt-12
           "
         >
           <Navbar />
@@ -123,50 +126,52 @@ export default function Hero() {
           />
         </header>
 
-        <div
-          ref={contentRef}
-          className="
-            z-20 flex flex-col
-            px-5
-            opacity-0
-            absolute inset-x-0 top-[40%] md:top-[44%] -translate-y-1/2 items-start gap-8 portrait:relative portrait:top-auto portrait:translate-y-0 portrait:mt-auto landscape:flex-row landscape:items-center landscape:justify-between landscape:gap-6 portrait:pb-8 wide:px-24
-            md:px-12
-          "
-        >
-          {wordmarkDone && (
-            <>
-              <AnimatedText />
-              <CardStack
-                className="
-                  shrink-0 portrait:self-center
-                "
-              />
-            </>
-          )}
-        </div>
+        <TopMask className="relative z-20 flex min-h-svh w-full flex-1 flex-col">
+          <div
+            ref={contentRef}
+            className="
+              z-20 flex flex-col
+              px-5
+              opacity-0
+              absolute inset-x-0 top-[40%] md:top-[44%] -translate-y-1/2 items-start gap-8 portrait:relative portrait:top-auto portrait:translate-y-0 portrait:mt-auto landscape:flex-row landscape:items-center landscape:justify-between landscape:gap-6 portrait:pb-8 wide:px-24
+              md:px-12
+            "
+          >
+            {wordmarkDone && (
+              <>
+                <AnimatedText />
+                <CardStack
+                  className="
+                    shrink-0 portrait:self-center
+                  "
+                />
+              </>
+            )}
+          </div>
 
-        <div
-          className={`
-            flex z-20 px-5 pb-0
-            justify-center absolute inset-x-0 bottom-0 
-            portrait:relative portrait:translate-y-0 portrait:bottom-auto portrait:mt-2
-            md:px-12 wide:px-24 translate-y-[2em]
-          `}
-        >
-          {codifyStarted ? (
-            <AnimatedCodify onTypingComplete={() => setWordmarkDone(true)} />
-          ) : (
-            <span
-              aria-hidden
-              className="
-                font-heading font-bold leading-none text-[15.5vw]
-                invisible
-              "
-            >
-              CODiFY
-            </span>
-          )}
-        </div>
+          <div
+            className={`
+              flex z-20 px-5 pb-0
+              justify-center absolute inset-x-0 bottom-0
+              portrait:relative portrait:translate-y-0 portrait:bottom-auto portrait:mt-2
+              md:px-12 wide:px-24 translate-y-[2em]
+            `}
+          >
+            {codifyStarted ? (
+              <AnimatedCodify onTypingComplete={() => setWordmarkDone(true)} />
+            ) : (
+              <span
+                aria-hidden
+                className="
+                  font-heading font-bold leading-none text-[15.5vw]
+                  invisible
+                "
+              >
+                CODiFY
+              </span>
+            )}
+          </div>
+        </TopMask>
       </section>
     </>
   );
