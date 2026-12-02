@@ -49,8 +49,8 @@ export default function AboutUS() {
           className="
             flex flex-col overflow-x-clip
             pt-4
-            wide:pt-16 items-center
-            md:pt-8
+            wide:pt-32 items-center
+            md:pt-28
           "
         >
           <PartnersSlider partners={partners} />
@@ -119,7 +119,7 @@ export default function AboutUS() {
         </section>
       </div>
 
-      <div className="min-h-svh">
+      <div className="h-svh">
         <section>
           <Founders />
         </section>
