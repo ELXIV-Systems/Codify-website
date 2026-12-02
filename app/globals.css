@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import 'lenis/dist/lenis.css';
 
 :root {
   --color-primary: #6007b1;
@@ -51,10 +52,6 @@ body {
 
 .animate-blink {
   animation: blink 0.99s step-end infinite;
-}
-
-html {
-  scroll-behavior: smooth;
 }
 
 .page-scroll {

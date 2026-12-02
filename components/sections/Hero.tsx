@@ -10,11 +10,17 @@ import AnimatedText from "../ui/HeroAnimatedText";
 import CardStack from "../ui/HeroCardStack";
 import LoadingPage from "../ui/LoadingPage";
 
+// Survives client-side navigation; resets only on a full page refresh.
+let splashShown = false;
+
 export default function Hero() {
-  const [loaded, setLoaded] = useState(false);
-  const [wordmarkDone, setWordmarkDone] = useState(false);
-  const [codifyStarted, setcodifyStarted] = useState(false);
-  const [bgDone, setBgDone] = useState(false);
+  // Captured once on mount: true when returning from another page
+  const [skip] = useState(splashShown);
+
+  const [loaded, setLoaded] = useState(skip);
+  const [bgDone, setBgDone] = useState(skip);
+  const [codifyStarted, setcodifyStarted] = useState(skip);
+  const [wordmarkDone, setWordmarkDone] = useState(skip);
 
   const headerRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -22,7 +28,7 @@ export default function Hero() {
 
   // Show the background after the splash loading screen disappears
   useLayoutEffect(() => {
-    if (!loaded || !bgRef.current) return;
+    if (skip || !loaded || !bgRef.current) return;
 
     const tween = gsap.fromTo(
       bgRef.current,
@@ -38,11 +44,11 @@ export default function Hero() {
     return () => {
       tween.kill();
     };
-  }, [loaded]);
+  }, [loaded, skip]);
 
   // Menu slides down and the main title animation begins
   useLayoutEffect(() => {
-    if (!bgDone || !headerRef.current) return;
+    if (skip || !bgDone || !headerRef.current) return;
 
     const tween = gsap.fromTo(
       headerRef.current,
@@ -58,11 +64,11 @@ export default function Hero() {
     return () => {
       tween.kill();
     };
-  }, [bgDone]);
+  }, [bgDone, skip]);
 
   // Cards and typing text animation
   useLayoutEffect(() => {
-    if (!wordmarkDone || !contentRef.current) return;
+    if (skip || !wordmarkDone || !contentRef.current) return;
 
     const tween = gsap.fromTo(
       contentRef.current,
@@ -72,11 +78,18 @@ export default function Hero() {
     return () => {
       tween.kill();
     };
-  }, [wordmarkDone]);
+  }, [wordmarkDone, skip]);
 
   return (
     <>
-      {!loaded && <LoadingPage onComplete={() => setLoaded(true)} />}
+      {!loaded && (
+        <LoadingPage
+          onComplete={() => {
+            splashShown = true;
+            setLoaded(true);
+          }}
+        />
+      )}
       <section
         className="
           flex flex-col overflow-hidden
@@ -87,7 +100,10 @@ export default function Hero() {
         "
       >
         <h1 className="sr-only">Codify Academy</h1>
-        <div ref={bgRef} className={`z-0 absolute inset-0 opacity-0`}>
+        <div
+          ref={bgRef}
+          className={`z-0 absolute inset-0 ${skip ? "" : "opacity-0"}`}
+        >
           <Image
             src="/images/hero-bg.png"
             alt="computerlab classroom"
@@ -103,14 +119,14 @@ export default function Hero() {
         <header
           ref={headerRef}
           data-site-header
-          className="
+          className={`
             z-50 flex
             px-5 pt-6
-            opacity-0
+            ${skip ? "" : "opacity-0"}
             fixed inset-x-0 top-0 items-start justify-between gap-4
             md:px-12 md:pt-10
             wide:px-24 wide:pt-12
-          "
+          `}
         >
           <Navbar />
           <Image
@@ -127,15 +143,29 @@ export default function Hero() {
         </header>
 
         <TopMask className="relative z-20 flex min-h-svh w-full flex-1 flex-col">
+          {(skip || bgDone) && (
+            <>
+              <div aria-hidden className="absolute inset-0 z-0">
+                <Image
+                  src="/images/hero-bg.png"
+                  alt=""
+                  fill
+                  sizes="100vw"
+                  className="object-cover object-center"
+                />
+              </div>
+              <div aria-hidden className="absolute inset-0 z-0 bg-black/60" />
+            </>
+          )}
           <div
             ref={contentRef}
-            className="
+            className={`
               z-20 flex flex-col
               px-5
-              opacity-0
+              ${skip ? "" : "opacity-0"}
               absolute inset-x-0 top-[40%] md:top-[44%] -translate-y-1/2 items-start gap-8 portrait:relative portrait:top-auto portrait:translate-y-0 portrait:mt-auto landscape:flex-row landscape:items-center landscape:justify-between landscape:gap-6 portrait:pb-8 wide:px-24
               md:px-12
-            "
+            `}
           >
             {wordmarkDone && (
               <>

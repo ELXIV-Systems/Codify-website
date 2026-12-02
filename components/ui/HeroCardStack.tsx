@@ -52,7 +52,7 @@ export const DEFAULTS = {
 
   //  ظاهر شیشه‌ای
   glass: {
-    blur: 2,
+    blur: 3,
     saturate: 1,
     tintTop: "rgba(42, 7, 22, 0.62)",
     tintBottom: "rgba(12, 4, 8, 0.72)",

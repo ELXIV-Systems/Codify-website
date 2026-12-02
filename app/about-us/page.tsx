@@ -48,7 +48,7 @@ export default function AboutUS() {
           aria-labelledby="partners-heading"
           className="
             flex flex-col overflow-x-clip
-            pt-4
+            pt-28
             wide:pt-32 items-center
             md:pt-28
           "
@@ -119,7 +119,7 @@ export default function AboutUS() {
         </section>
       </div>
 
-      <div className="h-svh">
+      <div className="min-h-svh">
         <section>
           <Founders />
         </section>

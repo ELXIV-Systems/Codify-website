@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { ReactNode, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { getScroller, getCutPx } from "../layout/pageScroller";
@@ -23,7 +23,7 @@ const SUB_OVERLAP = 0.6;
 type SectionTitleProps = {
   title: string;
   highlight?: string[];
-  subtitle?: string;
+  subtitle?: ReactNode;
   titleClassName?: string;
   toggleActions?: string;
   subtitleClassName?: string;

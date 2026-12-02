@@ -159,32 +159,32 @@ function FounderCard({
   };
 
   return (
-   <>
-    <figure
-      ref={cardRef}
-      className={FS.founder}
-      onPointerDown={handlePointerDown}
-      onMouseEnter={handleEnter}
-      onMouseMove={handleMove}
-      onMouseLeave={handleLeave}
-    >
-      <Image
-        ref={imgRef}
-        src={src}
-        alt={alt}
-        width={873}
-        height={1280}
-        className={FS.img}
-      />
-
-      <figcaption
-        className={`${FS.caption} ${open ? FS.captionOpen : FS.captionClosed}`}
+    <>
+      <figure
+        ref={cardRef}
+        className={FS.founder}
+        onPointerDown={handlePointerDown}
+        onMouseEnter={handleEnter}
+        onMouseMove={handleMove}
+        onMouseLeave={handleLeave}
       >
-        <h2 className={FS.captionh}>{name}</h2>
-        <h3 className={FS.captionRole}>{role}</h3>
-        <p className={FS.captionP}>{text}</p>
-      </figcaption>
-    </figure>
+        <Image
+          ref={imgRef}
+          src={src}
+          alt={alt}
+          width={873}
+          height={1280}
+          className={FS.img}
+        />
+
+        <figcaption
+          className={`${FS.caption} ${open ? FS.captionOpen : FS.captionClosed}`}
+        >
+          <h2 className={FS.captionh}>{name}</h2>
+          <h3 className={FS.captionRole}>{role}</h3>
+          <p className={FS.captionP}>{text}</p>
+        </figcaption>
+      </figure>
     </>
   );
 }
@@ -196,7 +196,13 @@ export default function Founders() {
         <SectionTitle
           title="Meet the Founders"
           highlight={["Founders"]}
-          subtitle="codify was born in 2026 from a simple belief: top-tier education shouldn't be locked behind traditional doors."
+          subtitle={
+            <>
+              codify was born in 2026 from a simple belief:
+              <br />
+              top-tier education shouldn&apos;t be locked behind traditional doors.
+            </>
+          }
         />
       </div>
 
