@@ -92,9 +92,9 @@ export default function AboutUS() {
       >
         <section
           aria-labelledby="mission-heading"
-          className="
+          className=" ml-4 md:ml-8 wide:ml-16
             w-fit
-            mt-2 pt-4 ml-auto
+            mt-2 pt-4
             text-left
             wide:pt-16 wide:mt-8
             md:pt-8 md:mt-4

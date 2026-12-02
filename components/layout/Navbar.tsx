@@ -9,6 +9,7 @@ const links = [
   { label: "About Us", href: "/#About" },
   { label: "Contact Us", href: "/contact-us" },
   { label: "Location", href: "/location" },
+  { label: "Footer", href: "/#footer" },
 ];
 
 export default function Navbar() {
