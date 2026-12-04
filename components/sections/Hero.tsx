@@ -105,7 +105,7 @@ export default function Hero() {
           className={`z-0 absolute inset-0 ${skip ? "" : "opacity-0"}`}
         >
           <Image
-            src="/images/hero-bg.png"
+            src="/images/hero-bg.jpg"
             alt="computerlab classroom"
             fill
             priority
@@ -132,8 +132,8 @@ export default function Hero() {
           <Image
             src="/images/codify-logo.png"
             alt="Codify Academy Logo"
-            width={603}
-            height={529}
+            width={665}
+            height={699}
             className="
               h-auto w-10
               shrink-0 wide:w-24
@@ -147,8 +147,8 @@ export default function Hero() {
             <>
               <div aria-hidden className="absolute inset-0 z-0">
                 <Image
-                  src="/images/hero-bg.png"
-                  alt=""
+                  src="/images/hero-bg.jpg"
+                  alt="computerlab classroom"
                   fill
                   sizes="100vw"
                   className="object-cover object-center"

@@ -58,12 +58,12 @@ export default function LoadingPage({
         `}
       >
         <Image
-          width="2172"
-          height="724"
+          width="1798"
+          height="425"
           src="/images/codify-logo-2.png"
           alt="Codify logo for splash loading"
           className="
-          w-[40vw] md:w-[17vw] wide:w-[12vw] h-auto
+          w-[40vw] md:w-[30vw] wide:w-[25vw] h-auto
           "
         />
 
