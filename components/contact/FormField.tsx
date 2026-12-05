@@ -8,11 +8,17 @@ type FormFieldProps = {
   onChange: (value: string) => void;
 };
 
-const FIELD_STYLE =
-  "peer w-full rounded-xl border border-white/10 bg-white/5 px-4 pt-6 pb-2 text-white outline-none transition-colors duration-300 focus:border-[#FFCC00]/60";
-
-const LABEL_STYLE =
-  "pointer-events-none absolute left-4 top-4 text-base text-white/60 transition-all duration-300 peer-focus:top-2 peer-focus:text-xs peer-focus:text-[#FFCC00] peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:text-xs";
+const styles = {
+  wrapper: "flex flex-col gap-2",
+  box: "relative",
+  input:
+    "peer w-full rounded-xl border border-white/10 bg-white/5 px-4 pt-6 pb-2 text-white outline-none transition-colors duration-300 focus:border-[#FFCC00]/60",
+  textarea:
+    "peer w-full rounded-xl border border-white/10 bg-white/5 px-4 pt-6 pb-2 text-white outline-none transition-colors duration-300 focus:border-[#FFCC00]/60 resize-none",
+  label:
+    "pointer-events-none absolute left-4 top-4 text-base text-white/60 transition-all duration-300 peer-focus:top-2 peer-focus:text-xs peer-focus:text-[#FFCC00] peer-[:not(:placeholder-shown)]:top-2 peer-[:not(:placeholder-shown)]:text-xs",
+  error: "text-sm text-red-400",
+};
 
 export default function FormField({
   name,
@@ -24,8 +30,8 @@ export default function FormField({
   onChange,
 }: FormFieldProps) {
   return (
-    <div className="flex flex-col gap-2">
-      <div className="relative">
+    <div className={styles.wrapper}>
+      <div className={styles.box}>
         {multiline ? (
           <textarea
             id={name}
@@ -34,7 +40,7 @@ export default function FormField({
             placeholder=" "
             value={value}
             onChange={(e) => onChange(e.target.value)}
-            className={`${FIELD_STYLE} resize-none`}
+            className={styles.textarea}
           />
         ) : (
           <input
@@ -44,16 +50,16 @@ export default function FormField({
             placeholder=" "
             value={value}
             onChange={(e) => onChange(e.target.value)}
-            className={FIELD_STYLE}
+            className={styles.input}
           />
         )}
 
-        <label htmlFor={name} className={LABEL_STYLE}>
+        <label htmlFor={name} className={styles.label}>
           {label}
         </label>
       </div>
 
-      {error && <p className="text-sm text-red-400">{error}</p>}
+      {error && <p className={styles.error}>{error}</p>}
     </div>
   );
 }

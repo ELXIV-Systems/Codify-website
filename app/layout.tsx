@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+
 import "./globals.css";
 
 const poppins = localFont({
@@ -92,25 +93,15 @@ export const viewport = {
   initialScale: 1,
 };
 
+const styles = {
+  html: `h-full antialiased ${poppins.variable} ${aribau.variable}`,
+  body: "flex flex-col min-h-full font-sans",
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`
-        h-full
-        antialiased
-        ${poppins.variable} ${aribau.variable}
-      `}
-    >
-      <body
-        className="
-          flex flex-col
-          min-h-full
-          font-sans
-        "
-      >
-        {children}
-      </body>
+    <html lang="en" className={styles.html}>
+      <body className={styles.body}>{children}</body>
     </html>
   );
 }

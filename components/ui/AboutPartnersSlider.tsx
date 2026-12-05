@@ -1,9 +1,19 @@
 "use client";
-import PartnerCard, { Partner } from "./AboutPartnerCard";
+
 import { useEffect, useRef } from "react";
+
 import gsap from "gsap";
 
+import PartnerCard, { Partner } from "./AboutPartnerCard";
+
 const SPEED = 50;
+
+const styles = {
+  wrapper: "overflow-hidden w-[96%] mx-auto",
+  list: "flex w-max",
+  group: "flex shrink-0",
+  item: "w-[75vw] mx-1 shrink-0 md:w-[25vw] wide:mx-2 wide:w-[20vw]",
+};
 
 export default function PartnersSlider({ partners }: { partners: Partner[] }) {
   const ulRef = useRef<HTMLUListElement>(null);
@@ -44,40 +54,17 @@ export default function PartnersSlider({ partners }: { partners: Partner[] }) {
   }, [partners.length]);
 
   return (
-    <div
-      className="
-        overflow-hidden
-        w-[96%]
-        mx-auto
-      "
-    >
-      <ul
-        ref={ulRef}
-        className="
-          flex
-          w-max
-        "
-      >
+    <div className={styles.wrapper}>
+      <ul ref={ulRef} className={styles.list}>
         {[0, 1].map((copy) => (
           <div
             key={copy}
             ref={copy === 0 ? groupRef : undefined}
             aria-hidden={copy === 1}
-            className="
-              flex
-              shrink-0
-            "
+            className={styles.group}
           >
             {partners.map((partner) => (
-              <li
-                key={`${copy}-${partner.name}`}
-                className="
-                  w-[75vw]
-                  mx-1
-                  wide:mx-2 shrink-0 wide:w-[20vw]
-                  md:w-[25vw]
-                "
-              >
+              <li key={`${copy}-${partner.name}`} className={styles.item}>
                 <PartnerCard name={partner.name} logo={partner.logo} />
               </li>
             ))}

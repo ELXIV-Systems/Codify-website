@@ -1,21 +1,29 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+
 import { getHeaderCutPx } from "./pageScroller";
+
+type TopMaskProps = {
+  children: ReactNode;
+  className?: string;
+};
 
 const GRADIENT =
   "linear-gradient(to bottom, transparent calc(var(--cut) + var(--offset)), #000 calc(var(--cut) + var(--offset) + var(--fade)))";
 
-export default function TopMask({
-  children,
-  className = "",
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
+const styles = {
+  root: "[--cut:0px] [--fade:24px] [--offset:80px] md:[--offset:96px] wide:[--offset:128px]",
+};
+
+const inlineStyles = {
+  root: { WebkitMaskImage: GRADIENT, maskImage: GRADIENT },
+};
+
+export default function TopMask({ children, className = "" }: TopMaskProps) {
   const ref = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
+   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     let raf = 0;
@@ -24,9 +32,10 @@ export default function TopMask({
       raf = 0;
       const line = getHeaderCutPx();
       if (line > 0) el.style.setProperty("--offset", `${line}px`);
-      // فاصلهٔ بالای این لایه تا بالای ویوپورت؛ خط محو را روی لبهٔ پایین هدر نگه می‌دارد
+      // --cut is this layer's distance from the viewport top, which keeps the fade line on the header's bottom edge
       el.style.setProperty("--cut", `${-el.getBoundingClientRect().top}px`);
     };
+
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
@@ -52,12 +61,12 @@ export default function TopMask({
       if (raf) cancelAnimationFrame(raf);
     };
   }, []);
-
+  
   return (
     <div
       ref={ref}
-      style={{ WebkitMaskImage: GRADIENT, maskImage: GRADIENT }}
-      className={`[--cut:0px] [--fade:24px] [--offset:80px] md:[--offset:96px] wide:[--offset:128px] ${className}`}
+      style={inlineStyles.root}
+      className={`${styles.root} ${className}`}
     >
       {children}
     </div>

@@ -7,6 +7,13 @@ const TYPE_DELAY = 110;
 const END_PAUSE = 1500;
 const RESTART_PAUSE = 400;
 
+const styles = {
+  wrapper: "text-[white]/95",
+  intro: "text-yellow-400 text-[18px] md:text-4xl wide:text-5xl",
+  cursor: "ml-1 text-[white]/95 animate-blink scale-y-150 md:ml-2",
+  text: "max-w-xl text-[18px] leading-tight md:max-w-4xl md:text-4xl wide:max-w-[1900px] wide:text-5xl",
+};
+
 export default function AnimatedText() {
   const [intro, setIntro] = useState("");
 
@@ -14,7 +21,7 @@ export default function AnimatedText() {
     let index = 0;
     let timer: number;
 
-    const tick = () => {
+    function tick() {
       index++;
       setIntro(INTRO.slice(0, index));
 
@@ -27,7 +34,7 @@ export default function AnimatedText() {
       } else {
         timer = window.setTimeout(tick, TYPE_DELAY);
       }
-    };
+    }
 
     timer = window.setTimeout(tick, TYPE_DELAY);
 
@@ -35,40 +42,13 @@ export default function AnimatedText() {
   }, []);
 
   return (
-    <div
-      className="
-        text-[white]/95
-      "
-    >
-      <p
-        className="
-          text-yellow-400 text-[18px]
-          wide:text-5xl
-          md:text-4xl
-        "
-      >
+    <div className={styles.wrapper}>
+      <p className={styles.intro}>
         {intro}
-        <span
-          className="
-            ml-1
-            text-[white]/95
-            animate-blink
-            scale-y-150
-            md:ml-2
-          "
-        >
-          |
-        </span>
+        <span className={styles.cursor}>|</span>
       </p>
 
-      <p
-        className="
-          max-w-xl
-          text-[18px] leading-tight
-          wide:text-5xl wide:max-w-[1900px]
-          md:max-w-4xl md:text-4xl
-        "
-      >
+      <p className={styles.text}>
         turn curiosity into confidence with
         <br />
         interactive, flexible lessons.

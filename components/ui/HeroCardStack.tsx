@@ -6,6 +6,28 @@ import gsap from "gsap";
 
 export type StackItem = { id?: string; value: string; label: string };
 
+export type CardStackConfig = typeof DEFAULTS;
+
+type DeepPartial<T> = {
+  [K in keyof T]?: T[K] extends (infer U)[]
+    ? U[]
+    : T[K] extends object
+      ? DeepPartial<T[K]>
+      : T[K];
+};
+
+type PlainObject = Record<string, unknown>;
+
+type State = {
+  y: number;
+  z: number;
+  s: number;
+  rx: number;
+  clip: number;
+  a: number;
+  c: number;
+};
+
 export const DEFAULT_ITEMS: StackItem[] = [
   { id: "students", value: "3130", label: "Total Students" },
   { id: "graduates", value: "1550", label: "Graduated Students" },
@@ -14,9 +36,7 @@ export const DEFAULT_ITEMS: StackItem[] = [
   { id: "mentors", value: "35+", label: "Mentors" },
 ];
 
-//تنظیمات
 export const DEFAULTS = {
-  // اندازهٔ کارت
   size: {
     landscape: {
       width: "clamp(10rem, 15vw, 20rem)",
@@ -29,7 +49,6 @@ export const DEFAULTS = {
     radius: 24,
   },
 
-  // اندازه‌های داخل کارت
   content: {
     scale: 1,
     scalePortrait: 0.7,
@@ -50,7 +69,6 @@ export const DEFAULTS = {
     accentColor: "#C40461",
   },
 
-  //  ظاهر شیشه‌ای
   glass: {
     blur: 3,
     saturate: 1,
@@ -65,7 +83,6 @@ export const DEFAULTS = {
       "linear-gradient(to right in oklab, rgba(196, 4, 97, 0.2), rgba(255, 204, 0, 0.2), rgba(196, 4, 97, 0.2))",
   },
 
-  //  کارت‌های پشت کارت جلو
   stack: {
     peekVisible: 0.3,
     peekScale: 0.95,
@@ -73,13 +90,11 @@ export const DEFAULTS = {
     revealFrom: 0.96,
   },
 
-  //  زمان‌بندی
   timing: {
     hold: 3,
     duration: 2,
   },
 
-  // حرکت یک جابه‌جایی
   motion: {
     ease: "power3.inOut",
     dip: 0.6,
@@ -97,11 +112,9 @@ export const DEFAULTS = {
     risePortrait: 0.2,
   },
 
-  //  دوربین سه‌بعدی
   perspective: 1400,
   perspectiveOrigin: "50% 50%",
 
-  //  ظاهر شدن اولیه
   intro: {
     enabled: true,
     delay: 0.3,
@@ -110,7 +123,6 @@ export const DEFAULTS = {
     stagger: 0.25,
   },
 
-  //  رفتار
   behavior: {
     pauseOnHover: true,
     pauseOffscreen: true,
@@ -120,19 +132,20 @@ export const DEFAULTS = {
   },
 };
 
-export type CardStackConfig = typeof DEFAULTS;
-type DeepPartial<T> = {
-  [K in keyof T]?: T[K] extends (infer U)[]
-    ? U[]
-    : T[K] extends object
-      ? DeepPartial<T[K]>
-      : T[K];
+const CLIP_MARGIN = 80;
+
+const styles = {
+  root: "codify-card-stack relative",
+  slot: "absolute left-0 top-0",
+  surface: "overflow-hidden absolute inset-0",
+  content:
+    "flex flex-col h-full w-full text-center items-center justify-center",
+  label: "text-balance",
 };
 
-type PlainObject = Record<string, unknown>;
-
-const isPlainObject = (v: unknown): v is PlainObject =>
-  typeof v === "object" && v !== null && !Array.isArray(v);
+function isPlainObject(v: unknown): v is PlainObject {
+  return typeof v === "object" && v !== null && !Array.isArray(v);
+}
 
 function merge<T>(base: T, extra?: DeepPartial<T>): T {
   if (!extra) return base;
@@ -155,25 +168,18 @@ function merge<T>(base: T, extra?: DeepPartial<T>): T {
   return out as unknown as T;
 }
 
-const clamp = (v: number, min: number, max: number) =>
-  Math.min(max, Math.max(min, v));
-const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-const smooth = (a: number, b: number, x: number) => {
+function clamp(v: number, min: number, max: number) {
+  return Math.min(max, Math.max(min, v));
+}
+
+function lerp(a: number, b: number, t: number) {
+  return a + (b - a) * t;
+}
+
+function smooth(a: number, b: number, x: number) {
   const t = clamp((x - a) / (b - a), 0, 1);
   return t * t * (3 - 2 * t);
-};
-
-type State = {
-  y: number;
-  z: number;
-  s: number;
-  rx: number;
-  clip: number;
-  a: number;
-  c: number;
-};
-
-const CLIP_MARGIN = 80;
+}
 
 export default function CardStack({
   items = DEFAULT_ITEMS,
@@ -215,7 +221,27 @@ export default function CardStack({
       cfg.behavior.respectReducedMotion &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const getMotion = () => {
+    const D = reduce ? Math.min(cfg.timing.duration, 0.6) : cfg.timing.duration;
+    const easeFn = gsap.parseEase(cfg.motion.ease);
+
+    const order = Array.from({ length: N }, (_, i) => i);
+    let timer: gsap.core.Tween | undefined;
+    let tween: gsap.core.Tween | undefined;
+    let introTl: gsap.core.Timeline | undefined;
+    let ro: ResizeObserver | undefined;
+    let io: IntersectionObserver | undefined;
+    let roTimer: ReturnType<typeof setTimeout> | undefined;
+    let cancelled = false;
+    let transitioning = false;
+    let hover = false;
+    let offscreen = false;
+
+    let H = 0;
+    let W = 0;
+    let off = 0;
+    let clipPeek = 0;
+
+    function getMotion() {
       const portrait = window.matchMedia("(orientation: portrait)").matches;
       const base = {
         ...cfg.motion,
@@ -233,28 +259,9 @@ export default function CardStack({
             tiltOutgoing: 0,
           }
         : base;
-    };
-    const D = reduce ? Math.min(cfg.timing.duration, 0.6) : cfg.timing.duration;
-    const easeFn = gsap.parseEase(cfg.motion.ease);
+    }
 
-    const order = Array.from({ length: N }, (_, i) => i); // order[0] = front card
-    let timer: gsap.core.Tween | undefined;
-    let tween: gsap.core.Tween | undefined;
-    let introTl: gsap.core.Timeline | undefined;
-    let ro: ResizeObserver | undefined;
-    let io: IntersectionObserver | undefined;
-    let roTimer: ReturnType<typeof setTimeout> | undefined;
-    let cancelled = false;
-    let transitioning = false;
-    let hover = false;
-    let offscreen = false;
-
-    let H = 0;
-    let W = 0;
-    let off = 0;
-    let clipPeek = 0;
-
-    const measure = () => {
+    function measure() {
       H = slots[0].offsetHeight;
       W = slots[0].offsetWidth;
       off = H * (0.5 + S.peekVisible - S.peekScale / 2);
@@ -263,12 +270,13 @@ export default function CardStack({
         0,
         (H * (1 - S.peekOverlap) - topOnScreen) / S.peekScale,
       );
-    };
+    }
 
-    const clipFor = (top: number) =>
-      `inset(${top > 0.01 ? top : -CLIP_MARGIN}px -${CLIP_MARGIN}px -${CLIP_MARGIN}px -${CLIP_MARGIN}px)`;
+    function clipFor(top: number) {
+      return `inset(${top > 0.01 ? top : -CLIP_MARGIN}px -${CLIP_MARGIN}px -${CLIP_MARGIN}px -${CLIP_MARGIN}px)`;
+    }
 
-    const put = (k: number, st: State) => {
+    function put(k: number, st: State) {
       gsap.set(slots[k], {
         y: st.y,
         z: st.z,
@@ -279,65 +287,60 @@ export default function CardStack({
       gsap.set(surfaces[k], { autoAlpha: st.a });
       surfaces[k].style.clipPath = clipFor(st.clip);
       contents[k].style.opacity = String(st.c);
-    };
+    }
 
-    const frontState = (): State => ({
-      y: 0,
-      z: 0,
-      s: 1,
-      rx: 0,
-      clip: 0,
-      a: 1,
-      c: 1,
-    });
-    const behindState = (visible: boolean): State => ({
-      y: off,
-      z: 0,
-      s: S.peekScale,
-      rx: 0,
-      clip: clipPeek,
-      a: visible ? 1 : 0,
-      c: 0,
-    });
+    function frontState(): State {
+      return { y: 0, z: 0, s: 1, rx: 0, clip: 0, a: 1, c: 1 };
+    }
 
-    const applyRest = () => {
+    function behindState(visible: boolean): State {
+      return {
+        y: off,
+        z: 0,
+        s: S.peekScale,
+        rx: 0,
+        clip: clipPeek,
+        a: visible ? 1 : 0,
+        c: 0,
+      };
+    }
+
+    function applyRest() {
       order.forEach((k, p) => {
         put(k, p === 0 ? frontState() : behindState(p === 1));
         slots[k].style.zIndex = String(N - p);
         slots[k].setAttribute("aria-hidden", p === 0 ? "false" : "true");
       });
-    };
+    }
 
-    const killAll = () => {
+    function killAll() {
       timer?.kill();
       tween?.kill();
       introTl?.kill();
       transitioning = false;
-    };
+    }
 
-    const schedule = (delay: number) => {
+    function schedule(delay: number) {
       timer?.kill();
       if (N < 2 || cancelled) return;
       timer = gsap.delayedCall(delay, runTransition);
       timer.paused(hover || offscreen);
-    };
+    }
 
-    /* ---------- One swap ---------- */
     function runTransition() {
       if (cancelled || N < 2 || transitioning) return;
       transitioning = true;
 
       const M = getMotion();
-      const A = order[1]; // incoming card (was peeking)
-      const B = order[0]; // outgoing card (was in front)
-      const C = N > 2 ? order[2] : -1; // card that becomes the new peeking card
+      const A = order[1];
+      const B = order[0];
+      const C = N > 2 ? order[2] : -1;
       let swapped = false;
       const proxy = { raw: 0 };
 
-      const apply = (u: number) => {
+      function apply(u: number) {
         const sinU = Math.sin(Math.PI * u);
 
-        // Incoming: swings down and toward the viewer, then up onto the front.
         put(A, {
           y: lerp(off, 0, u) + M.dip * H * sinU,
           z: M.lift * H * sinU,
@@ -348,7 +351,6 @@ export default function CardStack({
           c: smooth(M.contentFadeInFrom, 1, u),
         });
 
-        // Outgoing: swings up and away from the viewer, then into the queue.
         put(B, {
           y: lerp(0, off, u) - M.rise * H * sinU,
           z: -M.lift * H * sinU,
@@ -359,7 +361,6 @@ export default function CardStack({
           c: 1 - smooth(0, M.contentFadeOutTo, u),
         });
 
-        // Next card appears behind as the new peeking card.
         if (C >= 0) {
           const k = smooth(0.2, 0.9, u);
           put(C, {
@@ -373,14 +374,14 @@ export default function CardStack({
           });
         }
 
-        // Layer swap while the two cards are apart (no visible pop).
+        // Layers swap while the two cards are apart so there is no visible pop
         if (!swapped && u >= M.swapAt) {
           swapped = true;
           slots[A].style.zIndex = String(N + 1);
           slots[B].style.zIndex = "1";
           if (C >= 0) slots[C].style.zIndex = String(N - 1);
         }
-      };
+      }
 
       tween = gsap.to(proxy, {
         raw: 1,
@@ -397,8 +398,7 @@ export default function CardStack({
       });
     }
 
-    /* ---------- Build (also used after resize) ---------- */
-    const build = (withIntro: boolean) => {
+    function build(withIntro: boolean) {
       killAll();
       measure();
       applyRest();
@@ -446,24 +446,26 @@ export default function CardStack({
       } else {
         schedule(cfg.timing.hold);
       }
-    };
+    }
 
-    const canHover = window.matchMedia("(hover: hover)").matches;
-    const onEnter = () => {
+    function onEnter() {
       hover = true;
       timer?.paused(true);
-    };
-    const onLeave = () => {
+    }
+
+    function onLeave() {
       hover = false;
       timer?.paused(offscreen);
-    };
-    const onClick = () => {
+    }
+
+    function onClick() {
       if (!cfg.behavior.clickToAdvance || transitioning || introTl?.isActive())
         return;
       timer?.kill();
       runTransition();
-    };
+    }
 
+    const canHover = window.matchMedia("(hover: hover)").matches;
     if (cfg.behavior.pauseOnHover && canHover) {
       root.addEventListener("pointerenter", onEnter);
       root.addEventListener("pointerleave", onLeave);
@@ -599,9 +601,7 @@ export default function CardStack({
           perspective: `${cfg.perspective}px`,
           perspectiveOrigin: cfg.perspectiveOrigin,
         }}
-        className={`
-          codify-card-stack relative ${className}
-        `}
+        className={`${styles.root} ${className}`}
       >
         {items.map((item, i) => (
           <div
@@ -615,40 +615,25 @@ export default function CardStack({
               transformOrigin: "50% 50%",
               willChange: "transform",
             }}
-            className="
-              absolute left-0 top-0
-            "
+            className={styles.slot}
           >
             <div
               ref={(el) => {
                 surfacesRef.current[i] = el;
               }}
               style={surfaceStyle}
-              className="
-                overflow-hidden
-                absolute inset-0
-              "
+              className={styles.surface}
             >
               <div
                 ref={(el) => {
                   contentsRef.current[i] = el;
                 }}
                 style={contentStyle}
-                className="
-                  flex flex-col
-                  h-full w-full
-                  text-center
-                  items-center justify-center
-                "
+                className={styles.content}
               >
                 <span style={valueStyle}>{item.value}</span>
                 <span aria-hidden="true" style={ruleStyle} />
-                <span
-                  style={labelStyle}
-                  className="
-                    text-balance
-                  "
-                >
+                <span style={labelStyle} className={styles.label}>
                   {item.label}
                 </span>
               </div>

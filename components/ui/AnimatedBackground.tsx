@@ -3,27 +3,25 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 
-//تنظیمات
-const BASE_COLOR = "#0F0B0A";
-const SPEED = 7; //سرعت حرکت لکه‌ها، هرچه عدد بزرگتر باشد، حرکت بیشتر می‌شود
-const INTENSITY = 1; //شدت روشنی هر لکه
-
 type Blob = {
-  color: string; // رنگ لکه
-  left: number; // مرکز لکه از چپ (بر اساس فیصدی صفحه)
-  top: number; // مرکز لکه از بالا (بر اساس فیصدی صفحه)
-  size: number; // عرض یا همان قطر لکه
-  opacity: [number, number]; // کمترین و بیشترین روشنی
-  scale: [number, number]; // کمترین و بیشترین اندازه
-  drift: [number, number]; // جابه‌جایی افقی و عمودی (بر اساس فیصدی اندازهٔ خود لکه)
-  moveTime: number; // زمان یک رفت (ثانیه)
-  scaleTime: number; // زمان کوچک و بزرگ شدن (ثانیه)
-  fadeTime: number; // زمان محو و روشن شدن (ثانیه)
-  startAt: number; // شروع از وسط چرخهٔ زمانی (ثانیه)، تا همه هماهنگ نباشند
+  color: string;
+  left: number;
+  top: number;
+  size: number;
+  opacity: [number, number];
+  scale: [number, number];
+  drift: [number, number];
+  moveTime: number;
+  scaleTime: number;
+  fadeTime: number;
+  startAt: number;
 };
 
+const BASE_COLOR = "#0F0B0A";
+const SPEED = 7;
+const INTENSITY = 1;
+
 const BLOBS: Blob[] = [
-  // آبی بزرگ، پایین چپ
   {
     color: "#6007B1",
     left: 12,
@@ -37,7 +35,6 @@ const BLOBS: Blob[] = [
     fadeTime: 22,
     startAt: 5,
   },
-  // بنفش بزرگ، بالا راست
   {
     color: "#9D4EDD",
     left: 88,
@@ -51,7 +48,6 @@ const BLOBS: Blob[] = [
     fadeTime: 28,
     startAt: 12,
   },
-  // صورتی کوچک، راست وسط
   {
     color: "#C40461",
     left: 72,
@@ -65,13 +61,12 @@ const BLOBS: Blob[] = [
     fadeTime: 24,
     startAt: 8,
   },
-  // نارنجی کم‌رنگ، وسط
   {
     color: "#FF8A00",
     left: 46,
     top: 46,
     size: 40,
-    opacity: [0.05, 0.20],
+    opacity: [0.05, 0.2],
     scale: [0.85, 1.15],
     drift: [18, 12],
     moveTime: 38,
@@ -79,7 +74,6 @@ const BLOBS: Blob[] = [
     fadeTime: 24,
     startAt: 15,
   },
-  // صورتی کوچک، بالا چپ
   {
     color: "#C40461",
     left: 18,
@@ -93,7 +87,6 @@ const BLOBS: Blob[] = [
     fadeTime: 20,
     startAt: 3,
   },
-  // آبی متوسط، پایین راست
   {
     color: "#6007B1",
     left: 90,
@@ -109,6 +102,11 @@ const BLOBS: Blob[] = [
   },
 ];
 
+const styles = {
+  root: "overflow-hidden pointer-events-none fixed inset-0 -z-10",
+  blob: "bg-blob rounded-full absolute will-change-transform",
+};
+
 function softGradient(color: string) {
   return `radial-gradient(closest-side,
     ${color}FF 0%,
@@ -120,11 +118,11 @@ function softGradient(color: string) {
     ${color}0A 90%,
     ${color}00 100%)`;
 }
+
 export default function AnimatedBackground() {
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const ctx = gsap.context(() => {
@@ -132,6 +130,7 @@ export default function AnimatedBackground() {
 
       els.forEach((el, i) => {
         const b = BLOBS[i];
+        // Negative delay starts each blob mid-cycle so they never move in sync
         const delay = -b.startAt;
 
         gsap.to(el, {
@@ -187,11 +186,7 @@ export default function AnimatedBackground() {
       ref={rootRef}
       aria-hidden="true"
       style={{ backgroundColor: BASE_COLOR }}
-      className="
-        overflow-hidden
-        pointer-events-none
-        fixed inset-0 -z-10
-      "
+      className={styles.root}
     >
       {BLOBS.map((b, i) => (
         <div
@@ -206,11 +201,7 @@ export default function AnimatedBackground() {
             background: softGradient(b.color),
             opacity: b.opacity[0] * INTENSITY,
           }}
-          className="
-            bg-blob
-            rounded-full
-            absolute will-change-transform
-          "
+          className={styles.blob}
         />
       ))}
     </div>

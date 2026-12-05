@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+
 import { Partner } from "@/components/ui/AboutPartnerCard";
 import PartnersSlider from "@/components/ui/AboutPartnersSlider";
 import ScrollRevealHeading from "@/components/ui/AboutScrollRevealHeading";
 import ServicesList from "@/components/ui/AboutServicesList";
-import { services } from "@/data/services";
 import Founders from "@/components/ui/AboutFounders";
 import TechSkill from "@/components/ui/AboutTechSkill";
 import LeadershipManagement from "@/components/ui/AboutLeadership";
 import SectionTitle from "@/components/ui/SectionTitle";
+import { services } from "@/data/services";
 
 export const metadata: Metadata = {
   title: "About Us | codify Academy",
@@ -23,45 +24,34 @@ const partners: Partner[] = [
   { name: "typeScript", logo: "/images/partners/typescript.png" },
 ];
 
+const styles = {
+  page: "overflow-x-clip w-full px-5 wide:px-24 relative md:px-12",
+  firstBlock: "flex flex-col min-h-svh w-full px-2 wide:px-8 md:px-4",
+  partnersSection:
+    "flex flex-col overflow-x-clip pt-28 wide:pt-32 items-center md:pt-28",
+  aboutSection: "my-auto pb-[12vh] wide:pb-[16vh]",
+  aboutHeading: "text-3xl md:text-[64px] wide:text-9xl lg:text-[85px]",
+  secondBlock: "min-h-svh w-full px-2 wide:px-24 md:px-12",
+  servicesTitleSection:
+    "ml-4 md:ml-8 wide:ml-16 w-fit mt-2 pt-4 text-left wide:pt-16 wide:mt-8 md:pt-8 md:mt-4",
+  servicesListSection: "mt-2 pt-2 wide:mt-8 wide:pt-8 md:mt-4 md:pt-4",
+  lastBlock: "min-h-svh",
+};
+
 export default function AboutUS() {
   return (
-    <div
-      id="About"
-      className="
-        overflow-x-clip
-        w-full
-        px-5
-        wide:px-24 relative
-        md:px-12
-      "
-    >
-      <div
-        className="
-          flex flex-col
-          min-h-svh w-full
-          px-2
-          wide:px-8
-          md:px-4
-        "
-      >
+    <div id="About" className={styles.page}>
+      <div className={styles.firstBlock}>
         <section
           aria-labelledby="partners-heading"
-          className="
-            flex flex-col overflow-x-clip
-            pt-28
-            wide:pt-32 items-center
-            md:pt-28
-          "
+          className={styles.partnersSection}
         >
           <PartnersSlider partners={partners} />
         </section>
 
         <section
           aria-labelledby="about-heading"
-          className="
-            my-auto pb-[12vh]
-            wide:pb-[16vh]
-          "
+          className={styles.aboutSection}
         >
           <ScrollRevealHeading
             id="about-heading"
@@ -73,32 +63,15 @@ export default function AboutUS() {
               { text: "global", highlight: true },
               { text: " leaders.”" },
             ]}
-            className="
-              text-3xl md:text-[64px]
-              wide:text-9xl
-              lg:text-[85px]
-            "
+            className={styles.aboutHeading}
           />
         </section>
       </div>
 
-      <div
-        className="
-          min-h-svh w-full
-          px-2
-          wide:px-24
-          md:px-12
-        "
-      >
+      <div className={styles.secondBlock}>
         <section
           aria-labelledby="mission-heading"
-          className=" ml-4 md:ml-8 wide:ml-16
-            w-fit
-            mt-2 pt-4
-            text-left
-            wide:pt-16 wide:mt-8
-            md:pt-8 md:mt-4
-          "
+          className={styles.servicesTitleSection}
         >
           <SectionTitle
             title="Beyond the Classroom :"
@@ -109,17 +82,13 @@ export default function AboutUS() {
 
         <section
           aria-labelledby="team-heading"
-          className="
-            mt-2 pt-2
-            wide:mt-8 wide:pt-8
-            md:mt-4 md:pt-4
-          "
+          className={styles.servicesListSection}
         >
           <ServicesList items={services} />
         </section>
       </div>
 
-      <div className="min-h-svh">
+      <div className={styles.lastBlock}>
         <section>
           <Founders />
         </section>

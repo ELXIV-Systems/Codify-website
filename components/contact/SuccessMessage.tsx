@@ -1,9 +1,15 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
+
 import gsap from "gsap";
+
 import MagneticButton from "@/components/ui/MagneticButton";
 import { CONTACT } from "./contact.config";
+
+type SuccessMessageProps = {
+  onReset: () => void;
+};
 
 const CIRCLE_DURATION = 0.7;
 const CHECK_DURATION = 0.4;
@@ -13,9 +19,15 @@ const TEXT_OFFSET = 20;
 const TEXT_STAGGER = 0.12;
 const TEXT_OVERLAP = 0.2;
 const EASE = "power3.out";
+const FADE_SELECTOR = ".fade";
 
-type SuccessMessageProps = {
-  onReset: () => void;
+const styles = {
+  root: "flex flex-col items-center gap-4 py-8 text-center",
+  icon: "h-16 w-16",
+  title: "fade text-2xl text-white",
+  text: "fade text-white/70",
+  buttonBox: "fade mt-2",
+  button: "rounded-xl border border-white/20 px-6 py-3 text-white",
 };
 
 export default function SuccessMessage({ onReset }: SuccessMessageProps) {
@@ -42,7 +54,7 @@ export default function SuccessMessage({ onReset }: SuccessMessageProps) {
         strokeDasharray: checkLength,
         strokeDashoffset: checkLength,
       });
-      gsap.set(".fade", { y: TEXT_OFFSET, opacity: 0 });
+      gsap.set(FADE_SELECTOR, { y: TEXT_OFFSET, opacity: 0 });
 
       const tl = gsap.timeline({ defaults: { ease: EASE } });
 
@@ -53,7 +65,7 @@ export default function SuccessMessage({ onReset }: SuccessMessageProps) {
           `-=${CHECK_OVERLAP}`
         )
         .to(
-          ".fade",
+          FADE_SELECTOR,
           { y: 0, opacity: 1, duration: TEXT_DURATION, stagger: TEXT_STAGGER },
           `-=${TEXT_OVERLAP}`
         );
@@ -63,13 +75,10 @@ export default function SuccessMessage({ onReset }: SuccessMessageProps) {
   }, []);
 
   return (
-    <div
-      ref={rootRef}
-      className="flex flex-col items-center gap-4 py-8 text-center"
-    >
+    <div ref={rootRef} className={styles.root}>
       <svg
         viewBox="0 0 52 52"
-        className="h-16 w-16"
+        className={styles.icon}
         fill="none"
         stroke="#FFCC00"
         strokeWidth="3"
@@ -80,14 +89,14 @@ export default function SuccessMessage({ onReset }: SuccessMessageProps) {
         <path ref={checkRef} d="M14 27l8 8 16-16" />
       </svg>
 
-      <h3 className="fade text-2xl text-white">{CONTACT.success.title}</h3>
-      <p className="fade text-white/70">{CONTACT.success.text}</p>
+      <h3 className={styles.title}>{CONTACT.success.title}</h3>
+      <p className={styles.text}>{CONTACT.success.text}</p>
 
-      <div className="fade mt-2">
+      <div className={styles.buttonBox}>
         <MagneticButton
           type="button"
           onClick={onReset}
-          className="rounded-xl border border-white/20 px-6 py-3 text-white"
+          className={styles.button}
         >
           {CONTACT.success.again}
         </MagneticButton>

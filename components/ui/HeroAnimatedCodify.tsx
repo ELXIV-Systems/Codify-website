@@ -1,136 +1,10 @@
 "use client";
+
 import { useLayoutEffect, useMemo, useRef } from "react";
 import gsap from "gsap";
 
-export const DEFAULTS = {
-  // تنظیمات ظاهری
-  letterGap: 0.3, // فاصله حروف در حالت افقی
-  letterGapPortrait: 0.4, // فاصله حروف در حالت عمودی
-  dotSize: 0.14, // قطر نقطه متناسب با اندازه فونت
-  dotColor: "#FFCC00E6", // رنگ نقطه زرد
+type CodifyConfig = typeof DEFAULTS;
 
-  // تنظیمات اتوماتیک فونت
-  fit: {
-    enabled: true, // فعال‌سازی تنظیم خودکار اندازه فونت
-    container: "viewport", // مبنای محاسبه: عرض صفحه یا والد
-    fill: 0.7, // درصد عرض صفحه در حالت افقی
-    fillPortrait: 0.9, // درصد عرض صفحه در حالت عمودی
-    minPx: 24, // حداقل اندازه فونت برحسب پیکسل
-    maxPx: 1400, // حداکثر اندازه فونت برحسب پیکسل
-    maxHeightRatio: 0.4, // محدودیت اندازه فونت بر اساس ارتفاع صفحه
-  },
-  //موقعیت عمودی
-  position: {
-    liftEm: 0, // جابه‌جایی عمودی در حالت افقی
-    liftEmPortrait: 0, // جابه‌جایی عمودی در حالت عمودی
-    liftVh: -2, // جابه‌جایی بر اساس درصد ارتفاع صفحه
-    liftVhPortrait: 0, // جابه‌جایی بر اساس ارتفاع صفحه در حالت عمودی
-  },
-
-  // محدودیت‌های دیداری
-  safety: {
-    keepInViewX: true, // کوچک‌کردن فونت در صورت بیرون‌زدن کلمه از عرض صفحه
-    sideMarginPx: 8, // حداقل فاصله از لبه‌های چپ و راست
-    keepInViewBottom: true, // جلوگیری از خارج‌شدن کلمه از پایین صفحه
-    bottomMarginEm: 0, // حداقل فاصله از پایین صفحه برحسب em
-    bottomMarginPx: 0, // فاصله اضافی از پایین برحسب پیکسل
-    keepInViewTop: true, // جلوگیری از خروج نقطه از بالای صفحه هنگام پرش
-    topMarginPx: 12, // حداقل فاصله از بالا یا فضای لازم برای هدر
-  },
-
-  // رفتار حالت‌های افقی و عمودی
-  responsive: {
-    landscapeAspect: 1.2, // نسبت عرض به ارتفاع برای حالت کاملاً افقی
-    portraitAspect: 0.8, // نسبت عرض به ارتفاع برای حالت کاملاً عمودی
-    portraitJumpScale: 2, // ضریب افزایش ارتفاع پرش در حالت عمودی
-    portraitDropScale: 1.5, // ضریب افزایش ارتفاع سقوط اولیه در حالت عمودی
-    scaleDuration: true, // طولانی‌ترشدن زمان پرش‌های بلندتر
-  },
-
-  // زمان بندی
-  speed: 1, //سرعت کلی انیمیشن
-  startDelay: 0.15, // مکث قبل از شروع انیمیشن
-
-  // نحوهٔ نمایش حروف
-  reveal: {
-    duration: 0.65, // مدت‌زمان نمایش هر حرف
-    stagger: 0.099, // فاصله زمانی شروع انیمیشن حروف
-    offset: 0.12, // فاصله عمودی اولیه حروف پیش از ظاهرشدن
-  },
-
-  // تنظیمات سقوط نقطه روی حرف وای
-  drop: {
-    height: 20, // ارتفاع سقوط نقطه
-    duration: 0.45, // مدت‌زمان سقوط اولیه
-    angle: 45, // زاویه سقوط
-  },
-
-  // پرش‌ها
-  jumps: [
-    { letter: 1, height: 1.3, duration: 0.52 }, //E
-    { letter: 0, height: 0.9, duration: 0.46 }, // N
-    { letter: 2, height: 0.8, duration: 0.4 }, // T
-    { letter: 4, height: 0.6, duration: 0.36 }, // F
-    { letter: 3, height: 0.49, duration: 0.55 }, // i
-  ],
-
-  // تنظیمات فرود‌ها
-  landing: {
-    gap: 0.0, // فاصله نقطه از بالای حروف بزرگ
-    dotGap: 0.1, // ارتفاع نقطهٔ آی از پایه‌اش
-    centerOnInk: true, //تنظیم نقطه نظر به شکل حروف
-
-    // تنظیم دستی موقعیت نقطه
-    offsetX: [0, 0, 0, 0, 0, 0], // افقی
-    offsetY: [0, 0, 0, 0, 0, 0], //عمودی
-  },
-
-  // انیمیشن نقطه
-  motion: {
-    anticipation: 0.04, // توقف (مکث) پیش از پریدن اولیه
-    riseRatio: 0.45, // سهم زمانی حرکت صعودی از کل پرش
-    riseEase: "power3.out", // منحنی سرعت هنگام بالا رفتن
-    fallEase: "power3.in", // منحنی سرعت هنگام پایین‌آمدن
-    stretchX: 0.88, // مقیاس افقی نقطه هنگام صعود
-    stretchY: 1.18, // مقیاس عمودی نقطه هنگام صعود
-    fallScaleX: 0.94, // مقیاس افقی نقطه هنگام سقوط
-    fallScaleY: 1.1, // مقیاس عمودی نقطه هنگام سقوط
-    landSquashX: 1.2, // پهن‌شدن نقطه هنگام فرود
-    landSquashY: 0.78, // کوتاه‌شدن نقطه هنگام فرود
-    landDuration: 0.06, // مدت‌زمان فشردگی هنگام فرود
-    recoverDuration: 0.4, // مدت‌زمان بازگشت جمپینگ پس از فرود نهایی
-    elasticity: 0.4, // میزان حالت جمپینگ در بازگشت
-  },
-
-  // عکس‌العمل حروف به فرود نقطه
-  letterReaction: {
-    enabled: true, //فعال سازی
-    push: 0.05, // میزان فشرده‌شدن حرف به سمت پایین
-    squashY: 0.94, // مقیاس عمودی حرف هنگام فشردگی
-    recover: 0.55, // مدت‌زمان بازگشت فنری حرف
-  },
-
-  // دنبالهٔ حرکتی نقطه
-  trail: {
-    enabled: true, // فعال سازی
-    count: 4, // تعداد نقاط شبح‌مانند
-    lagMs: 28, // فاصله زمانی بین نقاط شبح برحسب میلی‌ثانیه
-    opacity: 0.3, // میزان شفافیت نزدیک‌ترین نقطه شبح
-  },
-
-  // درخشش نهایی
-  glow: {
-    enabled: true, // فعال سازی
-    size: 0.2, // اندازه درخشش
-    duration: 0.6, // مدت‌زمان درخشش
-  },
-
-  //رفتار‌های کلی انیمیشن
-  respectReducedMotion: true, // نمایش حالت نهایی بدون انیمیشن برای کاربران حساس به حرکت
-  rebuildOnResize: true, // محاسبه مجدد انیمیشن هنگام تغییر اندازه یا چرخش صفحه
-};
-
-export type CodifyConfig = typeof DEFAULTS;
 type DeepPartial<T> = {
   [K in keyof T]?: T[K] extends (infer U)[]
     ? U[]
@@ -141,8 +15,142 @@ type DeepPartial<T> = {
 
 type PlainObject = Record<string, unknown>;
 
-const isPlainObject = (v: unknown): v is PlainObject =>
-  typeof v === "object" && v !== null && !Array.isArray(v);
+type Snap = {
+  t: number;
+  x: number;
+  y: number;
+  sx: number;
+  sy: number;
+  o: number;
+};
+
+export const DEFAULTS = {
+  letterGap: 0.3,
+  letterGapPortrait: 0.4,
+  dotSize: 0.14,
+  dotColor: "#FFCC00E6",
+
+  fit: {
+    enabled: true,
+    container: "viewport",
+    fill: 0.7,
+    fillPortrait: 0.9,
+    minPx: 24,
+    maxPx: 1400,
+    maxHeightRatio: 0.4,
+  },
+
+  position: {
+    liftEm: 0,
+    liftEmPortrait: 0,
+    liftVh: -2,
+    liftVhPortrait: 0,
+  },
+
+  safety: {
+    keepInViewX: true,
+    sideMarginPx: 8,
+    keepInViewBottom: true,
+    bottomMarginEm: 0,
+    bottomMarginPx: 0,
+    keepInViewTop: true,
+    topMarginPx: 12,
+  },
+
+  responsive: {
+    landscapeAspect: 1.2,
+    portraitAspect: 0.8,
+    portraitJumpScale: 2,
+    portraitDropScale: 1.5,
+    scaleDuration: true,
+  },
+
+  speed: 1,
+  startDelay: 0.15,
+
+  reveal: {
+    duration: 0.65,
+    stagger: 0.099,
+    offset: 0.12,
+  },
+
+  drop: {
+    height: 20,
+    duration: 0.45,
+    angle: 45,
+  },
+
+  jumps: [
+    { letter: 1, height: 1.3, duration: 0.52 },
+    { letter: 0, height: 0.9, duration: 0.46 },
+    { letter: 2, height: 0.8, duration: 0.4 },
+    { letter: 4, height: 0.6, duration: 0.36 },
+    { letter: 3, height: 0.49, duration: 0.55 },
+  ],
+
+  landing: {
+    gap: 0.0,
+    dotGap: 0.1,
+    centerOnInk: true,
+    offsetX: [0, 0, 0, 0, 0, 0],
+    offsetY: [0, 0, 0, 0, 0, 0],
+  },
+
+  motion: {
+    anticipation: 0.04,
+    riseRatio: 0.45,
+    riseEase: "power3.out",
+    fallEase: "power3.in",
+    stretchX: 0.88,
+    stretchY: 1.18,
+    fallScaleX: 0.94,
+    fallScaleY: 1.1,
+    landSquashX: 1.2,
+    landSquashY: 0.78,
+    landDuration: 0.06,
+    recoverDuration: 0.4,
+    elasticity: 0.4,
+  },
+
+  letterReaction: {
+    enabled: true,
+    push: 0.05,
+    squashY: 0.94,
+    recover: 0.55,
+  },
+
+  trail: {
+    enabled: true,
+    count: 4,
+    lagMs: 28,
+    opacity: 0.3,
+  },
+
+  glow: {
+    enabled: true,
+    size: 0.2,
+    duration: 0.6,
+  },
+
+  respectReducedMotion: true,
+  rebuildOnResize: true,
+};
+
+const LETTERS = ["C", "O", "D", "ı", "F", "Y"] as const;
+const I_INDEX = 3;
+const Y_INDEX = 5;
+
+const styles = {
+  wordmark: "font-heading font-bold text-white/90 leading-none text-[15.5vw]",
+  wrapper: "relative inline-flex whitespace-nowrap",
+  letter: "inline-block will-change-transform",
+  bar: "inline-block h-[0.49em] w-[0.16em] bg-current rounded-[0.08em]",
+  dot: "rounded-full pointer-events-none absolute left-0 top-0 will-change-transform",
+};
+
+function isPlainObject(v: unknown): v is PlainObject {
+  return typeof v === "object" && v !== null && !Array.isArray(v);
+}
 
 function merge<T>(base: T, extra?: DeepPartial<T>): T {
   if (!extra) return base;
@@ -165,30 +173,17 @@ function merge<T>(base: T, extra?: DeepPartial<T>): T {
   return out as unknown as T;
 }
 
-const clamp = (v: number, min: number, max: number) =>
-  Math.min(max, Math.max(min, v));
-const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+function clamp(v: number, min: number, max: number) {
+  return Math.min(max, Math.max(min, v));
+}
 
-const LETTERS = ["C", "O", "D", "ı", "F", "Y"] as const;
-const I_INDEX = 3;
-const Y_INDEX = 5;
-
-//محاسبهٔ اندازهٔ واقعی فونت
-const DEFAULT_CLASS =
-  "font-heading font-bold text-white/90 leading-none text-[15.5vw]";
-
-type Snap = {
-  t: number;
-  x: number;
-  y: number;
-  sx: number;
-  sy: number;
-  o: number;
-};
+function lerp(a: number, b: number, t: number) {
+  return a + (b - a) * t;
+}
 
 export default function AnimatedCodify({
   config,
-  className = DEFAULT_CLASS,
+  className = styles.wordmark,
   onComplete,
   onTypingComplete,
 }: {
@@ -237,9 +232,9 @@ export default function AnimatedCodify({
     gsap.ticker.fps(0);
     gsap.ticker.lagSmoothing(0);
 
-    const hideGhosts = () => {
+    function hideGhosts() {
       if (ghosts.length) gsap.set(ghosts, { autoAlpha: 0 });
-    };
+    }
 
     const getAvailable = () => {
       if (cfg.fit.container === "parent" && wrapper.parentElement) {
@@ -254,7 +249,7 @@ export default function AnimatedCodify({
       return document.documentElement.clientWidth;
     };
 
-    const portraitFactor = () => {
+    function portraitFactor() {
       const r = cfg.responsive;
       const aspect = window.innerWidth / window.innerHeight;
       return clamp(
@@ -262,11 +257,10 @@ export default function AnimatedCodify({
         0,
         1,
       );
-    };
+    }
 
     const applyFit = (pf: number) => {
       if (!cfg.fit.enabled) return;
-      // Measure the word width in em using a reference font size.
       wrapper.style.fontSize = "100px";
       const emWidth = wrapper.getBoundingClientRect().width / 100;
       if (!emWidth) return;
@@ -344,7 +338,7 @@ export default function AnimatedCodify({
         const mt = metrics[i];
         const wr = wrapper.getBoundingClientRect();
 
-        // مستقیم از روی پایهٔ واقعی حرف آی موقعیت گیری می‌کند
+        // The dotless i is a plain bar, so glyph metrics don't apply to it
         if (i === I_INDEX) {
           const bar = (el.firstElementChild as HTMLElement) ?? el;
           const br = bar.getBoundingClientRect();
@@ -364,7 +358,6 @@ export default function AnimatedCodify({
           };
         }
 
-        // بقیهٔ حروف
         const left = el.getBoundingClientRect().left - wr.left;
         const centerX =
           cfg.landing.centerOnInk && mt.hasInk
@@ -379,6 +372,7 @@ export default function AnimatedCodify({
           y: glyphTop - gap - dotPx + (cfg.landing.offsetY[i] ?? 0) * fs,
         };
       };
+
       const manualLift =
         lerp(P.liftEm, P.liftEmPortrait, pf) * fs +
         (lerp(P.liftVh, P.liftVhPortrait, pf) / 100) * window.innerHeight;
@@ -388,7 +382,6 @@ export default function AnimatedCodify({
       if (S.keepInViewBottom) {
         const rect = wrapper.getBoundingClientRect();
         const docTop = rect.top + window.scrollY;
-        // Only act when the wordmark starts inside the first screen.
         if (docTop < window.innerHeight) {
           const baselineDoc = docTop + baselineOf(0);
           const limit =
@@ -441,7 +434,6 @@ export default function AnimatedCodify({
           gsap.set(dot, { boxShadow: `0 0 0em 0em ${cfg.dotColor}` });
         }
 
-        //ساختن تایم لاین
         const tl = gsap.timeline({
           defaults: { overwrite: false, force3D: true, lazy: false },
         });
@@ -485,7 +477,6 @@ export default function AnimatedCodify({
           );
         };
 
-        //نشانگر زمان
         let t = cfg.startDelay;
         tl.to(
           letters,
@@ -499,7 +490,6 @@ export default function AnimatedCodify({
           t,
         );
         t += cfg.reveal.duration + cfg.reveal.stagger * (letters.length - 1);
-        // پایان تایپ کلمه
         tl.call(() => onTypingCompleteRef.current?.(), [], t);
         const dropDur = cfg.drop.duration * durScale(dropScale);
         tl.to(dot, { autoAlpha: 1, duration: 0.1 }, t);
@@ -719,9 +709,7 @@ export default function AnimatedCodify({
       ref={wrapperRef}
       aria-label="CODiFY"
       style={{ columnGap: `${cfg.letterGap}em` }}
-      className={`
-        relative inline-flex whitespace-nowrap ${className}
-      `}
+      className={`${styles.wrapper} ${className}`}
     >
       {LETTERS.map((letter, index) => (
         <span
@@ -731,23 +719,9 @@ export default function AnimatedCodify({
           }}
           aria-hidden="true"
           style={{ opacity: 0 }}
-          className="
-            inline-block
-            will-change-transform
-          "
+          className={styles.letter}
         >
-          {index === I_INDEX ? (
-            <span
-              className="
-                inline-block
-                h-[0.49em] w-[0.16em]
-                bg-current
-                rounded-[0.08em]
-              "
-            />
-          ) : (
-            letter
-          )}
+          {index === I_INDEX ? <span className={styles.bar} /> : letter}
         </span>
       ))}
 
@@ -764,11 +738,7 @@ export default function AnimatedCodify({
             background: cfg.dotColor,
             opacity: 0,
           }}
-          className="
-            rounded-full
-            pointer-events-none
-            absolute left-0 top-0 will-change-transform
-          "
+          className={styles.dot}
         />
       ))}
 
@@ -781,11 +751,7 @@ export default function AnimatedCodify({
           background: cfg.dotColor,
           opacity: 0,
         }}
-        className="
-          rounded-full
-          pointer-events-none
-          absolute left-0 top-0 will-change-transform
-        "
+        className={styles.dot}
       />
     </span>
   );

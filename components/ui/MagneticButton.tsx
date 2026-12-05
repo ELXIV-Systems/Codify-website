@@ -3,12 +3,6 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 
-const STRENGTH = 0.35;
-const MOVE_DURATION = 0.4;
-const MOVE_EASE = "power3.out";
-const RETURN_DURATION = 1;
-const RETURN_EASE = "elastic.out(1, 0.4)";
-
 type MagneticButtonProps = {
   children: React.ReactNode;
   type?: "button" | "submit";
@@ -16,6 +10,12 @@ type MagneticButtonProps = {
   className?: string;
   onClick?: () => void;
 };
+
+const STRENGTH = 0.35;
+const MOVE_DURATION = 0.4;
+const MOVE_EASE = "power3.out";
+const RETURN_DURATION = 1;
+const RETURN_EASE = "elastic.out(1, 0.4)";
 
 export default function MagneticButton({
   children,

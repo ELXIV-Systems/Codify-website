@@ -1,4 +1,5 @@
 "use client";
+
 import { ReactLenis } from "lenis/react";
 import ScrollToHash from "./ScrollToHash";
 

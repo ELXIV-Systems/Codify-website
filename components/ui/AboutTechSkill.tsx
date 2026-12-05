@@ -17,28 +17,34 @@ const CHUNKS = [
   "their potential.",
 ];
 
-// حالت اولیه هر کلمه
 const GHOST_OPACITY = 0.12;
 const GHOST_BLUR = 12;
 const START_SCALE = 0.7;
 
-// ظاهر شدن سایه هنگام ورود به صفحه
 const GHOST_START = "top 90%";
 const GHOST_END = "top 40%";
 
-// قفل شدن صفحه و طول اسکرول
 const PIN_START = "top top";
 const PIN_LENGTH = "+=300%";
 const SCRUB = 1;
 
-// زمان‌بندی انیمیشن
 const WORD_DURATION = 1;
 const WORD_STAGGER = 0.25;
 const CHUNK_GAP = 0.2;
 const WORD_EASE = "power2.out";
 
-const isHighlight = (word: string) =>
-  HIGHLIGHT_WORDS.includes(word.toLowerCase().replace(/[.,;:!?]/g, ""));
+const styles = {
+  section:
+    "h-svh text-center text-white/90 flex items-center justify-center flex-col",
+  intro:
+    "text-[18px] xs:text-[22px] md:text-[42px] xl:text-[54px] wide:text-[84px] w-[95%] xs:w-[85%]",
+  text: "text-[22px] md:text-[42px] xl:text-[54px] wide:text-[84px] w-[85%] leading-[1.4] text-left",
+  word: "inline-block will-change-[transform,opacity,filter]",
+};
+
+function isHighlight(word: string) {
+  return HIGHLIGHT_WORDS.includes(word.toLowerCase().replace(/[.,;:!?]/g, ""));
+}
 
 export default function TechSkill() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -109,27 +115,16 @@ export default function TechSkill() {
   }, []);
 
   return (
-    <div
-      ref={sectionRef}
-      className={
-        "h-svh text-center text-white/90 flex items-center justify-center " +
-        "flex-col"
-      }
-    >
-      <p className="text-[18px] xs:text-[22px] md:text-[42px] xl:text-[54px] wide:text-[84px] w-[95%] xs:w-[85%]">
-        We provide practical, high-
-      </p>
-      <p
-        ref={textRef}
-        className="text-[22px] md:text-[42px] xl:text-[54px] wide:text-[84px] w-[85%] leading-[1.4] text-left"
-      >
+    <div ref={sectionRef} className={styles.section}>
+      <p className={styles.intro}>We provide practical, high-</p>
+      <p ref={textRef} className={styles.text}>
         {CHUNKS.map((chunk, i) => (
           <span key={i} data-chunk>
             {chunk.split(" ").map((word, j) => (
               <span key={j}>
                 <span
                   data-word
-                  className="inline-block will-change-[transform,opacity,filter]"
+                  className={styles.word}
                   style={
                     isHighlight(word) ? { color: HIGHLIGHT_COLOR } : undefined
                   }

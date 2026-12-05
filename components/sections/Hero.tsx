@@ -1,14 +1,38 @@
 "use client";
 
-import { useState, useLayoutEffect, useRef } from "react";
-import gsap from "gsap";
+import { useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
+
+import gsap from "gsap";
+
 import Navbar from "../layout/Navbar";
 import TopMask from "../layout/TopMask";
 import AnimatedCodify from "../ui/HeroAnimatedCodify";
 import AnimatedText from "../ui/HeroAnimatedText";
 import CardStack from "../ui/HeroCardStack";
 import LoadingPage from "../ui/LoadingPage";
+
+const styles = {
+  section:
+    "flex flex-col overflow-hidden min-h-svh w-full text-white/90 bg-black relative",
+  startHidden: "opacity-0",
+  bgBox: "z-0 absolute inset-0",
+  bgImage: "absolute inset-0 z-0 object-cover object-center",
+  overlay: "z-10 bg-black/60 absolute inset-0",
+  header:
+    "z-50 flex px-5 pt-6 fixed inset-x-0 top-0 items-start justify-between gap-4 md:px-12 md:pt-10 wide:px-24 wide:pt-12",
+  logo: "h-auto w-10 shrink-0 wide:w-24 md:w-18",
+  mask: "relative z-20 flex min-h-svh w-full flex-1 flex-col",
+  maskBgBox: "absolute inset-0 z-0",
+  maskBgImage: "object-cover object-center",
+  maskOverlay: "absolute inset-0 z-0 bg-black/60",
+  content:
+    "z-20 flex flex-col px-5 absolute inset-x-0 top-[40%] md:top-[44%] -translate-y-1/2 items-start gap-8 portrait:relative portrait:top-auto portrait:translate-y-0 portrait:mt-auto landscape:flex-row landscape:items-center landscape:justify-between landscape:gap-6 portrait:pb-8 wide:px-24 md:px-12",
+  cardStack: "shrink-0 portrait:self-center",
+  wordmarkBox:
+    "flex z-20 px-5 pb-0 justify-center absolute inset-x-0 bottom-0 portrait:relative portrait:translate-y-0 portrait:bottom-auto portrait:mt-2 md:px-12 wide:px-24 translate-y-[2em]",
+  wordmarkSpace: "font-heading font-bold leading-none text-[15.5vw] invisible",
+};
 
 // Survives client-side navigation; resets only on a full page refresh.
 let splashShown = false;
@@ -19,14 +43,20 @@ export default function Hero() {
 
   const [loaded, setLoaded] = useState(skip);
   const [bgDone, setBgDone] = useState(skip);
-  const [codifyStarted, setcodifyStarted] = useState(skip);
+  const [codifyStarted, setCodifyStarted] = useState(skip);
   const [wordmarkDone, setWordmarkDone] = useState(skip);
 
   const headerRef = useRef<HTMLElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
 
-  // Show the background after the splash loading screen disappears
+  const startHidden = skip ? "" : styles.startHidden;
+
+  function handleSplashComplete() {
+    splashShown = true;
+    setLoaded(true);
+  }
+
   useLayoutEffect(() => {
     if (skip || !loaded || !bgRef.current) return;
 
@@ -46,7 +76,6 @@ export default function Hero() {
     };
   }, [loaded, skip]);
 
-  // Menu slides down and the main title animation begins
   useLayoutEffect(() => {
     if (skip || !bgDone || !headerRef.current) return;
 
@@ -58,7 +87,7 @@ export default function Hero() {
         opacity: 1,
         duration: 0.7,
         ease: "power3.out",
-        onComplete: () => setcodifyStarted(true),
+        onComplete: () => setCodifyStarted(true),
       },
     );
     return () => {
@@ -66,7 +95,6 @@ export default function Hero() {
     };
   }, [bgDone, skip]);
 
-  // Cards and typing text animation
   useLayoutEffect(() => {
     if (skip || !wordmarkDone || !contentRef.current) return;
 
@@ -82,51 +110,26 @@ export default function Hero() {
 
   return (
     <>
-      {!loaded && (
-        <LoadingPage
-          onComplete={() => {
-            splashShown = true;
-            setLoaded(true);
-          }}
-        />
-      )}
-      <section
-        className="
-          flex flex-col overflow-hidden
-          min-h-svh w-full
-          text-white/90
-          bg-black
-          relative
-        "
-      >
+      {!loaded && <LoadingPage onComplete={handleSplashComplete} />}
+      <section className={styles.section}>
         <h1 className="sr-only">Codify Academy</h1>
-        <div
-          ref={bgRef}
-          className={`z-0 absolute inset-0 ${skip ? "" : "opacity-0"}`}
-        >
+        <div ref={bgRef} className={`${styles.bgBox} ${startHidden}`}>
           <Image
             src="/images/hero-bg.jpg"
             alt="computerlab classroom"
             fill
             priority
             sizes="100vw"
-            className="absolute inset-0 z-0 object-cover object-center"
+            className={styles.bgImage}
           />
         </div>
 
-        <div aria-hidden className="z-10 bg-black/60 absolute inset-0" />
+        <div aria-hidden className={styles.overlay} />
 
         <header
           ref={headerRef}
           data-site-header
-          className={`
-            z-50 flex
-            px-5 pt-6
-            ${skip ? "" : "opacity-0"}
-            fixed inset-x-0 top-0 items-start justify-between gap-4
-            md:px-12 md:pt-10
-            wide:px-24 wide:pt-12
-          `}
+          className={`${styles.header} ${startHidden}`}
         >
           <Navbar />
           <Image
@@ -134,69 +137,39 @@ export default function Hero() {
             alt="Codify Academy Logo"
             width={665}
             height={699}
-            className="
-              h-auto w-10
-              shrink-0 wide:w-24
-              md:w-18
-            "
+            className={styles.logo}
           />
         </header>
 
-        <TopMask className="relative z-20 flex min-h-svh w-full flex-1 flex-col">
+        <TopMask className={styles.mask}>
           {(skip || bgDone) && (
             <>
-              <div aria-hidden className="absolute inset-0 z-0">
+              <div aria-hidden className={styles.maskBgBox}>
                 <Image
                   src="/images/hero-bg.jpg"
                   alt="computerlab classroom"
                   fill
                   sizes="100vw"
-                  className="object-cover object-center"
+                  className={styles.maskBgImage}
                 />
               </div>
-              <div aria-hidden className="absolute inset-0 z-0 bg-black/60" />
+              <div aria-hidden className={styles.maskOverlay} />
             </>
           )}
-          <div
-            ref={contentRef}
-            className={`
-              z-20 flex flex-col
-              px-5
-              ${skip ? "" : "opacity-0"}
-              absolute inset-x-0 top-[40%] md:top-[44%] -translate-y-1/2 items-start gap-8 portrait:relative portrait:top-auto portrait:translate-y-0 portrait:mt-auto landscape:flex-row landscape:items-center landscape:justify-between landscape:gap-6 portrait:pb-8 wide:px-24
-              md:px-12
-            `}
-          >
+          <div ref={contentRef} className={`${styles.content} ${startHidden}`}>
             {wordmarkDone && (
               <>
                 <AnimatedText />
-                <CardStack
-                  className="
-                    shrink-0 portrait:self-center
-                  "
-                />
+                <CardStack className={styles.cardStack} />
               </>
             )}
           </div>
 
-          <div
-            className={`
-              flex z-20 px-5 pb-0
-              justify-center absolute inset-x-0 bottom-0
-              portrait:relative portrait:translate-y-0 portrait:bottom-auto portrait:mt-2
-              md:px-12 wide:px-24 translate-y-[2em]
-            `}
-          >
+          <div className={styles.wordmarkBox}>
             {codifyStarted ? (
               <AnimatedCodify onTypingComplete={() => setWordmarkDone(true)} />
             ) : (
-              <span
-                aria-hidden
-                className="
-                  font-heading font-bold leading-none text-[15.5vw]
-                  invisible
-                "
-              >
+              <span aria-hidden className={styles.wordmarkSpace}>
                 CODiFY
               </span>
             )}

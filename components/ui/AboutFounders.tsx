@@ -2,8 +2,25 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+
 import gsap from "gsap";
+
 import SectionTitle from "./SectionTitle";
+
+type FounderCardProps = {
+  src: string;
+  alt: string;
+  name: string;
+  role: string;
+  text: string;
+};
+
+type Setters = {
+  rotX: (v: number) => void;
+  rotY: (v: number) => void;
+  imgX: (v: number) => void;
+  imgY: (v: number) => void;
+};
 
 const MAX_TILT = 8;
 const PERSPECTIVE = 900;
@@ -13,32 +30,6 @@ const FOLLOW_DURATION = 0.6;
 const FOLLOW_EASE = "power3.out";
 const LEAVE_DURATION = 0.9;
 const LEAVE_EASE = "power3.out";
-
-const FS = {
-  container:
-    "flex flex-col items-center mt-8 min-h-svh text-white pt-8 " +
-    "md:mt-12 lg:mt-16 xl:mt-20 wide:mt-24 md:pt-12 lg:pt-16 xl:pt-20 wide:pt-24",
-  header: "flex flex-col items-center m-4 text-center",
-  h: "text-2xl wide:text-6xl md:text-5xl text-bold ",
-  headerh: "text-[#FFCC30E6]",
-  p: "",
-  founders: "flex flex-col md:flex-row m-8 gap-4 md:gap-16 wide:gap-72 ",
-  founder:
-    "relative flex flex-col items-center border border-transparent rounded-lg max-w-full " +
-    "w-[288px] xs:w-[342px] md:w-[378px] xl:w-[432px] wide:w-[630px] group overflow-hidden ",
-  img: "w-full aspect-[2222/2959] object-cover will-change-transform",
-  caption:
-    "absolute bottom-0 left-0 z-10 flex flex-col w-full max-h-full overflow-hidden " +
-    "bg-[#001020]/60 backdrop-blur-[3px] px-3 pt-2 pb-3 md:px-0 md:pt-0 md:pb-0 " +
-    "transition-all duration-300 ",
-  captionClosed:
-    "translate-y-10 opacity-0 " +
-    "md:group-hover:translate-y-0 md:group-hover:opacity-100 ",
-  captionOpen: "translate-y-0 opacity-100 ",
-  captionh: "pl-2 text-base md:text-2xl wide:text-4xl text-[#FFCC00E6]",
-  captionRole: "text-sm md:text-lg wide:text-2xl text-white/80",
-  captionP: "text-sm leading-snug md:text-2xl md:leading-normal wide:text-3xl ",
-};
 
 const FOUNDERS = [
   {
@@ -57,48 +48,34 @@ const FOUNDERS = [
   },
 ];
 
-function FounderCard({
-  src,
-  alt,
-  name,
-  role,
-  text,
-}: {
-  src: string;
-  alt: string;
-  name: string;
-  role: string;
-  text: string;
-}) {
+const styles = {
+  container:
+    "flex flex-col items-center mt-8 min-h-svh text-white pt-8 md:mt-12 lg:mt-16 xl:mt-20 wide:mt-24 md:pt-12 lg:pt-16 xl:pt-20 wide:pt-24",
+  header: "flex flex-col items-center m-4 text-center",
+  cards: "flex flex-col md:flex-row m-8 gap-4 md:gap-16 wide:gap-72",
+  card: "relative flex flex-col items-center border border-transparent rounded-lg max-w-full w-[288px] xs:w-[342px] md:w-[378px] xl:w-[432px] wide:w-[630px] group overflow-hidden",
+  image: "w-full aspect-[2222/2959] object-cover will-change-transform",
+  caption:
+    "absolute bottom-0 left-0 z-10 flex flex-col w-full max-h-full overflow-hidden bg-[#001020]/60 backdrop-blur-[3px] px-3 pt-2 pb-3 md:px-0 md:pt-0 md:pb-0 transition-all duration-300",
+  captionClosed:
+    "translate-y-10 opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100",
+  captionOpen: "translate-y-0 opacity-100",
+  captionName: "pl-2 text-base md:text-2xl wide:text-4xl text-[#FFCC00E6]",
+  captionRole: "text-sm md:text-lg wide:text-2xl text-white/80",
+  captionText: "text-sm leading-snug md:text-2xl md:leading-normal wide:text-3xl",
+};
+
+function FounderCard({ src, alt, name, role, text }: FounderCardProps) {
   const cardRef = useRef<HTMLElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
+  const setters = useRef<Setters | null>(null);
   const [open, setOpen] = useState(false);
 
-  const setters = useRef<{
-    rotX: (v: number) => void;
-    rotY: (v: number) => void;
-    imgX: (v: number) => void;
-    imgY: (v: number) => void;
-  } | null>(null);
-
-  useEffect(() => {
-    if (!open) return;
-
-    const close = (e: PointerEvent) => {
-      if (e.pointerType !== "touch") return;
-      if (cardRef.current?.contains(e.target as Node)) return;
-      setOpen(false);
-    };
-
-    document.addEventListener("pointerdown", close);
-    return () => document.removeEventListener("pointerdown", close);
-  }, [open]);
-
-  const handlePointerDown = (e: React.PointerEvent<HTMLElement>) => {
+  function handlePointerDown(e: React.PointerEvent<HTMLElement>) {
     if (e.pointerType === "touch") setOpen((o) => !o);
-  };
+  }
 
-  const handleEnter = () => {
+  function handleEnter() {
     const card = cardRef.current;
     const img = imgRef.current;
     if (!card || !img) return;
@@ -118,9 +95,9 @@ function FounderCard({
       duration: LEAVE_DURATION,
       ease: LEAVE_EASE,
     });
-  };
+  }
 
-  const handleMove = (e: React.MouseEvent<HTMLElement>) => {
+  function handleMove(e: React.MouseEvent<HTMLElement>) {
     const s = setters.current;
     if (!s) return;
 
@@ -132,9 +109,9 @@ function FounderCard({
     s.rotX(-ny * MAX_TILT);
     s.imgX(-nx * PARALLAX);
     s.imgY(-ny * PARALLAX);
-  };
+  }
 
-  const handleLeave = () => {
+  function handleLeave() {
     const card = cardRef.current;
     const img = imgRef.current;
     if (!card || !img) return;
@@ -156,43 +133,54 @@ function FounderCard({
       ease: LEAVE_EASE,
       overwrite: "auto",
     });
-  };
+  }
+
+  useEffect(() => {
+    if (!open) return;
+
+    function close(e: PointerEvent) {
+      if (e.pointerType !== "touch") return;
+      if (cardRef.current?.contains(e.target as Node)) return;
+      setOpen(false);
+    }
+
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, [open]);
 
   return (
-    <>
-      <figure
-        ref={cardRef}
-        className={FS.founder}
-        onPointerDown={handlePointerDown}
-        onMouseEnter={handleEnter}
-        onMouseMove={handleMove}
-        onMouseLeave={handleLeave}
-      >
-        <Image
-          ref={imgRef}
-          src={src}
-          alt={alt}
-          width={873}
-          height={1280}
-          className={FS.img}
-        />
+    <figure
+      ref={cardRef}
+      className={styles.card}
+      onPointerDown={handlePointerDown}
+      onMouseEnter={handleEnter}
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
+    >
+      <Image
+        ref={imgRef}
+        src={src}
+        alt={alt}
+        width={873}
+        height={1280}
+        className={styles.image}
+      />
 
-        <figcaption
-          className={`${FS.caption} ${open ? FS.captionOpen : FS.captionClosed}`}
-        >
-          <h2 className={FS.captionh}>{name}</h2>
-          <h3 className={FS.captionRole}>{role}</h3>
-          <p className={FS.captionP}>{text}</p>
-        </figcaption>
-      </figure>
-    </>
+      <figcaption
+        className={`${styles.caption} ${open ? styles.captionOpen : styles.captionClosed}`}
+      >
+        <h2 className={styles.captionName}>{name}</h2>
+        <h3 className={styles.captionRole}>{role}</h3>
+        <p className={styles.captionText}>{text}</p>
+      </figcaption>
+    </figure>
   );
 }
 
 export default function Founders() {
   return (
-    <div className={FS.container}>
-      <div className={FS.header}>
+    <div className={styles.container}>
+      <div className={styles.header}>
         <SectionTitle
           title="Meet the Founders"
           highlight={["Founders"]}
@@ -206,7 +194,7 @@ export default function Founders() {
         />
       </div>
 
-      <div className={FS.founders}>
+      <div className={styles.cards}>
         {FOUNDERS.map((f) => (
           <FounderCard key={f.src} {...f} />
         ))}

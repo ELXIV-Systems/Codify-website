@@ -1,8 +1,26 @@
 "use client";
+
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
+
 import gsap from "gsap";
+
 import SectionTitle from "./SectionTitle";
+
+type Slot = { x: number; y: number; scale: number };
+
+type Layout = {
+  desktop: boolean;
+  big: number;
+  width: number;
+  height: number;
+  slots: Slot[];
+  boxW: number;
+  nameFs: number;
+  descFs: number;
+};
+
+type Info = { leader: number; slot: number; open: boolean };
 
 const MD_BREAKPOINT = 768;
 const ASPECT_MIN = 1;
@@ -50,20 +68,30 @@ const LEADERS = [
       "Focused on operational excellence and student success, Ethan helps coordinate daily activities, strengthen the learning environment, and turn CODiFY's educational vision into meaningful results.",
   },
 ];
-type Slot = { x: number; y: number; scale: number };
-type Layout = {
-  desktop: boolean;
-  big: number;
-  width: number;
-  height: number;
-  slots: Slot[];
-  boxW: number;
-  nameFs: number;
-  descFs: number;
+
+const styles = {
+  root: "flex flex-col h-svh pt-22 md:pt-30 wide:pt-34 items-center text-white",
+  body: "flex flex-1 w-full items-center justify-center",
+  row: "flex items-center",
+  infoBox:
+    "flex flex-col justify-center overflow-y-auto rounded-2xl border border-white/15 bg-white/5 backdrop-blur-sm",
+  infoBar: "mb-4 h-1 w-14 rounded-full bg-[#FFCC00]",
+  infoName: "font-semibold text-[#FFCC00E6]",
+  infoText: "mt-3 text-white/90",
+  photos: "relative",
+  photo:
+    "absolute top-0 left-0 overflow-hidden rounded-lg will-change-transform touch-manipulation",
+  photoImage: "object-cover",
+  overlay:
+    "pointer-events-none absolute z-10 flex items-end overflow-hidden rounded-lg transition-opacity duration-300",
+  overlayPanel: "w-full bg-black/65",
+  overlayName: "font-semibold text-[#FFCC00E6]",
+  overlayText: "mt-1 text-white/95",
 };
 
-const clamp = (v: number, min: number, max: number) =>
-  Math.max(min, Math.min(max, v));
+function clamp(v: number, min: number, max: number) {
+  return Math.max(min, Math.min(max, v));
+}
 
 function computeLayout(): Layout {
   const vw = window.innerWidth;
@@ -125,7 +153,19 @@ function computeLayout(): Layout {
   };
 }
 
-type Info = { leader: number; slot: number; open: boolean };
+function getOverlay(layout: Layout | null, info: Info) {
+  if (!layout || layout.desktop) return null;
+  const slot = layout.slots[info.slot] ?? layout.slots[0];
+  const size = layout.big * slot.scale;
+  return {
+    x: slot.x,
+    y: slot.y,
+    size,
+    nameFs: clamp(size * 0.085, 12, 30),
+    descFs: clamp(size * 0.052, 10, 20),
+    leader: LEADERS[info.leader],
+  };
+}
 
 export default function LeadershipManagement() {
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -140,8 +180,19 @@ export default function LeadershipManagement() {
   const callRef = useRef<gsap.core.Tween | null>(null);
   const animatingRef = useRef(false);
 
+  const overlay = getOverlay(layout, info);
+
+  function handleItemClick(i: number) {
+    if (!layout || layout.desktop || animatingRef.current) return;
+    setInfo((p) =>
+      p.open && p.leader === i
+        ? { ...p, open: false }
+        : { leader: i, slot: orderRef.current.indexOf(i), open: true },
+    );
+  }
+
   useLayoutEffect(() => {
-    const update = () => {
+    function update() {
       const next = computeLayout();
       setLayout((prev) =>
         prev &&
@@ -154,18 +205,18 @@ export default function LeadershipManagement() {
           : next,
       );
       setInfo((p) => (p.open ? { ...p, open: false } : p));
-    };
+    }
     update();
     window.addEventListener("resize", update);
     return () => window.removeEventListener("resize", update);
   }, []);
 
   useEffect(() => {
-    const onDown = (e: PointerEvent) => {
+    function onDown(e: PointerEvent) {
       const t = e.target as Element | null;
       if (t && t.closest("[data-leader-item]")) return;
       setInfo((p) => (p.open ? { ...p, open: false } : p));
-    };
+    }
     document.addEventListener("pointerdown", onDown);
     return () => document.removeEventListener("pointerdown", onDown);
   }, []);
@@ -313,42 +364,19 @@ export default function LeadershipManagement() {
     };
   }, [layout]);
 
-  const handleItemClick = (i: number) => {
-    if (!layout || layout.desktop || animatingRef.current) return;
-    setInfo((p) =>
-      p.open && p.leader === i
-        ? { ...p, open: false }
-        : { leader: i, slot: orderRef.current.indexOf(i), open: true },
-    );
-  };
-
-  const overlay = (() => {
-    if (!layout || layout.desktop) return null;
-    const slot = layout.slots[info.slot] ?? layout.slots[0];
-    const size = layout.big * slot.scale;
-    return {
-      x: slot.x,
-      y: slot.y,
-      size,
-      nameFs: clamp(size * 0.085, 12, 30),
-      descFs: clamp(size * 0.052, 10, 20),
-      leader: LEADERS[info.leader],
-    };
-  })();
-
   return (
-    <div className="flex flex-col h-svh pt-22 md:pt-30 wide:pt-34 items-center text-white">
+    <div className={styles.root}>
       <SectionTitle title="Leadership & Management" highlight={["&"]} />
 
-      <div className="flex flex-1 w-full items-center justify-center">
+      <div className={styles.body}>
         {layout && (
           <div
-            className="flex items-center"
+            className={styles.row}
             style={{ gap: layout.desktop ? BOX_GAP : 0 }}
           >
             {layout.desktop && (
               <div
-                className="flex flex-col justify-center overflow-y-auto rounded-2xl border border-white/15 bg-white/5 backdrop-blur-sm"
+                className={styles.infoBox}
                 style={{
                   width: layout.boxW,
                   height: layout.height,
@@ -356,17 +384,17 @@ export default function LeadershipManagement() {
                 }}
               >
                 <div ref={infoRef}>
-                  <div className="mb-4 h-1 w-14 rounded-full bg-[#FFCC00]" />
+                  <div className={styles.infoBar} />
                   <h3
                     ref={nameRef}
-                    className="font-semibold text-[#FFCC00E6]"
+                    className={styles.infoName}
                     style={{ fontSize: layout.nameFs, lineHeight: 1.15 }}
                   >
                     {LEADERS[0].name}
                   </h3>
                   <p
                     ref={descRef}
-                    className="mt-3 text-white/90"
+                    className={styles.infoText}
                     style={{ fontSize: layout.descFs, lineHeight: 1.6 }}
                   >
                     {LEADERS[0].description}
@@ -376,7 +404,7 @@ export default function LeadershipManagement() {
             )}
 
             <div
-              className="relative"
+              className={styles.photos}
               style={{ width: layout.width, height: layout.height }}
             >
               {LEADERS.map((leader, i) => (
@@ -387,7 +415,7 @@ export default function LeadershipManagement() {
                     itemRefs.current[i] = el;
                   }}
                   onClick={() => handleItemClick(i)}
-                  className="absolute top-0 left-0 overflow-hidden rounded-lg will-change-transform touch-manipulation"
+                  className={styles.photo}
                   style={{ width: layout.big, height: layout.big }}
                 >
                   <Image
@@ -395,7 +423,7 @@ export default function LeadershipManagement() {
                     alt={leader.alt}
                     fill
                     sizes={`${Math.round(layout.big)}px`}
-                    className="object-cover"
+                    className={styles.photoImage}
                     draggable={false}
                   />
                 </div>
@@ -403,7 +431,7 @@ export default function LeadershipManagement() {
 
               {overlay && (
                 <div
-                  className="pointer-events-none absolute z-10 flex items-end overflow-hidden rounded-lg transition-opacity duration-300"
+                  className={styles.overlay}
                   style={{
                     left: overlay.x,
                     top: overlay.y,
@@ -413,17 +441,17 @@ export default function LeadershipManagement() {
                   }}
                 >
                   <div
-                    className="w-full bg-black/65"
+                    className={styles.overlayPanel}
                     style={{ padding: clamp(overlay.size * 0.04, 6, 14) }}
                   >
                     <h3
-                      className="font-semibold text-[#FFCC00E6]"
+                      className={styles.overlayName}
                       style={{ fontSize: overlay.nameFs, lineHeight: 1.2 }}
                     >
                       {overlay.leader.name}
                     </h3>
                     <p
-                      className="mt-1 text-white/95"
+                      className={styles.overlayText}
                       style={{ fontSize: overlay.descFs, lineHeight: 1.45 }}
                     >
                       {overlay.leader.description}
