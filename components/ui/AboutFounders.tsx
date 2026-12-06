@@ -62,7 +62,8 @@ const styles = {
   captionOpen: "translate-y-0 opacity-100",
   captionName: "pl-2 text-base md:text-2xl wide:text-4xl text-[#FFCC00E6]",
   captionRole: "text-sm md:text-lg wide:text-2xl text-white/80",
-  captionText: "text-sm leading-snug md:text-2xl md:leading-normal wide:text-3xl",
+  captionText:
+    "text-sm leading-snug md:text-xl md:leading-normal wide:text-3xl",
 };
 
 function FounderCard({ src, alt, name, role, text }: FounderCardProps) {
@@ -188,7 +189,8 @@ export default function Founders() {
             <>
               codify was born in 2026 from a simple belief:
               <br />
-              top-tier education shouldn&apos;t be locked behind traditional doors.
+              top-tier education shouldn&apos;t be locked behind traditional
+              doors.
             </>
           }
         />
