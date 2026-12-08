@@ -1,8 +1,8 @@
 # CODiFY
 
-A GSAP focused front end portfolio project: a multi page marketing website for **CODiFY**, a fictional tech academy.
+A GSAP-focused front-end portfolio project: a multi-page marketing website for **CODiFY**, a fictional tech academy.
 
-> **Concept project.** CODiFY is a fictional brand. This site was built as a personal portfolio piece to showcase front end development and GSAP animation skills. It is not a real business, and all names, texts and people shown are placeholders.
+> **Concept project.** CODiFY is a fictional brand. This site was built as a personal portfolio piece to showcase front-end development and GSAP animation skills. It is not a real business, and all names, texts and people shown are placeholders.
 
 **Live demo:** [codify-website.vercel.app](https://codify-website.vercel.app)
 
@@ -11,13 +11,13 @@ A GSAP focused front end portfolio project: a multi page marketing website for *
 ## Highlights
 
 - **Animated splash and hero** with a sequenced GSAP timeline and an animated CODiFY wordmark
-- **Scroll driven animations** built with GSAP ScrollTrigger: animated section titles, a pinned word by word text reveal, and scrubbed headings
+- **Scroll-driven animations** built with GSAP ScrollTrigger: animated section titles, a pinned word-by-word text reveal, and scrubbed headings
 - **Interactive cards** for the founders section with tilt and parallax on hover
 - **Leadership section** where team members rotate between big and small slots
 - **Services list** that works as a tap to open accordion on mobile
 - **Animated footer** with a gradient line, staggered link columns and a giant wordmark
 - **Contact page** with floating label fields, a magnetic button, validation and an animated success state
-- **Location page** with an embedded dark themed map
+- **Location page** with an embedded dark-themed map
 - **Soft page transitions** between routes
 - **Fixed menu and logo** with a soft fade mask, so page content disappears cleanly under the header
 - **Smooth scrolling** across the site using Lenis
