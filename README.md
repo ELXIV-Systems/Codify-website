@@ -88,7 +88,7 @@ The live Vercel deployment is connected to this repository and updates with ever
 ## Notes
 
 - Addresses, phone numbers and email addresses in the project are practice values.
-- Fonts and images are used for demonstration only.
+- Code is released under the MIT License. Fonts and images are not covered by it and are used for demonstration only.
 
 ## Author
 
