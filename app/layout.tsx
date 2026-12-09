@@ -84,10 +84,30 @@ const aribau = localFont({
   display: "swap",
 });
 
+const SITE_URL = "https://codify-website.vercel.app";
+const TITLE = "CODiFY | GSAP Concept Website";
+const DESCRIPTION =
+  "A concept website for a fictional tech academy, built with Next.js and GSAP animations.";
+
 export const metadata: Metadata = {
-  title: "codify Academy",
-  description:
-    "Discover a world of knowledge with engaging courses and expert instruction.",
+  metadataBase: new URL(SITE_URL),
+  title: TITLE,
+  description: DESCRIPTION,
+  openGraph: {
+    title: TITLE,
+    description: DESCRIPTION,
+    url: SITE_URL,
+    siteName: "CODiFY",
+    type: "website",
+    images: [
+      {
+        url: "/images/Codify-Website.jpg",
+        width: 1920,
+        height: 878,
+        alt: "CODiFY website home page",
+      },
+    ],
+  },
 };
 
 export const viewport = {
