@@ -87,7 +87,7 @@ const aribau = localFont({
 const SITE_URL = "https://codify-website.vercel.app";
 const TITLE = "CODiFY | GSAP Concept Website";
 const DESCRIPTION =
-  "A concept website for a fictional tech academy, built with Next.js and GSAP animations.";
+  "A concept website for a fictional tech academy, built with Next.js, TypeScript, Tailwind CSS and GSAP scroll animations.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
