@@ -33,5 +33,5 @@ export const FOOTER = {
       ],
     },
   ],
-  copyright: "© 2026 CODiFY Academy. All rights reserved.",
+  copyright: "© 2026 CODiFY Academy. All rights reserved. Built by ELXIV Systems.",
 };
