@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -13,10 +14,13 @@ type Values = {
   message: string;
 };
 
-type Status = "idle" | "sending" | "success";
+type Status = "idle" | "sending" | "success" | "error";
 
-const INITIAL_VALUES: Values = { name: "", email: "", message: "" };
-const SEND_DELAY = 1500;
+const INITIAL_VALUES: Values = {
+  name: "",
+  email: "",
+  message: "",
+};
 
 const styles = {
   form: "flex flex-col gap-6",
@@ -24,30 +28,63 @@ const styles = {
     "rounded-xl bg-[#FFCC00] px-6 py-3 font-semibold text-black disabled:cursor-not-allowed disabled:opacity-60",
 };
 
-function sendMessage() {
-  return new Promise<void>((resolve) => setTimeout(resolve, SEND_DELAY));
-}
-
 export default function ContactForm() {
   const [values, setValues] = useState<Values>(INITIAL_VALUES);
   const [status, setStatus] = useState<Status>("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
   function setValue(field: keyof Values) {
-    return (value: string) =>
+    return (value: string) => {
       setValues((prev) => ({ ...prev, [field]: value }));
+    };
   }
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+
     if (status === "sending") return;
+
     setStatus("sending");
-    await sendMessage();
-    setStatus("success");
+    setErrorMessage("");
+
+    try {
+      // Send form data to Next.js API
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(values),
+      });
+
+      const data = await response.json();
+
+      // Check whether the message was saved successfully
+      if (!response.ok || !data.success) {
+        throw new Error(
+          data.message || "Failed to send your message."
+        );
+      }
+
+      // Show success only after successful database insertion
+      setStatus("success");
+    } catch (error) {
+      console.error("Form submission error:", error);
+
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again."
+      );
+
+      setStatus("error");
+    }
   }
 
   function handleReset() {
     setValues(INITIAL_VALUES);
     setStatus("idle");
+    setErrorMessage("");
   }
 
   if (status === "success") {
@@ -62,6 +99,7 @@ export default function ContactForm() {
         value={values.name}
         onChange={setValue("name")}
       />
+
       <FormField
         name="email"
         type="email"
@@ -69,6 +107,7 @@ export default function ContactForm() {
         value={values.email}
         onChange={setValue("email")}
       />
+
       <FormField
         name="message"
         multiline
@@ -77,12 +116,20 @@ export default function ContactForm() {
         onChange={setValue("message")}
       />
 
+      {status === "error" && (
+        <p className="text-sm text-red-400" role="alert">
+          {errorMessage}
+        </p>
+      )}
+
       <MagneticButton
         type="submit"
         disabled={status === "sending"}
         className={styles.button}
       >
-        {status === "sending" ? CONTACT.button.sending : CONTACT.button.send}
+        {status === "sending"
+          ? CONTACT.button.sending
+          : CONTACT.button.send}
       </MagneticButton>
     </form>
   );
