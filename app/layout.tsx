@@ -101,7 +101,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/codify-og.png",
+        url: "/images/codify-og-v2.png",
         width: 1200,
         height: 630,
         alt: "CODiFY website home page",
