@@ -16,7 +16,7 @@ A GSAP-focused front-end portfolio project: a multi-page marketing website for *
 - **Leadership section** where team members rotate between big and small slots
 - **Services list** that works as a tap to open accordion on mobile
 - **Animated footer** with a gradient line, staggered link columns and a giant wordmark
-- **Contact page** with floating label fields, a magnetic button, validation and an animated success state
+- **Contact page** with floating label fields, a magnetic button, validation, an animated success state, and messages stored in MongoDB
 - **Location page** with an embedded dark-themed map
 - **Soft page transitions** between routes
 - **Fixed menu and logo** with a soft fade mask, so page content disappears cleanly under the header
@@ -26,13 +26,14 @@ A GSAP-focused front-end portfolio project: a multi-page marketing website for *
 
 ## Tech Stack
 
-| Area          | Tools                                   |
-| ------------- | --------------------------------------- |
-| Framework     | Next.js (App Router), React, TypeScript |
-| Styling       | Tailwind CSS                            |
-| Animation     | GSAP, ScrollTrigger                     |
-| Smooth scroll | Lenis                                   |
-| Hosting       | Vercel                                  |
+| Area          | Tools                                    |
+| ------------- | ---------------------------------------- |
+| Framework     | Next.js (App Router), React, TypeScript  |
+| Styling       | Tailwind CSS                             |
+| Animation     | GSAP, ScrollTrigger                      |
+| Smooth scroll | Lenis                                    |
+| Backend       | Next.js API route, MongoDB, Mongoose     |
+| Hosting       | Vercel                                   |
 
 ## Pages
 
@@ -45,16 +46,46 @@ A GSAP-focused front-end portfolio project: a multi-page marketing website for *
 
 ## Getting Started
 
-**Requirements:** Node.js 20 or newer and npm.
+**Requirements:** Node.js 20 or newer, npm, and a MongoDB database (see below).
 
 ```bash
 git clone https://github.com/ELXIV-Systems/Codify-website.git
 cd Codify-website
 npm install
+```
+
+Create your environment file from the template:
+
+```bash
+# macOS / Linux
+cp .env.example .env.local
+
+# Windows (CMD)
+copy .env.example .env.local
+```
+
+Set your MongoDB connection string in `.env.local`:
+
+```env
+MONGODB_URI=your_mongodb_connection_string
+```
+
+Then start the dev server:
+
+```bash
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Backend setup
+
+The contact form stores messages in MongoDB. Use your own database:
+
+1. Create a free cluster on [MongoDB Atlas](https://www.mongodb.com/atlas), or run MongoDB locally (`mongodb://127.0.0.1:27017/codify`).
+2. Put the connection string in `.env.local` as `MONGODB_URI`.
+
+The `.env.local` file is never committed. Use `.env.example` as a template.
 
 ### Production build
 
@@ -71,19 +102,24 @@ app/
   about-us/           About us page
   contact-us/         Contact page
   location/           Location page
+  api/contact/        API route that saves contact messages
 components/
   layout/             Header, navigation, page shell and scroll helpers
   sections/           Hero, footer and other page sections
   contact/            Contact form, fields and success message
   location/           Location content settings
   ui/                 Reusable components (section title, magnetic button, background, ...)
+lib/
+  mongoose.ts         Cached MongoDB connection
+models/
+  Message.ts          Mongoose model for contact messages
 ```
 
 ## Project Status
 
-The front end is complete. The contact form currently simulates sending a message through a separate `sendMessage` function, so a real backend can be plugged in later without changing the form. The backend is planned as a collaboration through this repository.
+The project is complete. The contact form sends messages to the `/api/contact` route, which stores them in MongoDB through Mongoose.
 
-The live Vercel deployment is connected to this repository and updates with every push to `main`.
+The live Vercel deployment is connected to this repository and updates with every push to `main`. The `MONGODB_URI` variable is set in the Vercel project settings.
 
 ## Notes
 
